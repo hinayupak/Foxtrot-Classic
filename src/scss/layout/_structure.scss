@@ -1,0 +1,84 @@
+// src/scss/layout/_structure.scss
+
+body {
+    background-color: $white;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    color: $text-main;
+}
+
+// 1. Main Content Wrapper
+.site-content {
+    // Ensures the footer is always at the bottom even on empty pages
+    min-height: 65vh; 
+    
+    // DEFAULT HEADER (Sticky): 
+    // The header is 'sticky', which keeps it in the document flow. 
+    // Content naturally sits below it. No padding needed here.
+    
+    // OVERLAY HEADER (Fixed):
+    // The header is 'fixed', removing it from the document flow.
+    // Content naturally jumps to top: 0 (behind the header).
+    // This is desirable for Hero Images.
+}
+
+// 2. Container Logic (90vw)
+.container {
+    width: 100%;
+    // Default: 90vw
+    max-width: var(--wp--style--global--content-size, 90vw);
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    // --- FULL WIDTH LOGIC ---
+    // Triggered by 'is-full-width' body class
+    body.is-full-width & {
+        max-width: 100%; // Spans edge to edge
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+// single.php
+.post-navigation {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+
+    .nav-subtitle {
+        display: block;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: #999;
+    }
+
+    .nav-title {
+        font-weight: bold;
+        color: var(--wp--preset--color--primary);
+    }
+    
+    a {
+        text-decoration: none;
+    }
+}
+
+// --- HIDE PAGE TITLE ---
+body.hide-page-title {
+    // Hides the <h1> inside content-page.php
+    .entry-header {
+        display: none;
+    }
+}
+
+// --- HIDE FOOTER ---
+body.hide-site-footer {
+    .site-footer {
+        display: none;
+    }
+}

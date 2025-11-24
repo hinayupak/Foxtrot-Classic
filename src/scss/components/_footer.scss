@@ -1,0 +1,22 @@
+.site-footer {
+    padding: 60px 0;
+    background-color: $primary;
+    color: $white;
+    margin-top: 80px;
+    
+    .site-info {
+        @include flex-center;
+        flex-direction: column;
+        
+        @include respond-to('md') {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+}

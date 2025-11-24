@@ -1,0 +1,10 @@
+// 1. Abstracts
+@import 'abstract/variables';
+@import 'abstract/mixins';
+
+// 2. Layout
+@import 'layout/structure';
+
+// 3. Components
+@import 'components/header';
+@import 'components/footer';

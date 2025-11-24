@@ -1,0 +1,50 @@
+{
+    "version": 2,
+    "settings": {
+        "appearanceTools": true,
+        "layout": {
+            "contentSize": "90vw",
+            "wideSize": "90vw"
+        },
+        "typography": {
+            "fontFamilies": [
+                {
+                    "fontFamily": "\"Albert Sans\", sans-serif",
+                    "name": "Albert Sans",
+                    "slug": "albert-sans"
+                },
+                {
+                    "fontFamily": "\"Inter\", sans-serif",
+                    "name": "Inter",
+                    "slug": "inter"
+                }
+            ]
+        },
+        "color": {
+            "palette": [
+                { "slug": "primary", "color": "#2F372F", "name": "Primary Dark" },
+                { "slug": "secondary", "color": "#F8CF48", "name": "Yellow" },
+                { "slug": "text-main", "color": "#222222", "name": "Text Main" },
+                { "slug": "beige", "color": "#D7D2C4", "name": "Beige" },
+                { "slug": "white", "color": "#ffffff", "name": "White" },
+                { "slug": "black", "color": "#000000", "name": "Black" },
+                { "slug": "transparent", "color": "transparent", "name": "Transparent" }
+            ]
+        }
+    },
+    "styles": {
+        "typography": {
+            "fontFamily": "var(--wp--preset--font-family--inter)",
+            "color": "var(--wp--preset--color--text-main)"
+        },
+        "elements": {
+            "h1": { "fontFamily": "var(--wp--preset--font-family--albert-sans)", "color": "var(--wp--preset--color--primary)" },
+            "h2": { "fontFamily": "var(--wp--preset--font-family--albert-sans)", "color": "var(--wp--preset--color--primary)" },
+            "h3": { "fontFamily": "var(--wp--preset--font-family--albert-sans)", "color": "var(--wp--preset--color--primary)" },
+            "h4": { "fontFamily": "var(--wp--preset--font-family--albert-sans)", "color": "var(--wp--preset--color--primary)" },
+            "h5": { "fontFamily": "var(--wp--preset--font-family--albert-sans)", "color": "var(--wp--preset--color--primary)" },
+            "h6": { "fontFamily": "var(--wp--preset--font-family--albert-sans)", "color": "var(--wp--preset--color--primary)" },
+            "link": { "color": "var(--wp--preset--color--primary)" }
+        }
+    }
+}
