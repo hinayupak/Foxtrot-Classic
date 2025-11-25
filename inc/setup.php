@@ -11,7 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'foxtrot_setup' ) ) :
 	function foxtrot_setup() {
-		// ... existing code ...
 		load_theme_textdomain( 'foxtrot', get_template_directory() . '/languages' );
 		add_theme_support( 'automatic-feed-links' );
 		add_theme_support( 'title-tag' );
@@ -55,6 +54,46 @@ if ( ! function_exists( 'foxtrot_setup' ) ) :
 	}
 endif;
 add_action( 'after_setup_theme', 'foxtrot_setup' );
+
+
+/**
+ * Add Overlay Logo to the Customizer
+ */
+function foxtrot_customize_register( $wp_customize ) {
+
+    // Section: you can place this inside an existing section if preferred.
+    $wp_customize->add_section(
+        'foxtrot_overlay_logo_section',
+        array(
+            'title'    => __( 'Overlay Logo', 'foxtrot' ),
+            'priority' => 30,
+        )
+    );
+
+    // Setting
+    $wp_customize->add_setting(
+        'foxtrot_overlay_logo',
+        array(
+            'sanitize_callback' => 'absint',
+        )
+    );
+
+    // Control = Image Upload
+    $wp_customize->add_control(
+        new WP_Customize_Media_Control(
+            $wp_customize,
+            'foxtrot_overlay_logo_control',
+            array(
+                'label'     => __( 'Upload Overlay Logo', 'foxtrot' ),
+                'section'   => 'foxtrot_overlay_logo_section',
+                'settings'  => 'foxtrot_overlay_logo',
+                'mime_type' => 'image',
+            )
+        )
+    );
+}
+add_action( 'customize_register', 'foxtrot_customize_register' );
+
 
 /**
  * Allow SVG Uploads
