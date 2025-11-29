@@ -10,64 +10,62 @@
 <?php wp_body_open(); ?>
 
 <header class="site-header">
-	<div class="container">
-		<div class="site-header__inner">
-			
-			<!-- 1. Left: Branding -->
-			<div class="header-branding">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-					<?php if ( has_custom_logo() ) : ?>
-						<?php
-						$overlay_logo_id = get_theme_mod( 'foxtrot_overlay_logo' );
-						$use_overlay     = get_post_meta( get_the_ID(), '_foxtrot_header_overlay', true );
-						$site_name       = get_bloginfo( 'name' );
+	<div class="site-header__inner">
+		
+		<!-- 1. Left: Branding -->
+		<div class="header-branding">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<?php if ( has_custom_logo() ) : ?>
+					<?php
+					$overlay_logo_id = get_theme_mod( 'foxtrot_overlay_logo' );
+					$use_overlay     = get_post_meta( get_the_ID(), '_foxtrot_header_overlay', true );
+					$site_name       = get_bloginfo( 'name' );
 
-						if ( $use_overlay && $overlay_logo_id ) :
-							$overlay_logo_url = wp_get_attachment_image_url( $overlay_logo_id, 'full' );
-							?>
-							<img 
-								class="custom-logo custom-logo-overlay"
-								src="<?php echo esc_url( $overlay_logo_url ); ?>"
-								alt="<?php echo esc_attr( $site_name ); ?>"
-							/>
-						<?php else : ?>
-							<?php the_custom_logo(); ?>
-						<?php endif; ?>
+					if ( $use_overlay && $overlay_logo_id ) :
+						$overlay_logo_url = wp_get_attachment_image_url( $overlay_logo_id, 'full' );
+						?>
+						<img 
+							class="custom-logo custom-logo-overlay"
+							src="<?php echo esc_url( $overlay_logo_url ); ?>"
+							alt="<?php echo esc_attr( $site_name ); ?>"
+						/>
 					<?php else : ?>
-						<span class="site-title"><?php echo esc_html( $site_name ); ?></span>
+						<?php the_custom_logo(); ?>
 					<?php endif; ?>
-				</a>
-			</div>
-			
-			<!-- 2. Middle: Desktop Menu (Hidden on Mobile) -->
-			<div class="header-nav-desktop">
-				<?php
-				wp_nav_menu( array(
-					'theme_location' => 'primary',
-					'menu_id'        => 'primary-menu',
-					'container'      => false,
-					'fallback_cb'    => '__return_false',
-					'depth'          => 0,
-				) );
-				?>
-			</div>
-
-			<!-- 3. Right: Actions (Button + Toggle) -->
-			<div class="header-actions">
-				<!-- Primary Button -->
-				<a href="#contact" class="btn btn-primary">
-					<?php esc_html_e( 'Get Started', 'foxtrot' ); ?>
-				</a>
-
-				<!-- Mobile Toggle (Visible on Mobile only) -->
-				<button class="mobile-toggle" aria-label="Toggle Navigation">
-					<span></span>
-					<span></span>
-					<span></span>
-				</button>
-			</div>
-
+				<?php else : ?>
+					<span class="site-title"><?php echo esc_html( $site_name ); ?></span>
+				<?php endif; ?>
+			</a>
 		</div>
+		
+		<!-- 2. Middle: Desktop Menu (Hidden on Mobile) -->
+		<div class="header-nav-desktop">
+			<?php
+			wp_nav_menu( array(
+				'theme_location' => 'primary',
+				'menu_id'        => 'primary-menu',
+				'container'      => false,
+				'fallback_cb'    => '__return_false',
+				'depth'          => 0,
+			) );
+			?>
+		</div>
+
+		<!-- 3. Right: Actions (Button + Toggle) -->
+		<div class="header-actions">
+			<!-- Primary Button -->
+			<a href="#contact" class="btn btn-primary">
+				<?php esc_html_e( 'Get Started', 'foxtrot' ); ?>
+			</a>
+
+			<!-- Mobile Toggle (Visible on Mobile only) -->
+			<button class="mobile-toggle" aria-label="Toggle Navigation">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+		</div>
+
 	</div>
 </header>
 
@@ -75,6 +73,15 @@
 <div class="offcanvas-menu">
 	<div class="offcanvas-inner">
 		<button class="offcanvas-close" aria-label="Close Menu">&times;</button>
+		<div class="logo-container">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<?php if ( has_custom_logo() ) : ?>
+					<?php the_custom_logo(); ?>
+				<?php else : ?>
+					<span class="site-title"><?php echo esc_html( $site_name ); ?></span>
+				<?php endif; ?>
+			</a>
+		</div>
 		<nav class="mobile-navigation">
 			<?php
 			wp_nav_menu( array(

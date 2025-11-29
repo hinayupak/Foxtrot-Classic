@@ -9,6 +9,7 @@ $header-height: 80px;
 
 .site-header {
     display: flex;
+    justify-content: center;
     width: 100%;
     height: $header-height;
     z-index: 1000;
@@ -16,15 +17,32 @@ $header-height: 80px;
 
     // Flex container for the inner content
     .site-header__inner {
-        height: 100%;
         @include flex-between;
+        width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+        height: 100%;
+        max-width: 100%;
+
+        @include respond-to(max, sm) {
+            gap: 20px;
+        }
+
+        @include respond-to(sm) {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
     }
 
     /* --- MODE 1: DEFAULT (Standard Pages) --- */
     // Behavior: Sticky (Stays in flow, then sticks to top)
     position: sticky;
     top: 0;
-    background-color: rgba($white, 0.95);
+    background-color: rgb(255 255 255 / 70%);
     border-bottom: 1px solid rgba(0,0,0,0.05);
     backdrop-filter: blur(5px);
 
@@ -36,7 +54,7 @@ $header-height: 80px;
         top: 0;
         left: 0;
         right: 0;
-        background-color: transparent;
+        background-color: rgb(47 55 47 / 60%);
         border-bottom: none;
         box-shadow: none;
         backdrop-filter: blur(5px);
@@ -44,6 +62,33 @@ $header-height: 80px;
         
         // Note: If overlay pages have dark heros, you might want to force white text:
         // color: $white; 
+        .header-nav-desktop {
+            .menu-item {
+                a {
+                    color: $dirty-white;
+                }
+            }
+
+            .sub-menu {
+                .menu-item {
+                    a {
+                        color: $text-main;
+                    }
+                }
+            }
+        }
+
+        .mobile-toggle {
+            span {
+                background-color: $dirty-white;
+            }
+
+            &:hover {
+                span {
+                    background-color: $yellow;
+                }
+            }
+        }
     }
 
     /* --- WORDPRESS ADMIN BAR FIX --- */
@@ -59,7 +104,6 @@ $header-height: 80px;
 /*                           Column 1: Branding (Left)                        */
 /* -------------------------------------------------------------------------- */
 .header-branding {
-    flex: 1;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -108,14 +152,17 @@ $header-height: 80px;
 
         li a {
             text-decoration: none;
-            color: inherit;
+            color: $text-main;
             font-family: $font-body;
-            font-weight: 600;
-            font-size: 0.95rem;
+            font-weight: 400;
+            font-size: 14px;
             transition: color 0.2s ease;
+            line-height: 150%;
+            letter-spacing: 0.42px;
+            text-transform: uppercase;
 
             &:hover {
-                color: $secondary;
+                color: $yellow;
             }
         }
     }
@@ -125,29 +172,35 @@ $header-height: 80px;
 /*                           Column 3: Actions (Right)                        */
 /* -------------------------------------------------------------------------- */
 .header-actions {
-    flex: 1;
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 15px;
 
     // Primary Button
-    .btn {
+    .btn-primary {
         display: inline-flex;
         align-items: center;
-        padding: 10px 24px;
-        background-color: $primary;
-        color: $white;
+        padding: 5px 10px;
+        background-color: $yellow;
+        color: $text-main;
         text-decoration: none;
-        border-radius: 4px;
-        font-family: $font-heading;
-        font-weight: 700;
-        font-size: 0.9rem;
-        line-height: 1;
+        font-family: $font-body;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 150%;
+        letter-spacing: 0.42px;
+        text-transform: uppercase;
         transition: background-color 0.2s, transform 0.1s;
+        white-space: nowrap;
+
+        @include respond-to(sm) {
+            padding: 14px 25px;
+            font-size: 14px;
+        }
         
         &:hover {
-            filter: brightness(1.2);
+            background-color: $light-yellow;
         }
 
         &:active {
@@ -223,14 +276,14 @@ $header-height: 80px;
     left: 0; // Changed from right: 0
     width: 280px;
     height: 100vh;
-    background-color: $white;
+    background-color: $beige;
     z-index: 2000;
     
     // Start off-screen to the LEFT
     transform: translateX(-100%); 
     
     transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
-    padding: 30px;
+    padding: 20px;
     
     // Shadow falls to the right now
     box-shadow: 5px 0 20px rgba(0,0,0,0.1); 
@@ -266,8 +319,12 @@ $header-height: 80px;
         margin-bottom: 20px;
         
         &:hover {
-            color: $secondary;
+            color: $yellow;
         }
+    }
+    
+    .logo-container {
+        margin-bottom: 30px;
     }
 
     .mobile-navigation ul {
@@ -276,17 +333,27 @@ $header-height: 80px;
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 10px;
 
         li a {
-            font-family: $font-heading;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: $text-main;
+            font-family: $font-body;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 150%;
+            letter-spacing: 0.42px;
+            text-transform: uppercase;
             text-decoration: none;
+            color: $text-main;
             
             &:hover {
-                color: $secondary;
+                font-weight: 600;
+            }
+        }
+
+        .current-menu-ancestor,
+        .current-menu-item {
+            > a {
+                font-weight: 600;
             }
         }
     }
@@ -341,7 +408,7 @@ body.menu-open {
         color: $text-main;
         
         &:hover {
-            color: $secondary;
+            color: $yellow;
             background-color: rgba(0,0,0,0.02);
         }
     }
@@ -351,10 +418,13 @@ body.menu-open {
 /*                           DESKTOP NAVIGATION                               */
 /* -------------------------------------------------------------------------- */
 .header-nav-desktop {
-    flex: 2; 
     display: none; 
     justify-content: center;
     overflow: visible; // Ensure dropdowns aren't clipped
+
+    * {
+        @include transition(); 
+    }
 
     @include respond-to('lg') {
         display: flex;
@@ -366,7 +436,15 @@ body.menu-open {
         margin: 0;
         padding: 0;
         display: flex;
-        gap: 30px;
+        gap: 25px;
+
+        @include respond-to(xl) {
+            gap: 30px;
+        }
+
+        @include respond-to(xxl) {
+            gap: 50px;
+        }
     }
 
     // Top Level Items
@@ -378,21 +456,29 @@ body.menu-open {
             display: flex;
             align-items: center;
             gap: 8px; // Space between text and plus icon
-            text-decoration: none;
-            color: inherit;
-            font-family: $font-body;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.2s ease;
             padding: 10px 0; // Hit area
+            text-decoration: none;
+            color: $text-main;
+            font-family: $font-body;
+            font-weight: 400;
+            font-size: 12px;
+            transition: color 0.2s ease;
+            line-height: 150%;
+            letter-spacing: 0.42px;
+            text-transform: uppercase;
+            white-space: nowrap;
+
+            @include respond-to(xl) {
+                font-size: 14px;
+            }
         }
 
         &:hover > a {
-            color: $secondary;
+            color: $yellow;
         }
 
         // --- THE PLUS ICON (Desktop) ---
-        // Only applies if the item has children
+        // children
         &.menu-item-has-children > a::after {
             content: '+'; 
             display: inline-block;
@@ -405,24 +491,24 @@ body.menu-open {
         // --- SUBMENU CONTAINER ---
         .sub-menu {
             position: absolute;
-            top: 100%; // Below the parent
+            top: 100%;
             left: 0;
             min-width: 220px;
             background-color: $white;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-top: 3px solid $secondary; // Accent border
+            border-top: 3px solid $primary; // Accent border
             
             // Interaction Logic
             opacity: 0;
             visibility: hidden;
-            transform: translateY(15px); // Start slightly lower
+            transform: translateY(15px);
             transition: all 0.2s ease-in-out;
-            z-index: 1100; // Higher than header
+            z-index: 1100;
 
             // Submenu Links
             li {
                 width: 100%;
-                display: block; // Stack vertically
+                display: block;
                 border-bottom: 1px solid rgba(0,0,0,0.03);
 
                 &:last-child { border-bottom: none; }
@@ -430,9 +516,8 @@ body.menu-open {
                 a {
                     display: block;
                     padding: 12px 20px;
-                    font-size: 0.9rem;
                     color: $text-main;
-                    white-space: nowrap; // Prevent wrapping
+                    white-space: nowrap;
                     
                     // Remove Plus icon from submenu items themselves (unless they have nested submenus)
                     &::after {
@@ -441,7 +526,7 @@ body.menu-open {
                     
                     &:hover {
                         background-color: rgba(0,0,0,0.02);
-                        color: $secondary;
+                        color: $yellow;
                         padding-left: 25px; // Slide effect on hover
                     }
                 }
@@ -462,11 +547,7 @@ body.menu-open {
 /*                           MOBILE NAVIGATION (Offcanvas)                    */
 /* -------------------------------------------------------------------------- */
 .offcanvas-menu {
-    // ... existing styles ...
-
     .mobile-navigation ul {
-        // ... existing styles ...
-
         li {
             position: relative;
             display: flex;
@@ -482,7 +563,7 @@ body.menu-open {
 
             // 1. The Toggle Button (Injected by JS)
             .submenu-toggle {
-                background: none;
+                background-color: $primary;
                 border: 1px solid rgba(0,0,0,0.1);
                 border-radius: 4px;
                 width: 32px;
@@ -491,7 +572,7 @@ body.menu-open {
                 align-items: center;
                 justify-content: center;
                 cursor: pointer;
-                color: $text-main;
+                color: #fff;
                 transition: all 0.2s;
 
                 // The Plus Icon drawn with CSS
@@ -516,9 +597,9 @@ body.menu-open {
 
                 // Active State (Turn Plus to Minus)
                 &.is-open {
-                    background-color: $secondary;
+                    background-color: $yellow;
                     color: $white;
-                    border-color: $secondary;
+                    border-color: $yellow;
                     
                     .icon-plus::after {
                         transform: translate(-50%, -50%) rotate(90deg); // Rotate vertical line to make it flat (Minus)
@@ -528,17 +609,12 @@ body.menu-open {
 
             // 2. The Submenu (Hidden by Default)
             .sub-menu {
-                width: 100%; // Break to new line
-                display: none; // Hidden
-                background-color: #f9f9f9; // Slightly different bg to distinguish
+                width: 100%;
+                display: none;
+                background-color: $dirty-white;
                 margin-top: 10px;
                 padding-left: 15px; // Indent
-                border-left: 2px solid $secondary;
-                
-                li a {
-                    font-size: 1rem; // Smaller than parent
-                    font-weight: 400;
-                }
+                border-left: 2px solid $yellow;
             }
 
             // 3. Open State (Triggered by JS Class)

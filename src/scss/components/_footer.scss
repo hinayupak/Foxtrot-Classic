@@ -1,22 +1,233 @@
 .site-footer {
-    padding: 60px 0;
-    background-color: $primary;
-    color: $white;
-    margin-top: 80px;
-    
-    .site-info {
-        @include flex-center;
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px 30px 20px;
+    background-color: $beige;
+    color: $text-main;
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 150%;
+
+    * {
+        @include transition();
+    }
+
+    .inner {
+        display: flex;
         flex-direction: column;
-        
-        @include respond-to('md') {
-            flex-direction: row;
-            justify-content: space-between;
+        align-items: stretch;
+        gap: 30px;
+        width: 100%;
+        max-width: 100%;
+
+        @include respond-to(md) {
+            gap: 40px;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+
+        .row-1 {
+            align-items: start;
+            gap: 30px;
+
+            @include respond-to(sm) {
+                align-items: center;
+            }
+        }
+
+        .row-2 {
+            gap: 30px;
+            flex-direction: column;
+
+            @include respond-to(lg) {
+                gap: 6%;
+                flex-direction: row;
+            }
+
+            @include respond-to(xl) {
+                gap: 8%;
+            }
+
+            .col-1 {
+                width: 100%;
+
+                @include respond-to(lg) {
+                    width: 60%;
+                }
+            }
+
+            .col-2 {
+                display: flex;
+                justify-content: start;
+                width: 100%;
+
+                @include respond-to(lg) {
+                    justify-content: flex-end;
+                    width: 40%;
+                }
+            }
+        }
+
+        .row-3 {
+            gap: 20px;
+            align-items: start;
+
+                @include respond-to(sm) {
+                    align-items: center;
+                }
         }
     }
 
-    p {
+    .row {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        @include respond-to(sm) {
+            flex-direction: row;
+        }
+    }
+
+    .divider {
+        background-color: #C1BCB0;
+        height: 1px;
+        width: 100%;
+        box-shadow: none;
+        border: 0;
+    }
+
+    .social-buttons {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .social-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: $primary;
+            width: 49px;
+            height: 49px;
+
+            &:hover {
+                background-color: $yellow;
+
+                svg {
+                    path {
+                        fill: $primary;
+                    }
+                }
+            }
+        }
+    }
+
+    ul.menu {
+        list-style: none;
         margin: 0;
-        font-size: 0.9rem;
-        opacity: 0.8;
+        padding: 0;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: 0.42px;
+        color: $text-main;
+
+        a {
+            color: $text-main;
+        }
+    }
+
+    .menus-vertical {
+        gap: 30px;
+
+        ul.menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-transform: uppercase;
+
+            a {
+                text-decoration: none;
+
+                &:hover {
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+    .menus-horizontal {
+        ul.menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-transform: capitalize;
+
+            a {
+                text-decoration: underline;
+                white-space: nowrap;
+
+                &:hover {
+                    text-decoration: none;
+                }
+            }
+
+            @include respond-to(sm) {
+                flex-direction: row;
+                gap: 15px;
+            }
+
+            @include respond-to(lg) {
+                gap: 40px;
+            }
+        }
+    }
+    
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+
+        @include respond-to(sm) {
+            gap: 20px;
+        }
+
+        .link {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+
+            label {
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 150%;
+            }
+
+            a {
+                text-decoration: none;
+                color: $text-main;
+                font-family: $font-heading;
+                font-size: 20px;
+                font-weight: 600;
+                line-height: 110%;
+                letter-spacing: -0.8px;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+
+    .footer-subscribe {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        @include respond-to(max, lg) {
+            width: 100%;
+        }
     }
 }

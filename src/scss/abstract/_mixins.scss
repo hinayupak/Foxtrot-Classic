@@ -1,20 +1,42 @@
 // Breakpoints
 $breakpoints: (
+    'sm': 640px,
     'md': 768px,
     'lg': 1024px,
-    'xl': 1440px
+    'xl': 1440px,
+    'xxl': 1600px
 );
 
 // Media Query Manager
-@mixin respond-to($breakpoint) {
-    @if map-has-key($breakpoints, $breakpoint) {
-        @media (min-width: map-get($breakpoints, $breakpoint)) {
-            @content;
-        }
+
+// Usage:
+// @include respond-to(768px) { ... }
+// @include respond-to(max, 768px) { ... }
+// @include respond-to(max, lg) { ... }
+
+@mixin respond-to($args...) {
+    $type: min; // default
+    $breakpoint: null;
+
+    // Check if user passed "max something"
+    @if length($args) == 2 {
+        $type: nth($args, 1);        // "max"
+        $breakpoint: nth($args, 2);  // the key/value
     } @else {
-        @media (min-width: $breakpoint) {
-            @content;
-        }
+        $breakpoint: nth($args, 1);  // normal usage
+    }
+
+    // Resolve from map OR raw value
+    $value: if(map-has-key($breakpoints, $breakpoint),
+        map-get($breakpoints, $breakpoint),
+        $breakpoint
+    );
+
+    // Output media query
+    @if $type == max {
+        @media (max-width: $value) { @content; }
+    } @else {
+        @media (min-width: $value) { @content; }
     }
 }
 
@@ -64,4 +86,48 @@ $breakpoints: (
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     border: 0;
+}
+
+// ---------------------------------------
+// Transition Mixin (Advanced + Prefixed)
+// ---------------------------------------
+// USAGE:
+// @include transition(); 
+//    → transition: all 0.3s ease 0s;
+//
+// @include transition(opacity);
+//    → transition: opacity 0.3s ease 0s;
+//
+// @include transition(transform, 0.5s);
+//    → transition: transform 0.5s ease 0s;
+//
+// @include transition((opacity, transform), 0.4s, ease-in-out, 0.1s);
+//    → transition: opacity, transform 0.4s ease-in-out 0.1s;
+// ---------------------------------------
+
+@mixin transition(
+  $property: all,
+  $duration: 0.3s,
+  $timing: linear,
+  $delay: 0s
+) {
+  -webkit-transition-property: $property;
+  -moz-transition-property: $property;
+  -o-transition-property: $property;
+  transition-property: $property;
+
+  -webkit-transition-duration: $duration;
+  -moz-transition-duration: $duration;
+  -o-transition-duration: $duration;
+  transition-duration: $duration;
+
+  -webkit-transition-timing-function: $timing;
+  -moz-transition-timing-function: $timing;
+  -o-transition-timing-function: $timing;
+  transition-timing-function: $timing;
+
+  -webkit-transition-delay: $delay;
+  -moz-transition-delay: $delay;
+  -o-transition-delay: $delay;
+  transition-delay: $delay;
 }

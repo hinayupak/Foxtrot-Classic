@@ -4,7 +4,7 @@
         "appearanceTools": true,
         "layout": {
             "contentSize": "90vw",
-            "wideSize": "90vw"
+            "fullWidth": "100%"
         },
         "typography": {
             "fontFamilies": [
@@ -23,10 +23,12 @@
         "color": {
             "palette": [
                 { "slug": "primary", "color": "#2F372F", "name": "Primary Dark" },
-                { "slug": "secondary", "color": "#F8CF48", "name": "Yellow" },
+                { "slug": "yellow", "color": "#F8CF48", "name": "Yellow" },
+                { "slug": "light-yellow", "color": "#FFDD6F", "name": "Light Yellow" },
                 { "slug": "text-main", "color": "#222222", "name": "Text Main" },
                 { "slug": "beige", "color": "#D7D2C4", "name": "Beige" },
                 { "slug": "white", "color": "#ffffff", "name": "White" },
+                { "slug": "dirty-white", "color": "#FEFEFE", "name": "Dirty White" },
                 { "slug": "black", "color": "#000000", "name": "Black" },
                 { "slug": "transparent", "color": "transparent", "name": "Transparent" }
             ]

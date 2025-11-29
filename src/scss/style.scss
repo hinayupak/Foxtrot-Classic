@@ -1,10 +1,13 @@
-// 1. Abstracts
+// Abstracts
 @import 'abstract/variables';
 @import 'abstract/mixins';
 
-// 2. Layout
+// Layout
 @import 'layout/structure';
 
-// 3. Components
+// Plugins
+@import 'plugins/gravity-forms';
+
+// Components
 @import 'components/header';
 @import 'components/footer';
