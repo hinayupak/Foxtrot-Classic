@@ -10,7 +10,7 @@
     line-height: 150%;
 
     * {
-        @include transition();
+        @include transition(all, 0.3s, ease);
     }
 
     .inner {
