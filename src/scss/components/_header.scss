@@ -162,7 +162,7 @@ $header-height: 80px;
             text-transform: uppercase;
 
             &:hover {
-                color: $yellow;
+                font-weight: 600;
             }
         }
     }
@@ -319,7 +319,7 @@ $header-height: 80px;
         margin-bottom: 20px;
         
         &:hover {
-            color: $yellow;
+            font-weight: 600;
         }
     }
     
@@ -474,7 +474,7 @@ body.menu-open {
         }
 
         &:hover > a {
-            color: $yellow;
+            font-weight: 600;
         }
 
         // --- THE PLUS ICON (Desktop) ---
@@ -526,7 +526,7 @@ body.menu-open {
                     
                     &:hover {
                         background-color: rgba(0,0,0,0.02);
-                        color: $yellow;
+                        font-weight: 600;
                         padding-left: 25px; // Slide effect on hover
                     }
                 }
@@ -539,6 +539,15 @@ body.menu-open {
             opacity: 1;
             visibility: visible;
             transform: translateY(0); // Slide up to position
+        }
+    }
+
+    .current-menu-ancestor,
+    .current-menu-item {
+        font-weight: 600;
+
+        a {
+            font-weight: 600;
         }
     }
 }

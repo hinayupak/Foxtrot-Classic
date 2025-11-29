@@ -1,6 +1,28 @@
 /*!********************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/scss/style.scss ***!
   \********************************************************************************************************************************************************************************************************************************************/
+@keyframes fade-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@view-transition {
+  navigation: auto;
+  ::view-transition-group(h1, h2, h3, h4, h5, h6) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+    animation-name: fade-slide;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+}
 body {
   background-color: var(--wp--preset--color--white);
   margin: 0;
@@ -406,7 +428,7 @@ body.is-header-overlay .site-header .mobile-toggle:hover span {
   text-transform: uppercase;
 }
 .header-nav-desktop ul li a:hover {
-  color: var(--wp--preset--color--yellow);
+  font-weight: 600;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -532,7 +554,7 @@ body.admin-bar .offcanvas-menu {
   margin-bottom: 20px;
 }
 .offcanvas-menu .offcanvas-close:hover {
-  color: var(--wp--preset--color--yellow);
+  font-weight: 600;
 }
 .offcanvas-menu .logo-container {
   margin-bottom: 30px;
@@ -673,7 +695,7 @@ body.menu-open .offcanvas-backdrop {
   }
 }
 .header-nav-desktop ul > li:hover > a {
-  color: var(--wp--preset--color--yellow);
+  font-weight: 600;
 }
 .header-nav-desktop ul > li.menu-item-has-children > a::after {
   content: "+";
@@ -716,13 +738,21 @@ body.menu-open .offcanvas-backdrop {
 }
 .header-nav-desktop ul > li .sub-menu li a:hover {
   background-color: rgba(0, 0, 0, 0.02);
-  color: var(--wp--preset--color--yellow);
+  font-weight: 600;
   padding-left: 25px;
 }
 .header-nav-desktop ul > li:hover > .sub-menu, .header-nav-desktop ul > li:focus-within > .sub-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+.header-nav-desktop .current-menu-ancestor,
+.header-nav-desktop .current-menu-item {
+  font-weight: 600;
+}
+.header-nav-desktop .current-menu-ancestor a,
+.header-nav-desktop .current-menu-item a {
+  font-weight: 600;
 }
 
 /* -------------------------------------------------------------------------- */
