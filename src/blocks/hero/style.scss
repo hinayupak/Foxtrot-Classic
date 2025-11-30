@@ -1,0 +1,141 @@
+@import "../../scss/abstract/mixins";
+
+.hero-block {
+    // 1. Establish a sealed Stacking Context
+    // This prevents the negative z-index background from disappearing behind the page body
+    isolation: isolate; 
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    
+    // Layout
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+
+    // Default Height
+    min-height: var(--hero-h-sm, 400px);
+
+    // Responsive Heights
+    @include respond-to(md) {
+        min-height: var(--hero-h-md, var(--hero-h-sm));
+    }
+    @include respond-to(lg) {
+        min-height: var(--hero-h-lg, var(--hero-h-md));
+    }
+    @include respond-to(xl) {
+        min-height: var(--hero-h-xl, var(--hero-h-lg));
+    }
+    @include respond-to(xxl) {
+        min-height: var(--hero-h-xxl, var(--hero-h-xl));
+    }
+
+    // --- BACKGROUND CONTAINER ---
+    // We move this to z-index: -1 so it is physically behind the content
+    &__bg {
+        position: absolute;
+        inset: 0; // Modern shortcut for top:0; right:0; bottom:0; left:0;
+        z-index: -1; 
+        pointer-events: none; // Clicks pass through to the page background if needed
+
+        img, video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    // --- OVERLAY ---
+    // Sits inside __bg, on top of the video/image
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1; // Sits on top of the video (which is z-0 or auto)
+    }
+
+    // --- CONTENT ---
+    // Sits naturally in the flow (z-index: auto is 0, which is > -1)
+    // We add relative positioning just to be safe.
+    &__content {
+        position: relative;
+        z-index: 10; // Explicitly place it high above everything
+        width: 100%;
+        max-width: 800px;
+        padding: 2rem;
+        
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    // --- ELEMENTS ---
+    &__badge {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255,255,255,0.2);
+        padding: 6px 16px;
+        border-radius: 50px;
+        margin-bottom: 24px;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+
+        img {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            display: block;
+        }
+        
+        span {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+    }
+
+    &__title {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+        font-weight: 700;
+
+        @include respond-to(md) { font-size: 3.5rem; }
+        @include respond-to(lg) { font-size: 4.5rem; }
+    }
+
+    &__desc {
+        font-size: 1.125rem;
+        margin-bottom: 2.5rem;
+        line-height: 1.6;
+        opacity: 0.9;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    &__buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        justify-content: center;
+
+        @include respond-to(sm) {
+            flex-direction: row;
+            width: auto;
+        }
+
+        .wp-block-button__link {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+    }
+}

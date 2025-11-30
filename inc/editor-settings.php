@@ -62,16 +62,32 @@ add_action( 'init', 'foxtrot_register_meta' );
 /**
  * Enqueue Editor Scripts (Sidebar JS)
  */
+/**
+ * Enqueue Editor-Only Assets (Sidebar / UI fixes)
+ */
 function foxtrot_enqueue_editor_assets() {
-    $asset_file = include get_template_directory() . '/build/editor.asset.php';
+    $asset_file = get_template_directory() . '/build/editor.asset.php';
 
-    wp_enqueue_script(
-        'foxtrot-editor-js',
-        get_template_directory_uri() . '/build/editor.js',
-        $asset_file['dependencies'],
-        $asset_file['version'],
-        true
-    );
+    if ( file_exists( $asset_file ) ) {
+        $assets = require $asset_file;
+        
+        // This loads editor.css into the Admin Interface (Sidebar)
+        wp_enqueue_style(
+            'foxtrot-editor-ui',
+            get_template_directory_uri() . '/build/editor.css',
+            array(),
+            $assets['version']
+        );
+        
+        // This loads editor.js
+        wp_enqueue_script(
+            'foxtrot-editor-js',
+            get_template_directory_uri() . '/build/editor.js',
+            $assets['dependencies'],
+            $assets['version'],
+            true
+        );
+    }
 }
 add_action( 'enqueue_block_editor_assets', 'foxtrot_enqueue_editor_assets' );
 
