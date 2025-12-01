@@ -6,8 +6,24 @@
     "format": "wp-scripts format",
     "lint:css": "wp-scripts lint-style",
     "lint:js": "wp-scripts lint-js",
-    "start": "wp-scripts start"
+    "start": "wp-scripts start",
+    "zip": "wp-scripts plugin-zip"
   },
+  "files": [
+    "build",
+    "inc",
+    "parts",
+    "templates",
+    "template-parts",
+    "*.php",
+    "*.css",
+    "*.png",
+    "*.jpg",
+    "*.json",
+    "screenshot.png",
+    "screenshot.jpg",
+    "theme.json"
+  ],
   "devDependencies": {
     "@wordpress/scripts": "^26.0.0"
   }
