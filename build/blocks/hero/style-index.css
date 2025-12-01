@@ -34,7 +34,6 @@
   overflow: hidden;
   background-color: #000;
   color: #fff;
-  padding: 50px 20px;
   box-sizing: border-box;
   min-height: var(--hero-h-sm, var(--hero-h-md, var(--hero-h-lg, var(--hero-h-xl, var(--hero-h-xxl, 421px)))));
 }

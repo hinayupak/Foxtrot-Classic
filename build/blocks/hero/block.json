@@ -13,7 +13,11 @@
       "full",
       "wide"
     ],
-    "html": false
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
   },
   "attributes": {
     "bgVideoId": {
@@ -30,15 +34,13 @@
       "type": "number"
     },
     "bgImageUrl": {
-      "type": "string",
-      "default": "https://via.placeholder.com/1920x1080"
+      "type": "string"
     },
     "badgeImageId": {
       "type": "number"
     },
     "badgeImageUrl": {
-      "type": "string",
-      "default": "https://via.placeholder.com/50"
+      "type": "string"
     },
     "badgeText": {
       "type": "string",
@@ -88,14 +90,26 @@
       "type": "string"
     },
     "minHeightLg": {
-      "type": "string",
-      "default": "90vh"
+      "type": "string"
     },
     "minHeightXl": {
       "type": "string"
     },
     "minHeightXxl": {
       "type": "string"
+    },
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": {
+            "top": "50px",
+            "bottom": "50px",
+            "left": "20px",
+            "right": "20px"
+          }
+        }
+      }
     }
   },
   "editorScript": "file:./index.js",

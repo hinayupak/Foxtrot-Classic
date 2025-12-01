@@ -10,7 +10,11 @@
   "textdomain": "foxtrot",
   "supports": {
     "align": ["full", "wide"],
-    "html": false
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
   },
   "attributes": {
     "bgVideoId": { "type": "number" },
@@ -20,9 +24,9 @@
       "default": "linear-gradient(0deg, rgba(34, 34, 34, 0.00) 0%, rgba(34, 34, 34, 0.00) 67.03%, rgba(34, 34, 34, 0.60) 100%), linear-gradient(33deg, rgba(34, 34, 34, 0.50) 8.27%, rgba(34, 34, 34, 0.00) 32.69%)" 
     },
     "bgImageId": { "type": "number" },
-    "bgImageUrl": { "type": "string", "default": "https://via.placeholder.com/1920x1080" },
+    "bgImageUrl": { "type": "string" },
     "badgeImageId": { "type": "number" },
-    "badgeImageUrl": { "type": "string", "default": "https://via.placeholder.com/50" },
+    "badgeImageUrl": { "type": "string" },
     "badgeText": { "type": "string", "default": "<strong>400+</strong> happy families" },
     "headingLevel": { "type": "string", "default": "h1" },
     "title": { "type": "string", "default": "Homebuying Help for Those Who Serve" },
@@ -35,9 +39,22 @@
     "btnSecondaryNewTab": { "type": "boolean", "default": false },
     "minHeightSm": { "type": "string", "default": "421px" },
     "minHeightMd": { "type": "string" },
-    "minHeightLg": { "type": "string", "default": "90vh" },
+    "minHeightLg": { "type": "string" },
     "minHeightXl": { "type": "string" },
-    "minHeightXxl": { "type": "string" }
+    "minHeightXxl": { "type": "string" },
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": {
+            "top": "50px",
+            "bottom": "50px",
+            "left": "20px",
+            "right": "20px"
+          }
+        }
+      }
+    }
   },
   "editorScript": "file:./index.js",
   "render": "file:./render.php",
