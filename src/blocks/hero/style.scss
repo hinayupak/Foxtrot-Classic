@@ -1,141 +1,150 @@
 @import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
 
 .hero-block {
-    // 1. Establish a sealed Stacking Context
+    // Establish a sealed Stacking Context
     // This prevents the negative z-index background from disappearing behind the page body
-    isolation: isolate; 
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
     position: relative;
     width: 100%;
     overflow: hidden;
-    
-    // Layout
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    background-color: #000;
     color: #fff;
+    padding: 50px 20px;
+    box-sizing: border-box;
 
     // Default Height
-    min-height: var(--hero-h-sm, 400px);
+    min-height: var(--hero-h-sm, 
+        var(--hero-h-md, 
+            var(--hero-h-lg, 
+                var(--hero-h-xl, 
+                    var(--hero-h-xxl, 400px)
+                )
+            )
+        )
+    );
 
-    // Responsive Heights
+    // MEDIUM (Tablet)
     @include respond-to(md) {
         min-height: var(--hero-h-md, var(--hero-h-sm));
     }
+
+    // LARGE (Desktop)
     @include respond-to(lg) {
-        min-height: var(--hero-h-lg, var(--hero-h-md));
+        min-height: var(--hero-h-lg, var(--hero-h-md, var(--hero-h-sm)));
     }
+
+    // XL
     @include respond-to(xl) {
-        min-height: var(--hero-h-xl, var(--hero-h-lg));
+        min-height: var(--hero-h-xl, var(--hero-h-lg, var(--hero-h-md, var(--hero-h-sm))));
     }
+
+    // XXL
     @include respond-to(xxl) {
-        min-height: var(--hero-h-xxl, var(--hero-h-xl));
+        min-height: var(--hero-h-xxl, var(--hero-h-xl, var(--hero-h-lg, var(--hero-h-md, var(--hero-h-sm)))));
     }
 
     // --- BACKGROUND CONTAINER ---
     // We move this to z-index: -1 so it is physically behind the content
-    &__bg {
+    &__background {
         position: absolute;
-        inset: 0; // Modern shortcut for top:0; right:0; bottom:0; left:0;
-        z-index: -1; 
-        pointer-events: none; // Clicks pass through to the page background if needed
+        z-index: -1;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
 
         img, video {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            display: block;
+            object-position: center;
         }
     }
 
     // --- OVERLAY ---
-    // Sits inside __bg, on top of the video/image
     &__overlay {
         position: absolute;
-        inset: 0;
-        z-index: 1; // Sits on top of the video (which is z-0 or auto)
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        pointer-events: none;
     }
 
     // --- CONTENT ---
-    // Sits naturally in the flow (z-index: auto is 0, which is > -1)
-    // We add relative positioning just to be safe.
-    &__content {
-        position: relative;
-        z-index: 10; // Explicitly place it high above everything
-        width: 100%;
-        max-width: 800px;
-        padding: 2rem;
-        
+    &__inner {
         display: flex;
         flex-direction: column;
-        align-items: center;
+        gap: 30px;
+        position: relative;
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
     }
 
-    // --- ELEMENTS ---
+    &__row--top {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    &__row--bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+
+        @include respond-to(lg) {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+
     &__badge {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        background: rgba(255,255,255,0.2);
-        padding: 6px 16px;
-        border-radius: 50px;
-        margin-bottom: 24px;
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-
-        img {
-            width: 18px;
-            height: 18px;
-            margin-right: 8px;
-            display: block;
-        }
-        
-        span {
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
+        gap: 10px;
     }
 
-    &__title {
-        font-size: 2.5rem;
-        margin-bottom: 1.5rem;
-        line-height: 1.1;
-        font-weight: 700;
+    &__heading {
+        width: 100%;
+        margin-bottom: 0;
 
-        @include respond-to(md) { font-size: 3.5rem; }
-        @include respond-to(lg) { font-size: 4.5rem; }
-    }
-
-    &__desc {
-        font-size: 1.125rem;
-        margin-bottom: 2.5rem;
-        line-height: 1.6;
-        opacity: 0.9;
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
+        @include respond-to(lg) {
+            width: 55%;
+        }
     }
 
     &__buttons {
         display: flex;
         flex-direction: column;
-        gap: 15px;
-        width: 100%;
-        justify-content: center;
+        gap: 20px;
 
         @include respond-to(sm) {
             flex-direction: row;
-            width: auto;
+        }
+    }
+
+    &__description {
+        width: 100%;
+
+        @include respond-to(lg) {
+            width: 50%;
         }
 
-        .wp-block-button__link {
-            display: inline-block;
-            text-decoration: none;
-            padding: 12px 32px;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            text-align: center;
+        @include respond-to(xl) {
+            width: 30%;
         }
     }
 }

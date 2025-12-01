@@ -16,6 +16,7 @@ if ( ! function_exists( 'foxtrot_setup' ) ) :
 		add_theme_support( 'title-tag' );
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'editor-styles' );
+        add_theme_support( 'wp-block-styles' );
 		add_editor_style( 'build/style-theme.css' );
 
 		add_theme_support(

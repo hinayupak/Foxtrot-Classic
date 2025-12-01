@@ -6,23 +6,28 @@
  */
 
 function foxtrot_register_custom_blocks() {
-	// Path to the build directory where wp-scripts outputs the blocks
-	$build_dir = get_template_directory() . '/build/blocks';
+    // 1. Define the build directory path
+    $build_dir = get_template_directory() . '/build/blocks';
 
-	// Check if the directory exists
-	if ( ! file_exists( $build_dir ) ) {
-		return;
-	}
+    // 2. Performance: Early exit if the directory doesn't exist (prevents I/O operations)
+    if ( ! is_dir( $build_dir ) ) {
+        return;
+    }
 
-	// Get all subdirectories (which represent individual blocks)
-	$block_directories = glob( $build_dir . '/*', GLOB_ONLYDIR );
+    // 3. Scan for directories only
+    $block_directories = glob( $build_dir . '/*', GLOB_ONLYDIR );
 
-	if ( $block_directories ) {
-		foreach ( $block_directories as $block_dir ) {
-			// Register the block using the block.json inside the build folder
-			register_block_type( $block_dir . '/block.json' );
-		}
-	}
+    // 4. Safety: If glob fails or returns empty, stop here
+    if ( empty( $block_directories ) || ! is_array( $block_directories ) ) {
+        return;
+    }
+
+    foreach ( $block_directories as $block_dir ) {
+        // 5. Robustness: Only register if block.json explicitly exists
+        if ( file_exists( $block_dir . '/block.json' ) ) {
+            register_block_type( $block_dir );
+        }
+    }
 }
 add_action( 'init', 'foxtrot_register_custom_blocks' );
 

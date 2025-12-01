@@ -20,7 +20,12 @@ export default function Edit( { attributes, setAttributes } ) {
 
     // Block Height Preview Style
     const blockStyle = {
-        minHeight: minHeightLg || minHeightSm || '500px'
+        '--hero-h-sm': minHeightSm || '400px',
+        // Only add these to the style object if they exist
+        ...( minHeightMd && { '--hero-h-md': minHeightMd } ),
+        ...( minHeightLg && { '--hero-h-lg': minHeightLg } ),
+        ...( minHeightXl && { '--hero-h-xl': minHeightXl } ),
+        ...( minHeightXxl && { '--hero-h-xxl': minHeightXxl } ),
     };
 
     return (
@@ -186,8 +191,8 @@ export default function Edit( { attributes, setAttributes } ) {
 
             </InspectorControls>
 
-            <div { ...useBlockProps( { className: 'hero-block', style: blockStyle } ) }>
-                <div className="hero-block__bg">
+            <div { ...useBlockProps( { className: 'foxtrot-block hero-block', style: blockStyle } ) }>
+                <div className="hero-block__background">
                     { bgVideoUrl ? (
                         <video src={ bgVideoUrl } autoPlay muted loop playsInline />
                     ) : (
@@ -198,62 +203,74 @@ export default function Edit( { attributes, setAttributes } ) {
                     <div className="hero-block__overlay" style={ { background: bgFilter } }></div>
                 </div>
 
-                <div className="hero-block__content">
-                    {/* ... Keep content exactly as before ... */}
-                    <div className="hero-block__badge">
-						<MediaUploadCheck>
-							<MediaUpload
-								onSelect={ onSelectBadgeImage }
-								allowedTypes={ [ 'image', 'svg' ] }
-								value={ badgeImageId }
-								render={ ( { open } ) => (
-									<div className="hero-block__badge-img-wrapper" onClick={ open } style={{ cursor: 'pointer' }}>
-										<img src={ badgeImageUrl } alt="Badge" />
-									</div>
-								) }
-							/>
-						</MediaUploadCheck>
-						<RichText
-							tagName="span"
-							className="hero-block__badge-text"
-							value={ badgeText }
-							onChange={ ( val ) => setAttributes( { badgeText: val } ) }
-							placeholder={ __( 'Badge Text', 'foxtrot' ) }
-						/>
-					</div>
+                <div className="hero-block__inner">
+                    
+                    <div className="hero-block__row hero-block__row--top">
+                        <div className="hero-block__badge">
+                            <MediaUploadCheck>
+                                <MediaUpload
+                                    onSelect={ onSelectBadgeImage }
+                                    allowedTypes={ [ 'image', 'svg' ] }
+                                    value={ badgeImageId }
+                                    render={ ( { open } ) => (
+                                        <div className="hero-block__badge-img-wrapper" onClick={ open } style={{ cursor: 'pointer' }}>
+                                            <img src={ badgeImageUrl } alt="Badge" />
+                                        </div>
+                                    ) }
+                                />
+                            </MediaUploadCheck>
+                            <RichText
+                                tagName="span"
+                                className="hero-block__badge-text"
+                                value={ badgeText }
+                                onChange={ ( val ) => setAttributes( { badgeText: val } ) }
+                                placeholder={ __( 'Badge Text', 'foxtrot' ) }
+                            />
+                        </div>
 
-					<RichText
-						tagName={ TagName }
-						className="hero-block__title"
-						value={ title }
-						onChange={ ( val ) => setAttributes( { title: val } ) }
-						placeholder={ __( 'Write title...', 'foxtrot' ) }
-					/>
+                        <RichText
+                            tagName={ TagName }
+                            className="hero-block__heading"
+                            value={ title }
+                            onChange={ ( val ) => setAttributes( { title: val } ) }
+                            placeholder={ __( 'Write title...', 'foxtrot' ) }
+                        />
+                    </div>
 
-					<RichText
-						tagName="p"
-						className="hero-block__desc"
-						value={ description }
-						onChange={ ( val ) => setAttributes( { description: val } ) }
-						placeholder={ __( 'Write description...', 'foxtrot' ) }
-					/>
+                    <div className="hero-block__row hero-block__row--bottom">
+                        <div className="hero-block__buttons">
+                            <RichText
+                                tagName="span"
+                                className="wp-block-button__link"
+                                value={ btnPrimaryText }
+                                onChange={ ( val ) => setAttributes( { btnPrimaryText: val } ) }
+                                placeholder={ __( 'Primary Btn', 'foxtrot' ) }
+                            />
+    
+                            <span className="wp-block-button__link is-style-outline">
+                                <RichText
+                                    tagName="span"
+                                    value={ btnSecondaryText }
+                                    onChange={ ( val ) => setAttributes( { btnSecondaryText: val } ) }
+                                    placeholder={ __( 'Secondary Btn', 'foxtrot' ) }
+                                    allowedFormats={ [] } // Optional: prevents bold/italic inside the button
+                                />
 
-					<div className="hero-block__buttons">
-						<RichText
-							tagName="span"
-							className="wp-block-button__link"
-							value={ btnPrimaryText }
-							onChange={ ( val ) => setAttributes( { btnPrimaryText: val } ) }
-							placeholder={ __( 'Primary Btn', 'foxtrot' ) }
-						/>
-						<RichText
-							tagName="span"
-							className="wp-block-button__link is-style-outline"
-							value={ btnSecondaryText }
-							onChange={ ( val ) => setAttributes( { btnSecondaryText: val } ) }
-							placeholder={ __( 'Secondary Btn', 'foxtrot' ) }
-						/>
-					</div>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="13" viewBox="0 0 18 13" fill="none">
+                                    <path d="M1 6.5H16" stroke="#F8CF48" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                                    <path d="M12.3506 2L16.8506 6.5L12.3506 11" stroke="#F8CF48" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <RichText
+                            tagName="p"
+                            className="hero-block__desc"
+                            value={ description }
+                            onChange={ ( val ) => setAttributes( { description: val } ) }
+                            placeholder={ __( 'Write description...', 'foxtrot' ) }
+                        />
+                    </div>
                 </div>
             </div>
         </>

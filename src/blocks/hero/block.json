@@ -23,7 +23,7 @@
     "bgImageUrl": { "type": "string", "default": "https://via.placeholder.com/1920x1080" },
     "badgeImageId": { "type": "number" },
     "badgeImageUrl": { "type": "string", "default": "https://via.placeholder.com/50" },
-    "badgeText": { "type": "string", "default": "New Feature" },
+    "badgeText": { "type": "string", "default": "<strong>400+</strong> happy families" },
     "headingLevel": { "type": "string", "default": "h1" },
     "title": { "type": "string", "default": "Homebuying Help for Those Who Serve" },
     "description": { "type": "string", "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse varius." },
@@ -32,9 +32,14 @@
     "btnSecondaryText": { "type": "string", "default": "How we help you" },
     "btnSecondaryUrl": { "type": "string", "default": "#" },
     "btnPrimaryNewTab": { "type": "boolean", "default": false },
-    "btnSecondaryNewTab": { "type": "boolean", "default": false }
+    "btnSecondaryNewTab": { "type": "boolean", "default": false },
+    "minHeightSm": { "type": "string", "default": "500px" },
+    "minHeightMd": { "type": "string" },
+    "minHeightLg": { "type": "string", "default": "90vh" },
+    "minHeightXl": { "type": "string" },
+    "minHeightXxl": { "type": "string" }
   },
   "editorScript": "file:./index.js",
   "render": "file:./render.php",
-  "style": "file:./style.scss"
+  "style": "file:./style-index.css"
 }

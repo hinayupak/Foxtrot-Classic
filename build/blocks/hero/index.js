@@ -8,7 +8,7 @@
   \************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/hero","version":"1.0.0","title":"Hero Section","category":"foxtrot","icon":"cover-image","description":"Hero with video background, fallback image, badge, and dual buttons.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false},"attributes":{"bgVideoId":{"type":"number"},"bgVideoUrl":{"type":"string"},"bgFilter":{"type":"string","default":"linear-gradient(0deg, rgba(34, 34, 34, 0.00) 0%, rgba(34, 34, 34, 0.00) 67.03%, rgba(34, 34, 34, 0.60) 100%), linear-gradient(33deg, rgba(34, 34, 34, 0.50) 8.27%, rgba(34, 34, 34, 0.00) 32.69%)"},"bgImageId":{"type":"number"},"bgImageUrl":{"type":"string","default":"https://via.placeholder.com/1920x1080"},"badgeImageId":{"type":"number"},"badgeImageUrl":{"type":"string","default":"https://via.placeholder.com/50"},"badgeText":{"type":"string","default":"New Feature"},"headingLevel":{"type":"string","default":"h1"},"title":{"type":"string","default":"Homebuying Help for Those Who Serve"},"description":{"type":"string","default":"Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse varius."},"btnPrimaryText":{"type":"string","default":"Book a consultation"},"btnPrimaryUrl":{"type":"string","default":"#"},"btnSecondaryText":{"type":"string","default":"How we help you"},"btnSecondaryUrl":{"type":"string","default":"#"},"btnPrimaryNewTab":{"type":"boolean","default":false},"btnSecondaryNewTab":{"type":"boolean","default":false}},"editorScript":"file:./index.js","render":"file:./render.php","style":"file:./style.scss"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/hero","version":"1.0.0","title":"Hero Section","category":"foxtrot","icon":"cover-image","description":"Hero with video background, fallback image, badge, and dual buttons.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false},"attributes":{"bgVideoId":{"type":"number"},"bgVideoUrl":{"type":"string"},"bgFilter":{"type":"string","default":"linear-gradient(0deg, rgba(34, 34, 34, 0.00) 0%, rgba(34, 34, 34, 0.00) 67.03%, rgba(34, 34, 34, 0.60) 100%), linear-gradient(33deg, rgba(34, 34, 34, 0.50) 8.27%, rgba(34, 34, 34, 0.00) 32.69%)"},"bgImageId":{"type":"number"},"bgImageUrl":{"type":"string","default":"https://via.placeholder.com/1920x1080"},"badgeImageId":{"type":"number"},"badgeImageUrl":{"type":"string","default":"https://via.placeholder.com/50"},"badgeText":{"type":"string","default":"<strong>400+</strong> happy families"},"headingLevel":{"type":"string","default":"h1"},"title":{"type":"string","default":"Homebuying Help for Those Who Serve"},"description":{"type":"string","default":"Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse varius."},"btnPrimaryText":{"type":"string","default":"Book a consultation"},"btnPrimaryUrl":{"type":"string","default":"#"},"btnSecondaryText":{"type":"string","default":"How we help you"},"btnSecondaryUrl":{"type":"string","default":"#"},"btnPrimaryNewTab":{"type":"boolean","default":false},"btnSecondaryNewTab":{"type":"boolean","default":false},"minHeightSm":{"type":"string","default":"500px"},"minHeightMd":{"type":"string"},"minHeightLg":{"type":"string","default":"90vh"},"minHeightXl":{"type":"string"},"minHeightXxl":{"type":"string"}},"editorScript":"file:./index.js","render":"file:./render.php","style":"file:./style-index.css"}');
 
 /***/ }),
 
@@ -81,7 +81,20 @@ function Edit({
 
   // Block Height Preview Style
   const blockStyle = {
-    minHeight: minHeightLg || minHeightSm || '500px'
+    '--hero-h-sm': minHeightSm || '400px',
+    // Only add these to the style object if they exist
+    ...(minHeightMd && {
+      '--hero-h-md': minHeightMd
+    }),
+    ...(minHeightLg && {
+      '--hero-h-lg': minHeightLg
+    }),
+    ...(minHeightXl && {
+      '--hero-h-xl': minHeightXl
+    }),
+    ...(minHeightXxl && {
+      '--hero-h-xxl': minHeightXxl
+    })
   };
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Content Settings', 'foxtrot')
@@ -260,11 +273,11 @@ function Edit({
     }
   })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     ...(0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps)({
-      className: 'hero-block',
+      className: 'foxtrot-block hero-block',
       style: blockStyle
     })
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "hero-block__bg"
+    className: "hero-block__background"
   }, bgVideoUrl ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("video", {
     src: bgVideoUrl,
     autoPlay: true,
@@ -280,7 +293,9 @@ function Edit({
       background: bgFilter
     }
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "hero-block__content"
+    className: "hero-block__inner"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "hero-block__row hero-block__row--top"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "hero-block__badge"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUploadCheck, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUpload, {
@@ -309,21 +324,15 @@ function Edit({
     placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Badge Text', 'foxtrot')
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
     tagName: TagName,
-    className: "hero-block__title",
+    className: "hero-block__heading",
     value: title,
     onChange: val => setAttributes({
       title: val
     }),
     placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Write title...', 'foxtrot')
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
-    tagName: "p",
-    className: "hero-block__desc",
-    value: description,
-    onChange: val => setAttributes({
-      description: val
-    }),
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Write description...', 'foxtrot')
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "hero-block__row hero-block__row--bottom"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "hero-block__buttons"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
     tagName: "span",
@@ -333,14 +342,42 @@ function Edit({
       btnPrimaryText: val
     }),
     placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Primary Btn', 'foxtrot')
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "wp-block-button__link is-style-outline"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
     tagName: "span",
-    className: "wp-block-button__link is-style-outline",
     value: btnSecondaryText,
     onChange: val => setAttributes({
       btnSecondaryText: val
     }),
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Secondary Btn', 'foxtrot')
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Secondary Btn', 'foxtrot'),
+    allowedFormats: [] // Optional: prevents bold/italic inside the button
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "18",
+    height: "13",
+    viewBox: "0 0 18 13",
+    fill: "none"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+    d: "M1 6.5H16",
+    stroke: "#F8CF48",
+    strokeWidth: "1.5",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+    d: "M12.3506 2L16.8506 6.5L12.3506 11",
+    stroke: "#F8CF48",
+    strokeWidth: "1.5",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
+    tagName: "p",
+    className: "hero-block__desc",
+    value: description,
+    onChange: val => setAttributes({
+      description: val
+    }),
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Write description...', 'foxtrot')
   })))));
 }
 

@@ -42,7 +42,7 @@
     },
     "badgeText": {
       "type": "string",
-      "default": "New Feature"
+      "default": "<strong>400+</strong> happy families"
     },
     "headingLevel": {
       "type": "string",
@@ -79,9 +79,26 @@
     "btnSecondaryNewTab": {
       "type": "boolean",
       "default": false
+    },
+    "minHeightSm": {
+      "type": "string",
+      "default": "500px"
+    },
+    "minHeightMd": {
+      "type": "string"
+    },
+    "minHeightLg": {
+      "type": "string",
+      "default": "90vh"
+    },
+    "minHeightXl": {
+      "type": "string"
+    },
+    "minHeightXxl": {
+      "type": "string"
     }
   },
   "editorScript": "file:./index.js",
   "render": "file:./render.php",
-  "style": "file:./style.scss"
+  "style": "file:./style-index.css"
 }
