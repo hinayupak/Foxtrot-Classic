@@ -20,7 +20,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
     // Block Height Preview Style
     const blockStyle = {
-        '--hero-h-sm': minHeightSm || '400px',
+        '--hero-h-sm': minHeightSm || '421px',
         // Only add these to the style object if they exist
         ...( minHeightMd && { '--hero-h-md': minHeightMd } ),
         ...( minHeightLg && { '--hero-h-lg': minHeightLg } ),

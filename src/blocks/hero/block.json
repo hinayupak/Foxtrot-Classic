@@ -33,7 +33,7 @@
     "btnSecondaryUrl": { "type": "string", "default": "#" },
     "btnPrimaryNewTab": { "type": "boolean", "default": false },
     "btnSecondaryNewTab": { "type": "boolean", "default": false },
-    "minHeightSm": { "type": "string", "default": "500px" },
+    "minHeightSm": { "type": "string", "default": "421px" },
     "minHeightMd": { "type": "string" },
     "minHeightLg": { "type": "string", "default": "90vh" },
     "minHeightXl": { "type": "string" },

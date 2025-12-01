@@ -36,7 +36,7 @@
   color: #fff;
   padding: 50px 20px;
   box-sizing: border-box;
-  min-height: var(--hero-h-sm, var(--hero-h-md, var(--hero-h-lg, var(--hero-h-xl, var(--hero-h-xxl, 400px)))));
+  min-height: var(--hero-h-sm, var(--hero-h-md, var(--hero-h-lg, var(--hero-h-xl, var(--hero-h-xxl, 421px)))));
 }
 @media (min-width: 768px) {
   .hero-block {

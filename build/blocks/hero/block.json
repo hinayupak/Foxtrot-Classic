@@ -82,7 +82,7 @@
     },
     "minHeightSm": {
       "type": "string",
-      "default": "500px"
+      "default": "421px"
     },
     "minHeightMd": {
       "type": "string"
