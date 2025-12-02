@@ -33,7 +33,7 @@ if ( empty( $columns_data ) ) {
 // 2. Dynamic Grid Layout
 $col_count = count( $columns_data );
 $grid_style = "grid-template-columns: repeat({$col_count}, 1fr);";
-$inner_style = esc_attr( "display: grid; gap: 24px; {$grid_style}" );
+$inner_style = esc_attr( "{$grid_style}" );
 
 $duration = $attributes['animationDuration'] ?? 0.7;
 
@@ -68,7 +68,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                 </div>
                 
                 <?php if ( ! empty( $text ) ) : ?>
-                    <p class="counter-block__text"><?php echo wp_kses_post( $text ); ?></p>
+                    <div class="counter-block__text"><?php echo wp_kses_post( $text ); ?></div>
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>

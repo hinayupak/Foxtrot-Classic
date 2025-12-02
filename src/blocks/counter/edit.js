@@ -97,7 +97,7 @@ export default function Edit( { attributes, setAttributes } ) {
                             </div>
                             
                             <RichText
-                                tagName="p"
+                                tagName="div"
                                 className="counter-block__text"
                                 value={ col.txt }
                                 onChange={ ( val ) => updateAttr( `column${index+1}Text`, val ) }

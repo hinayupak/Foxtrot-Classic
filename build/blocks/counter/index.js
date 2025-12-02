@@ -178,7 +178,7 @@ function Edit({
     allowedFormats: [],
     disableLineBreaks: true
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
-    tagName: "p",
+    tagName: "div",
     className: "counter-block__text",
     value: col.txt,
     onChange: val => updateAttr(`column${index + 1}Text`, val),

@@ -8,7 +8,6 @@
     align-items: center;
     position: relative;
     width: 100%;
-    color: $primary;
     box-sizing: border-box;
     color: $text-main;
     font-family: $font-body;
@@ -26,13 +25,13 @@
 
     &__inner {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: 3fr;
         gap: 20px;
         max-width: 100%;
         width: 100%;
 
-        @include respond-to(sm) {
-            grid-template-columns: revert;
+        @include respond-to(max, sm) {
+            grid-template-columns: 1fr !important;
         }
 
         @include respond-to(xxl) {
@@ -41,6 +40,9 @@
     }
 
     &__col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
         border-left: 1px solid #A09A8C;
         padding-left: 20px;
 
