@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/counter",
+  "version": "1.2.0",
+  "title": "Counter Section",
+  "category": "foxtrot",
+  "icon": "ellipsis",
+  "description": "3 column grid with animated counter.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "align": ["full", "wide"],
+    "html": false,
+    "spacing": { "margin": true, "padding": true },
+    "color": { "text": true, "background": true }
+  },
+  "attributes": {
+    "column1Number": { "type": "string", "default": "25" },
+    "column1Suffix": { "type": "string", "default": "+" },
+    "column1Text": { "type": "string", "default": "Years of experience" },
+    "column2Number": { "type": "string", "default": "400.5" },
+    "column2Suffix": { "type": "string", "default": "+" },
+    "column2Text": { "type": "string", "default": "Families relocated" },
+    "column3Number": { "type": "string", "default": "200" },
+    "column3Suffix": { "type": "string", "default": "K+" },
+    "column3Text": { "type": "string", "default": "Lorem ipsum" },
+    "animationDuration": { "type": "number", "default": 0.7 },
+    "style": {
+      "type": "object",
+      "default": {
+        "color": { "background": "#BFB8A6" },
+        "spacing": { "padding": { "top": "40px", "bottom": "40px", "left": "20px", "right": "20px" } }
+      }
+    },
+    "isPreview": { "type": "boolean", "default": false }
+  },
+  "example": {
+    "attributes": { "isPreview": true },
+    "viewportWidth": 600
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css"
+}

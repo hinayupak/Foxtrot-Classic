@@ -1,0 +1,78 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.counter-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    color: $primary;
+    box-sizing: border-box;
+    color: $text-main;
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 150%; 
+
+    @include respond-to(md) {
+        font-size: 16px;
+    }
+
+    * {
+        @include transition(font-size);
+    }
+
+    &__inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(sm) {
+            grid-template-columns: revert;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+    }
+
+    &__col {
+        border-left: 1px solid #A09A8C;
+        padding-left: 20px;
+
+        @include respond-to(md) {
+            padding-left: 34px;
+        }
+    }
+
+    &__number,
+    &__suffix {
+        color: $primary;
+        font-family: $font-heading;
+        font-size: 70px;
+        font-weight: 500;
+        line-height: 100%;
+        letter-spacing: -3.6px;
+        text-transform: capitalize;
+
+        @include respond-to(sm) {
+            font-size: 50px;
+        }
+
+        @include respond-to(lg) {
+            font-size: 80px;
+        }
+
+        @include respond-to(xl) {
+            font-size: 100px;
+        }
+
+        @include respond-to(xxl) {
+            font-size: 120px;
+        }
+    }
+}
