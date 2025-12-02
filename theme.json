@@ -29,6 +29,7 @@
                 { "slug": "beige", "color": "#D7D2C4", "name": "Beige" },
                 { "slug": "white", "color": "#ffffff", "name": "White" },
                 { "slug": "dirty-white", "color": "#FEFEFE", "name": "Dirty White" },
+                { "slug": "beige-white", "color": "#FFFDF7", "name": "Beige White" },
                 { "slug": "black", "color": "#000000", "name": "Black" },
                 { "slug": "transparent", "color": "transparent", "name": "Transparent" }
             ]

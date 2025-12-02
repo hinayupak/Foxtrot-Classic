@@ -1,1 +1,306 @@
-(()=>{var e,t={178:(e,t,o)=>{"use strict";o(260),console.log("Foxtrot Theme: Assets Loaded")},260:()=>{document.addEventListener("DOMContentLoaded",()=>{const e=document.body,t=document.querySelector(".mobile-toggle"),o=document.querySelector(".offcanvas-close"),n=document.querySelector(".offcanvas-backdrop");t&&t.addEventListener("click",t=>{t.preventDefault(),e.classList.toggle("menu-open")}),o&&o.addEventListener("click",t=>{t.preventDefault(),e.classList.remove("menu-open")}),n&&n.addEventListener("click",()=>{e.classList.remove("menu-open")}),document.addEventListener("keydown",t=>{"Escape"===t.key&&e.classList.contains("menu-open")&&e.classList.remove("menu-open")});const r=document.querySelector(".mobile-navigation");r&&r.querySelectorAll(".menu-item-has-children").forEach(e=>{if(e.querySelector(".submenu-toggle"))return;const t=document.createElement("button");t.className="submenu-toggle",t.setAttribute("aria-label","Toggle Submenu"),t.innerHTML='<span class="icon-plus"></span>';const o=e.querySelector("a");o&&o.after(t),t.addEventListener("click",function(t){t.preventDefault(),t.stopPropagation(),e.classList.toggle("submenu-active"),t.currentTarget.classList.toggle("is-open")})})})}},o={};function n(e){var r=o[e];if(void 0!==r)return r.exports;var s=o[e]={exports:{}};return t[e](s,s.exports,n),s.exports}n.m=t,e=[],n.O=(t,o,r,s)=>{if(!o){var a=1/0;for(i=0;i<e.length;i++){for(var[o,r,s]=e[i],c=!0,l=0;l<o.length;l++)(!1&s||a>=s)&&Object.keys(n.O).every(e=>n.O[e](o[l]))?o.splice(l--,1):(c=!1,s<a&&(a=s));if(c){e.splice(i--,1);var u=r();void 0!==u&&(t=u)}}return t}s=s||0;for(var i=e.length;i>0&&e[i-1][2]>s;i--)e[i]=e[i-1];e[i]=[o,r,s]},n.n=e=>{var t=e&&e.__esModule?()=>e.default:()=>e;return n.d(t,{a:t}),t},n.d=(e,t)=>{for(var o in t)n.o(t,o)&&!n.o(e,o)&&Object.defineProperty(e,o,{enumerable:!0,get:t[o]})},n.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),(()=>{var e={694:0,573:0};n.O.j=t=>0===e[t];var t=(t,o)=>{var r,s,[a,c,l]=o,u=0;if(a.some(t=>0!==e[t])){for(r in c)n.o(c,r)&&(n.m[r]=c[r]);if(l)var i=l(n)}for(t&&t(o);u<a.length;u++)s=a[u],n.o(e,s)&&e[s]&&e[s][0](),e[s]=0;return n.O(i)},o=globalThis.webpackChunkfoxtrot=globalThis.webpackChunkfoxtrot||[];o.forEach(t.bind(null,0)),o.push=t.bind(null,o.push.bind(o))})();var r=n.O(void 0,[573],()=>n(178));r=n.O(r)})();
+/******/ (() => { // webpackBootstrap
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./src/js/index.js":
+/*!*************************!*\
+  !*** ./src/js/index.js ***!
+  \*************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _scss_style_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../scss/style.scss */ "./src/scss/style.scss");
+/* harmony import */ var _modules_header__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/header */ "./src/js/modules/header.js");
+/* harmony import */ var _modules_header__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_modules_header__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _modules_navigation__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/navigation */ "./src/js/modules/navigation.js");
+/* harmony import */ var _modules_navigation__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_modules_navigation__WEBPACK_IMPORTED_MODULE_2__);
+// Import SCSS so Webpack processes it
+
+
+// Import Modules
+
+
+console.log('Foxtrot Theme: Assets Loaded');
+
+/***/ }),
+
+/***/ "./src/js/modules/header.js":
+/*!**********************************!*\
+  !*** ./src/js/modules/header.js ***!
+  \**********************************/
+/***/ (() => {
+
+const header = document.querySelector('header.site-header');
+const headerBg = () => {
+  if (window.scrollY > 20) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+};
+
+// On croll
+window.addEventListener('scroll', headerBg);
+// On page load
+headerBg();
+
+/***/ }),
+
+/***/ "./src/js/modules/navigation.js":
+/*!**************************************!*\
+  !*** ./src/js/modules/navigation.js ***!
+  \**************************************/
+/***/ (() => {
+
+/**
+ * Navigation Module
+ * Handles Offcanvas toggle logic & Submenu Accordions
+ */
+
+const initNavigation = () => {
+  const body = document.body;
+
+  // --- 1. Offcanvas Toggles ---
+  const toggleBtn = document.querySelector('.mobile-toggle');
+  const closeBtn = document.querySelector('.offcanvas-close');
+  const backdrop = document.querySelector('.offcanvas-backdrop');
+  const toggleMenu = () => {
+    body.classList.toggle('menu-open');
+  };
+  if (toggleBtn) toggleBtn.addEventListener('click', e => {
+    e.preventDefault();
+    toggleMenu();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', e => {
+    e.preventDefault();
+    body.classList.remove('menu-open');
+  });
+  if (backdrop) backdrop.addEventListener('click', () => {
+    body.classList.remove('menu-open');
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && body.classList.contains('menu-open')) body.classList.remove('menu-open');
+  });
+
+  // --- 2. Mobile Submenu Logic (Fixed) ---
+  const mobileNav = document.querySelector('.mobile-navigation');
+  if (mobileNav) {
+    // Find all parent items
+    const parents = mobileNav.querySelectorAll('.menu-item-has-children');
+    parents.forEach(parent => {
+      // Check if toggle already exists to prevent duplicates on re-renders
+      if (parent.querySelector('.submenu-toggle')) return;
+
+      // Create the Toggle Button
+      const toggle = document.createElement('button');
+      toggle.className = 'submenu-toggle';
+      toggle.setAttribute('aria-label', 'Toggle Submenu');
+      toggle.innerHTML = '<span class="icon-plus"></span>';
+
+      // Append button after the link
+      const link = parent.querySelector('a');
+      if (link) {
+        link.after(toggle);
+      }
+
+      // Click Event
+      toggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation(); // Stop bubbling
+
+        // 1. Toggle class on the Parent LI (to show/hide submenu)
+        parent.classList.toggle('submenu-active');
+
+        // 2. Toggle class on the Button itself (to rotate icon)
+        // We use 'e.currentTarget' to guarantee we target the button
+        e.currentTarget.classList.toggle('is-open');
+      });
+    });
+  }
+};
+
+// Run on load
+document.addEventListener('DOMContentLoaded', initNavigation);
+
+/***/ }),
+
+/***/ "./src/scss/style.scss":
+/*!*****************************!*\
+  !*** ./src/scss/style.scss ***!
+  \*****************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/******/ 	// expose the modules object (__webpack_modules__)
+/******/ 	__webpack_require__.m = __webpack_modules__;
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/chunk loaded */
+/******/ 	(() => {
+/******/ 		var deferred = [];
+/******/ 		__webpack_require__.O = (result, chunkIds, fn, priority) => {
+/******/ 			if(chunkIds) {
+/******/ 				priority = priority || 0;
+/******/ 				for(var i = deferred.length; i > 0 && deferred[i - 1][2] > priority; i--) deferred[i] = deferred[i - 1];
+/******/ 				deferred[i] = [chunkIds, fn, priority];
+/******/ 				return;
+/******/ 			}
+/******/ 			var notFulfilled = Infinity;
+/******/ 			for (var i = 0; i < deferred.length; i++) {
+/******/ 				var [chunkIds, fn, priority] = deferred[i];
+/******/ 				var fulfilled = true;
+/******/ 				for (var j = 0; j < chunkIds.length; j++) {
+/******/ 					if ((priority & 1 === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every((key) => (__webpack_require__.O[key](chunkIds[j])))) {
+/******/ 						chunkIds.splice(j--, 1);
+/******/ 					} else {
+/******/ 						fulfilled = false;
+/******/ 						if(priority < notFulfilled) notFulfilled = priority;
+/******/ 					}
+/******/ 				}
+/******/ 				if(fulfilled) {
+/******/ 					deferred.splice(i--, 1)
+/******/ 					var r = fn();
+/******/ 					if (r !== undefined) result = r;
+/******/ 				}
+/******/ 			}
+/******/ 			return result;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	(() => {
+/******/ 		// getDefaultExport function for compatibility with non-harmony modules
+/******/ 		__webpack_require__.n = (module) => {
+/******/ 			var getter = module && module.__esModule ?
+/******/ 				() => (module['default']) :
+/******/ 				() => (module);
+/******/ 			__webpack_require__.d(getter, { a: getter });
+/******/ 			return getter;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/jsonp chunk loading */
+/******/ 	(() => {
+/******/ 		// no baseURI
+/******/ 		
+/******/ 		// object to store loaded and loading chunks
+/******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
+/******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
+/******/ 		var installedChunks = {
+/******/ 			"theme": 0,
+/******/ 			"./style-theme": 0
+/******/ 		};
+/******/ 		
+/******/ 		// no chunk on demand loading
+/******/ 		
+/******/ 		// no prefetching
+/******/ 		
+/******/ 		// no preloaded
+/******/ 		
+/******/ 		// no HMR
+/******/ 		
+/******/ 		// no HMR manifest
+/******/ 		
+/******/ 		__webpack_require__.O.j = (chunkId) => (installedChunks[chunkId] === 0);
+/******/ 		
+/******/ 		// install a JSONP callback for chunk loading
+/******/ 		var webpackJsonpCallback = (parentChunkLoadingFunction, data) => {
+/******/ 			var [chunkIds, moreModules, runtime] = data;
+/******/ 			// add "moreModules" to the modules object,
+/******/ 			// then flag all "chunkIds" as loaded and fire callback
+/******/ 			var moduleId, chunkId, i = 0;
+/******/ 			if(chunkIds.some((id) => (installedChunks[id] !== 0))) {
+/******/ 				for(moduleId in moreModules) {
+/******/ 					if(__webpack_require__.o(moreModules, moduleId)) {
+/******/ 						__webpack_require__.m[moduleId] = moreModules[moduleId];
+/******/ 					}
+/******/ 				}
+/******/ 				if(runtime) var result = runtime(__webpack_require__);
+/******/ 			}
+/******/ 			if(parentChunkLoadingFunction) parentChunkLoadingFunction(data);
+/******/ 			for(;i < chunkIds.length; i++) {
+/******/ 				chunkId = chunkIds[i];
+/******/ 				if(__webpack_require__.o(installedChunks, chunkId) && installedChunks[chunkId]) {
+/******/ 					installedChunks[chunkId][0]();
+/******/ 				}
+/******/ 				installedChunks[chunkId] = 0;
+/******/ 			}
+/******/ 			return __webpack_require__.O(result);
+/******/ 		}
+/******/ 		
+/******/ 		var chunkLoadingGlobal = globalThis["webpackChunkfoxtrot"] = globalThis["webpackChunkfoxtrot"] || [];
+/******/ 		chunkLoadingGlobal.forEach(webpackJsonpCallback.bind(null, 0));
+/******/ 		chunkLoadingGlobal.push = webpackJsonpCallback.bind(null, chunkLoadingGlobal.push.bind(chunkLoadingGlobal));
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["./style-theme"], () => (__webpack_require__("./src/js/index.js")))
+/******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
+/******/ 	
+/******/ })()
+;
+//# sourceMappingURL=theme.js.map

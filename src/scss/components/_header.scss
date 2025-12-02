@@ -42,9 +42,15 @@ $header-height: 80px;
     // Behavior: Sticky (Stays in flow, then sticks to top)
     position: sticky;
     top: 0;
-    background-color: rgb(255 255 255 / 70%);
+    background-color: $beige-white;
     border-bottom: 1px solid rgba(0,0,0,0.05);
-    backdrop-filter: blur(5px);
+
+    &.scrolled {
+        background-color: rgb(215 210 196 / 60%);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        border-bottom: 0;
+    }
 
     /* --- MODE 2: OVERLAY (Specific Pages) --- */
     // Behavior: Fixed (Sits ON TOP of content immediately)
@@ -54,11 +60,9 @@ $header-height: 80px;
         top: 0;
         left: 0;
         right: 0;
-        background-color: rgb(47 55 47 / 60%);
+        background-color: transparent;
         border-bottom: none;
         box-shadow: none;
-        backdrop-filter: blur(5px);
-        -webkit-backdrop-filter: blur(5px);
         
         // Note: If overlay pages have dark heros, you might want to force white text:
         // color: $white; 
@@ -88,6 +92,13 @@ $header-height: 80px;
                     background-color: $yellow;
                 }
             }
+        }
+
+        &.scrolled {
+            background-color: rgb(47 55 47 / 60%);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border-bottom: 0;
         }
     }
 
