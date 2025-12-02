@@ -39,7 +39,7 @@ const headerBg = () => {
   }
 };
 
-// On croll
+// On scroll
 window.addEventListener('scroll', headerBg);
 // On page load
 headerBg();

@@ -54,7 +54,14 @@
           }
         }
       }
-    }
+    },
+    "isPreview": { "type": "boolean", "default": false }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    },
+    "viewportWidth": 600
   },
   "editorScript": "file:./index.js",
   "render": "file:./render.php",

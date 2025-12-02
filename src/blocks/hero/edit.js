@@ -2,17 +2,31 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, InspectorControls, MediaUpload, MediaUploadCheck, URLInput } from '@wordpress/block-editor';
 import { PanelBody, Button, SelectControl, BaseControl, ToggleControl, TextareaControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
+// Preview image
+import blockPreviewImage from './assets/preview.jpg'; 
+
 export default function Edit( { attributes, setAttributes } ) {
     const { 
-        bgVideoId, bgVideoUrl, bgImageId, bgImageUrl, bgFilter, // <--- New Attribute
+        bgVideoId, bgVideoUrl, bgImageId, bgImageUrl, bgFilter,
         badgeImageId, badgeImageUrl, badgeText,
         headingLevel, title, description,
         btnPrimaryText, btnPrimaryUrl, btnPrimaryNewTab,
         btnSecondaryText, btnSecondaryUrl, btnSecondaryNewTab,
-        minHeightSm, minHeightMd, minHeightLg, minHeightXl, minHeightXxl
+        minHeightSm, minHeightMd, minHeightLg, minHeightXl, minHeightXxl,
+        isPreview
     } = attributes;
 
-    // ... (Keep your helper functions) ...
+    // Preview logic
+    if ( isPreview ) {
+        return (
+            <img 
+                src={ blockPreviewImage } 
+                alt={ __( 'Block Preview', 'foxtrot' ) } 
+                style={ { width: '100%', height: 'auto', display: 'block' } }
+            />
+        );
+    }
+
     const onSelectBgVideo = ( media ) => setAttributes( { bgVideoId: media.id, bgVideoUrl: media.url } );
     const onSelectBgImage = ( media ) => setAttributes( { bgImageId: media.id, bgImageUrl: media.url } );
     const onSelectBadgeImage = ( media ) => setAttributes( { badgeImageId: media.id, badgeImageUrl: media.url } );
@@ -21,7 +35,6 @@ export default function Edit( { attributes, setAttributes } ) {
     // Block Height Preview Style
     const blockStyle = {
         '--hero-h-sm': minHeightSm || '421px',
-        // Only add these to the style object if they exist
         ...( minHeightMd && { '--hero-h-md': minHeightMd } ),
         ...( minHeightLg && { '--hero-h-lg': minHeightLg } ),
         ...( minHeightXl && { '--hero-h-xl': minHeightXl } ),
@@ -31,26 +44,24 @@ export default function Edit( { attributes, setAttributes } ) {
     return (
         <>
             <InspectorControls>
-                {/* ... Keep Content Settings ... */}
+                {/* ... Content Settings ... */}
                 <PanelBody title={ __( 'Content Settings', 'foxtrot' ) }>
-                   {/* ... options ... */} 
                    <SelectControl
-						label={ __( 'Heading Level', 'foxtrot' ) }
-						value={ headingLevel }
-						options={ [
-							{ label: 'H1', value: 'h1' },
-							{ label: 'H2', value: 'h2' },
-							{ label: 'H3', value: 'h3' },
-							{ label: 'H4', value: 'h4' },
-							{ label: 'H5', value: 'h5' },
-						] }
-						onChange={ ( val ) => setAttributes( { headingLevel: val } ) }
-					/>
+                        label={ __( 'Heading Level', 'foxtrot' ) }
+                        value={ headingLevel }
+                        options={ [
+                            { label: 'H1', value: 'h1' },
+                            { label: 'H2', value: 'h2' },
+                            { label: 'H3', value: 'h3' },
+                            { label: 'H4', value: 'h4' },
+                            { label: 'H5', value: 'h5' },
+                        ] }
+                        onChange={ ( val ) => setAttributes( { headingLevel: val } ) }
+                    />
                 </PanelBody>
 
-                {/* ... Keep Badge Settings ... */}
+                {/* ... Badge Settings ... */}
                 <PanelBody title={ __( 'Badge Settings', 'foxtrot' ) } initialOpen={ false }>
-                    {/* ... options ... */}
                     <BaseControl label="Badge Icon">
                         <MediaUploadCheck>
                             <MediaUpload
@@ -73,7 +84,6 @@ export default function Edit( { attributes, setAttributes } ) {
                     </BaseControl>
                 </PanelBody>
 
-                {/* UPDATED: Background Media Panel */}
                 <PanelBody title={ __( 'Background & Overlay', 'foxtrot' ) } initialOpen={ false }>
                     <BaseControl label="Background Video">
                         <MediaUploadCheck>
@@ -110,7 +120,6 @@ export default function Edit( { attributes, setAttributes } ) {
 
                     <hr />
 
-                    {/* NEW: Overlay Filter Control */}
                     <TextareaControl
                         label={ __( 'Background Overlay (CSS)', 'foxtrot' ) }
                         help={ __( 'Enter a CSS gradient or color (e.g. linear-gradient(...) or rgba(0,0,0,0.5))', 'foxtrot' ) }
@@ -120,7 +129,6 @@ export default function Edit( { attributes, setAttributes } ) {
                     />
                 </PanelBody>
                 
-                {/* ... Keep Layout & Button Settings ... */}
                  <PanelBody title={ __( 'Layout & Dimensions', 'foxtrot' ) } initialOpen={ false }>
                     <p className="description" style={{marginBottom: '10px', fontSize: '12px', color: '#666'}}>
                         Set minimum height for different screen sizes.
@@ -154,40 +162,40 @@ export default function Edit( { attributes, setAttributes } ) {
                 </PanelBody>
                 
                 <PanelBody title={ __( 'Button Links', 'foxtrot' ) } initialOpen={ false }>
-					
-					<BaseControl label={ __( 'Primary Button', 'foxtrot' ) }>
-						<URLInput
-							className="block-editor-url-input__input"
-							value={ btnPrimaryUrl }
-							onChange={ ( val ) => setAttributes( { btnPrimaryUrl: val } ) }
-							autoFocus={ false }
-						/>
-						<ToggleControl
-							label={ __( 'Open in new tab', 'foxtrot' ) }
-							checked={ btnPrimaryNewTab }
-							onChange={ ( val ) => setAttributes( { btnPrimaryNewTab: val } ) }
-							style={{ marginTop: '10px' }}
-						/>
-					</BaseControl>
-					
-					<hr />
+                    
+                    <BaseControl label={ __( 'Primary Button', 'foxtrot' ) }>
+                        <URLInput
+                            className="block-editor-url-input__input"
+                            value={ btnPrimaryUrl }
+                            onChange={ ( val ) => setAttributes( { btnPrimaryUrl: val } ) }
+                            autoFocus={ false }
+                        />
+                        <ToggleControl
+                            label={ __( 'Open in new tab', 'foxtrot' ) }
+                            checked={ btnPrimaryNewTab }
+                            onChange={ ( val ) => setAttributes( { btnPrimaryNewTab: val } ) }
+                            style={{ marginTop: '10px' }}
+                        />
+                    </BaseControl>
+                    
+                    <hr />
 
-					<BaseControl label={ __( 'Secondary Button', 'foxtrot' ) }>
-						<URLInput
-							className="block-editor-url-input__input"
-							value={ btnSecondaryUrl }
-							onChange={ ( val ) => setAttributes( { btnSecondaryUrl: val } ) }
-							autoFocus={ false }
-						/>
-						<ToggleControl
-							label={ __( 'Open in new tab', 'foxtrot' ) }
-							checked={ btnSecondaryNewTab }
-							onChange={ ( val ) => setAttributes( { btnSecondaryNewTab: val } ) }
-							style={{ marginTop: '10px' }}
-						/>
-					</BaseControl>
+                    <BaseControl label={ __( 'Secondary Button', 'foxtrot' ) }>
+                        <URLInput
+                            className="block-editor-url-input__input"
+                            value={ btnSecondaryUrl }
+                            onChange={ ( val ) => setAttributes( { btnSecondaryUrl: val } ) }
+                            autoFocus={ false }
+                        />
+                        <ToggleControl
+                            label={ __( 'Open in new tab', 'foxtrot' ) }
+                            checked={ btnSecondaryNewTab }
+                            onChange={ ( val ) => setAttributes( { btnSecondaryNewTab: val } ) }
+                            style={{ marginTop: '10px' }}
+                        />
+                    </BaseControl>
 
-				</PanelBody>
+                </PanelBody>
 
             </InspectorControls>
 
@@ -199,7 +207,6 @@ export default function Edit( { attributes, setAttributes } ) {
                         <img src={ bgImageUrl } alt="Hero Background" />
                     ) }
                     
-                    {/* UPDATED: Apply the filter inline */}
                     <div className="hero-block__overlay" style={ { background: bgFilter } }></div>
                 </div>
 
@@ -253,7 +260,7 @@ export default function Edit( { attributes, setAttributes } ) {
                                     value={ btnSecondaryText }
                                     onChange={ ( val ) => setAttributes( { btnSecondaryText: val } ) }
                                     placeholder={ __( 'Secondary Btn', 'foxtrot' ) }
-                                    allowedFormats={ [] } // Optional: prevents bold/italic inside the button
+                                    allowedFormats={ [] } 
                                 />
 
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="13" viewBox="0 0 18 13" fill="none">

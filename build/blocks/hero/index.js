@@ -2,13 +2,23 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
+/***/ "./src/blocks/hero/assets/preview.jpg":
+/*!********************************************!*\
+  !*** ./src/blocks/hero/assets/preview.jpg ***!
+  \********************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+module.exports = __webpack_require__.p + "images/preview.d4116c09.jpg";
+
+/***/ }),
+
 /***/ "./src/blocks/hero/block.json":
 /*!************************************!*\
   !*** ./src/blocks/hero/block.json ***!
   \************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/hero","version":"1.0.0","title":"Hero Section","category":"foxtrot","icon":"cover-image","description":"Hero with video background, fallback image, badge, and dual buttons.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true}},"attributes":{"bgVideoId":{"type":"number"},"bgVideoUrl":{"type":"string"},"bgFilter":{"type":"string","default":"linear-gradient(0deg, rgba(34, 34, 34, 0.00) 0%, rgba(34, 34, 34, 0.00) 67.03%, rgba(34, 34, 34, 0.60) 100%), linear-gradient(33deg, rgba(34, 34, 34, 0.50) 8.27%, rgba(34, 34, 34, 0.00) 32.69%)"},"bgImageId":{"type":"number"},"bgImageUrl":{"type":"string"},"badgeImageId":{"type":"number"},"badgeImageUrl":{"type":"string"},"badgeText":{"type":"string","default":"<strong>400+</strong> happy families"},"headingLevel":{"type":"string","default":"h1"},"title":{"type":"string","default":"Homebuying Help for Those Who Serve"},"description":{"type":"string","default":"Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse varius."},"btnPrimaryText":{"type":"string","default":"Book a consultation"},"btnPrimaryUrl":{"type":"string","default":"#"},"btnSecondaryText":{"type":"string","default":"How we help you"},"btnSecondaryUrl":{"type":"string","default":"#"},"btnPrimaryNewTab":{"type":"boolean","default":false},"btnSecondaryNewTab":{"type":"boolean","default":false},"minHeightSm":{"type":"string","default":"421px"},"minHeightMd":{"type":"string"},"minHeightLg":{"type":"string"},"minHeightXl":{"type":"string"},"minHeightXxl":{"type":"string"},"style":{"type":"object","default":{"spacing":{"padding":{"top":"50px","bottom":"50px","left":"20px","right":"20px"}}}}},"editorScript":"file:./index.js","render":"file:./render.php","style":"file:./style-index.css"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/hero","version":"1.0.0","title":"Hero Section","category":"foxtrot","icon":"cover-image","description":"Hero with video background, fallback image, badge, and dual buttons.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true}},"attributes":{"bgVideoId":{"type":"number"},"bgVideoUrl":{"type":"string"},"bgFilter":{"type":"string","default":"linear-gradient(0deg, rgba(34, 34, 34, 0.00) 0%, rgba(34, 34, 34, 0.00) 67.03%, rgba(34, 34, 34, 0.60) 100%), linear-gradient(33deg, rgba(34, 34, 34, 0.50) 8.27%, rgba(34, 34, 34, 0.00) 32.69%)"},"bgImageId":{"type":"number"},"bgImageUrl":{"type":"string"},"badgeImageId":{"type":"number"},"badgeImageUrl":{"type":"string"},"badgeText":{"type":"string","default":"<strong>400+</strong> happy families"},"headingLevel":{"type":"string","default":"h1"},"title":{"type":"string","default":"Homebuying Help for Those Who Serve"},"description":{"type":"string","default":"Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse varius."},"btnPrimaryText":{"type":"string","default":"Book a consultation"},"btnPrimaryUrl":{"type":"string","default":"#"},"btnSecondaryText":{"type":"string","default":"How we help you"},"btnSecondaryUrl":{"type":"string","default":"#"},"btnPrimaryNewTab":{"type":"boolean","default":false},"btnSecondaryNewTab":{"type":"boolean","default":false},"minHeightSm":{"type":"string","default":"421px"},"minHeightMd":{"type":"string"},"minHeightLg":{"type":"string"},"minHeightXl":{"type":"string"},"minHeightXxl":{"type":"string"},"style":{"type":"object","default":{"spacing":{"padding":{"top":"50px","bottom":"50px","left":"20px","right":"20px"}}}},"isPreview":{"type":"boolean","default":false}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","render":"file:./render.php","style":"file:./style-index.css"}');
 
 /***/ }),
 
@@ -30,9 +40,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _assets_preview_jpg__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./assets/preview.jpg */ "./src/blocks/hero/assets/preview.jpg");
 
 
 
+
+
+// Preview image
 
 function Edit({
   attributes,
@@ -44,7 +58,6 @@ function Edit({
     bgImageId,
     bgImageUrl,
     bgFilter,
-    // <--- New Attribute
     badgeImageId,
     badgeImageUrl,
     badgeText,
@@ -61,10 +74,22 @@ function Edit({
     minHeightMd,
     minHeightLg,
     minHeightXl,
-    minHeightXxl
+    minHeightXxl,
+    isPreview
   } = attributes;
 
-  // ... (Keep your helper functions) ...
+  // Preview logic
+  if (isPreview) {
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
+      src: _assets_preview_jpg__WEBPACK_IMPORTED_MODULE_4__,
+      alt: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Block Preview', 'foxtrot'),
+      style: {
+        width: '100%',
+        height: 'auto',
+        display: 'block'
+      }
+    });
+  }
   const onSelectBgVideo = media => setAttributes({
     bgVideoId: media.id,
     bgVideoUrl: media.url
@@ -82,7 +107,6 @@ function Edit({
   // Block Height Preview Style
   const blockStyle = {
     '--hero-h-sm': minHeightSm || '421px',
-    // Only add these to the style object if they exist
     ...(minHeightMd && {
       '--hero-h-md': minHeightMd
     }),
@@ -351,7 +375,7 @@ function Edit({
       btnSecondaryText: val
     }),
     placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Secondary Btn', 'foxtrot'),
-    allowedFormats: [] // Optional: prevents bold/italic inside the button
+    allowedFormats: []
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     width: "18",
@@ -568,6 +592,29 @@ module.exports = window["React"];
 /******/ 			}
 /******/ 			Object.defineProperty(exports, '__esModule', { value: true });
 /******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/publicPath */
+/******/ 	(() => {
+/******/ 		var scriptUrl;
+/******/ 		if (globalThis.importScripts) scriptUrl = globalThis.location + "";
+/******/ 		var document = globalThis.document;
+/******/ 		if (!scriptUrl && document) {
+/******/ 			if (document.currentScript && document.currentScript.tagName.toUpperCase() === 'SCRIPT')
+/******/ 				scriptUrl = document.currentScript.src;
+/******/ 			if (!scriptUrl) {
+/******/ 				var scripts = document.getElementsByTagName("script");
+/******/ 				if(scripts.length) {
+/******/ 					var i = scripts.length - 1;
+/******/ 					while (i > -1 && (!scriptUrl || !/^http(s?):/.test(scriptUrl))) scriptUrl = scripts[i--].src;
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 		// When supporting browsers where an automatic publicPath is not supported you must specify an output.publicPath manually via configuration
+/******/ 		// or pass an empty string ("") and set the __webpack_public_path__ variable from your code to use your own logic.
+/******/ 		if (!scriptUrl) throw new Error("Automatic publicPath is not supported in this browser");
+/******/ 		scriptUrl = scriptUrl.replace(/^blob:/, "").replace(/#.*$/, "").replace(/\?.*$/, "").replace(/\/[^\/]+$/, "/");
+/******/ 		__webpack_require__.p = scriptUrl + "../../";
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/jsonp chunk loading */
