@@ -1,0 +1,141 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.card-block {
+    position: relative;
+    overflow: hidden;
+    min-height: 434px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: $dirty-white;
+    text-decoration: none;
+
+    * {
+        @include transition();
+    }
+
+    /* Background Image */
+    &__bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .placeholder-bg {
+            width: 100%;
+            height: 100%;
+            background-color: #555; /* Fallback color if no image */
+        }
+    }
+
+    /* Overlay */
+    &__overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none; /* Let clicks pass through to image if needed */
+
+        &::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            background: linear-gradient(180deg, rgba(34, 34, 34, 0.20) 0%, rgba(34, 34, 34, 0.50) 100%);
+            @include transition();
+
+            @include respond-to(md) {
+                opacity: 1;
+            }
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 1;
+            background: linear-gradient(180deg, rgba(34, 34, 34, 0.50) 0%, #222 100%);
+            @include transition();
+
+            @include respond-to(md) {
+                opacity: 0;
+            }
+        }
+    }
+
+    /* Content */
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: relative;
+        z-index: 4; /* Sit on top of image and overlay */
+        padding: 30px;
+        width: 100%;
+        box-sizing: border-box;
+
+        .heading {
+            color: $dirty-white;
+            margin: 0;
+        }
+
+        .text {
+            @include respond-to(md) {
+                max-height: 300px;
+                overflow: auto;
+            }
+        }
+
+        body:not(.block-editor-page) & {
+            .text,
+            .btn-container {
+                position: relative;
+                opacity: 1;
+                transform: translateY(0);
+
+                @include respond-to(md) {
+                    position: absolute;
+                    opacity: 0;
+                    transform: translateY(100%);
+                }
+            }
+        }
+    }
+
+    &:hover {
+        .card-block__overlay {
+            &::before {
+                opacity: 0;
+            }
+
+            &::after {
+                opacity: 1;
+            }
+        }
+
+        body:not(.block-editor-page) & {
+            .card-block__inner {
+                .text,
+                .btn-container {
+                    position: relative;
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+    }
+}

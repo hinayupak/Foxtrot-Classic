@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/card",
+  "version": "1.2.0",
+  "title": "Card",
+  "category": "foxtrot",
+  "icon": "id-alt",
+  "description": "A single card component.",
+  "textdomain": "foxtrot",
+  "attributes": {
+    "bgImageId": { "type": "number" },
+    "bgImageUrl": { "type": "string" },
+    "heading": { "type": "string", "default": "how we help" },
+    "text": { "type": "string", "default": "Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit." },
+    "btnText": { "type": "string", "default": "Learn more" },
+    "btnUrl": { "type": "string", "default": "#" },
+    "btnNewTab": { "type": "boolean", "default": false },
+    "isPreview": { "type": "boolean", "default": false },
+    "useDynamicContent": { "type": "boolean", "default": false },
+    "fallbackImageId": { "type": "number" },
+    "fallbackImageUrl": { "type": "string" },
+    "linkWholeCard": { "type": "boolean", "default": true }
+  },
+  "usesContext": [ "postId", "postType", "queryId" ],
+  "example": {
+    "attributes": { "isPreview": true },
+    "viewportWidth": 600
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css"
+}

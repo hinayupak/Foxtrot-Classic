@@ -1,3 +1,31 @@
+html {
+    box-sizing: border-box;
+
+    /* Apply to all scrollable elements */
+    scrollbar-width: thin;
+    scrollbar-color: $yellow transparent;
+    ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #f0f0f0;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+        background-color: #888;
+        border-radius: 10px;
+        border: 3px solid #f0f0f0;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: #555;
+    }
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
 body {
     background-color: $beige-white;
     margin: 0;

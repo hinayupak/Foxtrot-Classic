@@ -1,0 +1,70 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.foxtrot-three-column-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(md) {
+            gap: 40px;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+
+        .row-top {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+
+            @include respond-to(md) {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .heading {
+                margin: 0;
+            }
+
+            .col-right {
+                display: none;
+
+                @include respond-to(md) {
+                    display: block;
+                }
+            }
+        }
+
+        .row-middle {
+            .content {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 20px;
+
+                @include respond-to(md) {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+        }
+
+        .row-bottom {
+            display: flex;
+
+            @include respond-to(md) {
+                display: none;
+            }
+        }
+    }
+}

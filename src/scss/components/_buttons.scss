@@ -1,5 +1,6 @@
 .wp-block-button__link {
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 10px;
     background-color: $yellow;
@@ -14,6 +15,7 @@
     width: 100%;
     text-underline-offset: 2px;
     white-space: nowrap;
+    box-sizing: border-box;
     @include transition(); 
 
     @include respond-to(sm) {
