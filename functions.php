@@ -34,3 +34,11 @@ add_action( 'wp_enqueue_scripts', 'foxtrot_scripts' );
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/editor-settings.php';
 require get_template_directory() . '/inc/blocks.php';
+
+
+/**
+* Load CPTs
+*/
+foreach (glob(get_theme_file_path() . '/inc/post-types/*.php') as $file) {
+    require_once $file;
+}
