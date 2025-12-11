@@ -38,13 +38,23 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./src/blocks/featured-testimonial-slider/assets/preview.jpg":
+/*!*******************************************************************!*\
+  !*** ./src/blocks/featured-testimonial-slider/assets/preview.jpg ***!
+  \*******************************************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+module.exports = __webpack_require__.p + "images/preview.a3b9811d.jpg";
+
+/***/ }),
+
 /***/ "./src/blocks/featured-testimonial-slider/block.json":
 /*!***********************************************************!*\
   !*** ./src/blocks/featured-testimonial-slider/block.json ***!
   \***********************************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/featured-testimonial-slider","version":"1.0.0","title":"Featured Testimonial Slider","category":"foxtrot","icon":"editor-quote","description":"Featured testimonial slider fetching data from CPT.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true}},"attributes":{"bgFilter":{"type":"string","default":"linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 100%)"},"bgImageId":{"type":"number"},"bgImageUrl":{"type":"string"},"postsToShow":{"type":"number","default":3},"selectedCategories":{"type":"array","default":[],"items":{"type":"number"}},"orderBy":{"type":"string","default":"date"},"autoplay":{"type":"boolean","default":false},"autoplayDelay":{"type":"number","default":3000},"speed":{"type":"number","default":600},"loop":{"type":"boolean","default":true},"showPagination":{"type":"boolean","default":true},"showNavigation":{"type":"boolean","default":true},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}}}},"pauseOnHover":{"type":"boolean","default":true}},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/featured-testimonial-slider","version":"1.0.0","title":"Featured Testimonial Slider","category":"foxtrot","icon":"editor-quote","description":"Featured testimonial slider fetching data from CPT.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true}},"attributes":{"bgFilter":{"type":"string","default":"linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 100%)"},"bgImageId":{"type":"number"},"bgImageUrl":{"type":"string"},"postsToShow":{"type":"number","default":3},"selectedCategories":{"type":"array","default":[],"items":{"type":"number"}},"orderBy":{"type":"string","default":"date"},"autoplay":{"type":"boolean","default":false},"autoplayDelay":{"type":"number","default":3000},"speed":{"type":"number","default":600},"loop":{"type":"boolean","default":true},"showPagination":{"type":"boolean","default":true},"showNavigation":{"type":"boolean","default":true},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}}}},"pauseOnHover":{"type":"boolean","default":true},"isPreview":{"type":"boolean","default":false}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
 
 /***/ }),
 
@@ -70,6 +80,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _wordpress_server_side_render__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @wordpress/server-side-render */ "@wordpress/server-side-render");
 /* harmony import */ var _wordpress_server_side_render__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_wordpress_server_side_render__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _assets_preview_jpg__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./assets/preview.jpg */ "./src/blocks/featured-testimonial-slider/assets/preview.jpg");
+
 
 
 
@@ -83,8 +95,22 @@ function Edit({
   const {
     bgImageId,
     bgImageUrl,
-    bgFilter
+    bgFilter,
+    isPreview
   } = attributes;
+
+  // --- Preview ---
+  if (isPreview) {
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
+      src: _assets_preview_jpg__WEBPACK_IMPORTED_MODULE_6__,
+      alt: "Preview",
+      style: {
+        width: '100%',
+        height: 'auto',
+        display: 'block'
+      }
+    });
+  }
 
   // --- Handlers ---
   const onSelectMedia = media => {
@@ -492,6 +518,29 @@ module.exports = window["React"];
 /******/ 			}
 /******/ 			Object.defineProperty(exports, '__esModule', { value: true });
 /******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/publicPath */
+/******/ 	(() => {
+/******/ 		var scriptUrl;
+/******/ 		if (globalThis.importScripts) scriptUrl = globalThis.location + "";
+/******/ 		var document = globalThis.document;
+/******/ 		if (!scriptUrl && document) {
+/******/ 			if (document.currentScript && document.currentScript.tagName.toUpperCase() === 'SCRIPT')
+/******/ 				scriptUrl = document.currentScript.src;
+/******/ 			if (!scriptUrl) {
+/******/ 				var scripts = document.getElementsByTagName("script");
+/******/ 				if(scripts.length) {
+/******/ 					var i = scripts.length - 1;
+/******/ 					while (i > -1 && (!scriptUrl || !/^http(s?):/.test(scriptUrl))) scriptUrl = scripts[i--].src;
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 		// When supporting browsers where an automatic publicPath is not supported you must specify an output.publicPath manually via configuration
+/******/ 		// or pass an empty string ("") and set the __webpack_public_path__ variable from your code to use your own logic.
+/******/ 		if (!scriptUrl) throw new Error("Automatic publicPath is not supported in this browser");
+/******/ 		scriptUrl = scriptUrl.replace(/^blob:/, "").replace(/#.*$/, "").replace(/\?.*$/, "").replace(/\/[^\/]+$/, "/");
+/******/ 		__webpack_require__.p = scriptUrl + "../../";
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/jsonp chunk loading */

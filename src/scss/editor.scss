@@ -4,3 +4,20 @@
 .components-popover .block-editor-url-input {
     min-width: 100%;
 }
+
+.block-editor-inner-blocks {
+    width: 100%;
+}
+
+.editor-content {
+    width: 100%;
+    height: 100%;
+    border: 4px solid;
+    border-color: #2a90fc;
+    border-style: dashed;
+    border-radius: 5px;
+
+    .block-list-appender {
+        bottom: -40px;
+    }
+}

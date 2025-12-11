@@ -85,7 +85,17 @@
     "pauseOnHover": {
       "type": "boolean",
       "default": true
+    },
+    "isPreview": {
+      "type": "boolean",
+      "default": false
     }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    },
+    "viewportWidth": 600
   },
   "editorScript": "file:./index.js",
   "viewScript": "file:./view.js",

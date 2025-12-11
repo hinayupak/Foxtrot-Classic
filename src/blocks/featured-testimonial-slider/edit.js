@@ -19,9 +19,15 @@ import {
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import ServerSideRender from '@wordpress/server-side-render';
+import blockPreviewImage from './assets/preview.jpg'; 
 
 export default function Edit({ attributes, setAttributes }) {
-    const { bgImageId, bgImageUrl, bgFilter } = attributes;
+    const { bgImageId, bgImageUrl, bgFilter, isPreview } = attributes;
+
+    // --- Preview ---
+    if ( isPreview ) {
+        return <img src={ blockPreviewImage } alt="Preview" style={ { width: '100%', height: 'auto', display: 'block' } } />;
+    }
 
     // --- Handlers ---
     const onSelectMedia = (media) => {
