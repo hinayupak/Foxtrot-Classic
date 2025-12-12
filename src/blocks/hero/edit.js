@@ -116,6 +116,19 @@ export default function Edit( { attributes, setAttributes } ) {
                                 ) }
                             />
                         </MediaUploadCheck>
+                        
+                        {/* --- ADDED: Remove Image Button --- */}
+                        { bgImageUrl && (
+                            <Button 
+                                variant="link" 
+                                isDestructive 
+                                onClick={ () => setAttributes( { bgImageId: 0, bgImageUrl: '' } ) }
+                            >
+                                { __( 'Remove Image', 'foxtrot' ) }
+                            </Button>
+                        ) }
+                        {/* ---------------------------------- */}
+                        
                     </BaseControl>
 
                     <hr />
@@ -204,7 +217,8 @@ export default function Edit( { attributes, setAttributes } ) {
                     { bgVideoUrl ? (
                         <video src={ bgVideoUrl } autoPlay muted loop playsInline />
                     ) : (
-                        <img src={ bgImageUrl } alt="Hero Background" />
+                        // Only render img if URL exists
+                        bgImageUrl && <img src={ bgImageUrl } alt="Hero Background" />
                     ) }
                     
                     <div className="hero-block__overlay" style={ { background: bgFilter } }></div>

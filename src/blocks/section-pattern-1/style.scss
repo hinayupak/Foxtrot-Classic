@@ -1,0 +1,219 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+@import "~glightbox/dist/css/glightbox";
+
+.section-pattern-1-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    width: 100%;
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+    }
+
+    /* --- ROW TOP --- */
+    .row-top {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+
+        @include respond-to(lg) {
+            gap: 10%;
+            flex-direction: row;
+        }
+
+        .col-left {
+            width: 100%;
+            @include respond-to(lg) { width: 60%; }
+            .heading { margin: 0; }
+        }
+
+        .col-right {
+            width: 100%;
+            display: none;
+            @include respond-to(sm) {
+                display: flex;
+                justify-content: flex-start;
+                align-items: flex-end;
+            }
+            @include respond-to(lg) {
+                justify-content: flex-end;
+                width: 40%;
+            }
+        }
+    }
+
+    .btn-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+
+        @include respond-to(sm) { flex-direction: row; }
+        @include respond-to(xl) { justify-content: flex-end; }
+        
+        .is-style-outline { color: $font-body; }
+    }
+
+    /* --- ROW MIDDLE --- */
+    .row-middle {
+        width: 100%;
+        display: block;
+    }
+
+    /* --- VIDEO / MEDIA WRAPPER --- */
+    .foxtrot-video-wrapper {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background-color: #000;
+        isolation: isolate;
+        cursor: pointer;
+        display: block;
+        text-decoration: none;
+        
+        /* REMOVED GLOBAL MAX-HEIGHT HERE */
+        /* This fixes the inline YouTube issue */
+
+        /* Media Container */
+        .foxtrot-media-container {
+            position: relative;
+            width: 100%;
+            height: auto;
+            line-height: 0;
+            display: block;
+
+            video, 
+            iframe,
+            img,
+            .foxtrot-iframe-element {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16 / 9; /* Enforce 16:9 ratio by default */
+                object-fit: cover;
+                border: none;
+            }
+        }
+
+        /* Overlay */
+        .foxtrot-video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            background-color: rgba(34, 34, 34, 0.40);
+            z-index: 10;
+            transition: all 0.3s ease;
+            
+            pointer-events: auto; 
+
+            &:hover {
+                .foxtrot-play-btn { transform: scale(1.1); }
+            }
+        }
+
+        /* Play Button */
+        .foxtrot-play-btn {
+            appearance: none;
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none; 
+
+            svg {
+                display: block;
+                width: 50px;
+                height: 50px;
+                filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.3));
+
+                @include respond-to(sm) { width: 80px; height: 80px; }
+                @include respond-to(md) { width: 116px; height: 116px; }
+            }
+        }
+
+        /* STATE: ACTIVE (Playing inline) */
+        &.is-active {
+            .foxtrot-video-overlay {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        /* STATE: MODAL MODE ONLY (Lightbox Trigger) */
+        /* This class is added in render.php when openInModal is true */
+        &.foxtrot-glightbox {
+            max-height: 60vh;
+            
+            .foxtrot-media-container {
+                height: 100%;
+                
+                video, 
+                iframe,
+                img,
+                .foxtrot-iframe-element {
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+        }
+    }
+
+    /* Fallback Image Only (No Wrapper) */
+    img.foxtrot-main-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        max-height: 60vh;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    /* --- ROW BOTTOM (Columns) --- */
+    .row-bottom {
+        .row-bottom-inner {
+            gap: 20px;
+            @include respond-to(lg) { gap: 60px; }
+
+            .wp-block-column {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                border-left: 1px solid #E4E2DD;
+                padding-left: 30px;
+                p { margin: 0; }
+            }
+        }
+    }
+
+    /* --- ROW MOBILE --- */
+    .row-mobile {
+        display: flex;
+        @include respond-to(sm) { display: none; }
+    }
+}

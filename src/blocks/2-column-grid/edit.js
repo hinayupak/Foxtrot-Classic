@@ -85,15 +85,13 @@ export default function Edit({ attributes, setAttributes }) {
 
                     {/* Right Column */}
                     <div className="col col-right">
-                        <div className="editor-content">
-                            <div className="foxtrot-accordion-group">
-                                <InnerBlocks 
-                                    template={TEMPLATE} 
-                                    allowedBlocks={['core/details']}
-                                    templateLock={false} 
-                                    renderAppender={InnerBlocks.ButtonBlockAppender}
-                                />
-                            </div>
+                        <div className="foxtrot-accordion-group">
+                            <InnerBlocks 
+                                template={TEMPLATE} 
+                                allowedBlocks={['core/details']}
+                                templateLock={false} 
+                                renderAppender={InnerBlocks.ButtonBlockAppender}
+                            />
                         </div>
                     </div>
                 </div>
