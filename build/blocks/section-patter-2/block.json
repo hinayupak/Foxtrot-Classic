@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/section-pattern-2",
+  "version": "1.2.0",
+  "title": "Section Pattern 2",
+  "category": "foxtrot",
+  "icon": "schedule",
+  "description": "Heading, column grid with image and texts.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "align": [
+      "full",
+      "wide"
+    ],
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Our Guarantees"
+    },
+    "style": {
+      "type": "object",
+      "default": {
+        "color": {
+          "background": "#D7D2C4"
+        },
+        "spacing": {
+          "padding": {
+            "top": "100px",
+            "bottom": "100px",
+            "left": "20px",
+            "right": "20px"
+          }
+        }
+      }
+    },
+    "isPreview": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    },
+    "viewportWidth": 600
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

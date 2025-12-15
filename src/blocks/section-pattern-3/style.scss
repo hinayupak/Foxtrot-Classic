@@ -1,0 +1,95 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.section-pattern-3-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    width: 100%;
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xl) {
+            gap: 70px;
+            max-width: $content-size;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+    }
+
+    .row-top {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .row-bottom {
+        .row-bottom-inner {
+            gap: 15px;
+
+            .wp-block-column {
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    }
+
+    // List native style (Square, Decimal, Disc, Circle)
+    &:not(.list-icon-default):not(.list-icon-custom) {
+        ul, ol {
+            list-style-type: var(--list-style-type, disc) !important;
+            padding-left: 20px; 
+            margin-left: 0;
+            
+            li {
+                padding-left: 0;
+                &::before {
+                    display: none !important;
+                }
+            }
+        }
+    }
+
+    // Custom & default icons
+    &.list-icon-default,
+    &.list-icon-custom {
+        ul, ol {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            list-style: none !important;
+            padding-left: 0;
+            margin-left: 0;
+
+            @include respond-to(xl) { gap: 30px; }
+            
+            li {
+                padding-left: 40px;
+                position: relative;
+                
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 24px;
+                    height: 24px;
+                    background-image: var(--list-icon);
+                    background-repeat: no-repeat;
+                    background-size: contain;
+                    display: block;
+                }
+            }
+        }
+    }
+}

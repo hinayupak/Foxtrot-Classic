@@ -327,7 +327,8 @@ add_action( 'customize_register', 'foxtrot_customize_site_links' );
  * Allow SVG Uploads
  */
 function foxtrot_mime_types( $mimes ) {
-	$mimes['svg'] = 'image/svg+xml';
+    $mimes['svg'] = 'image/svg+xml';
+    $mimes['svgz'] = 'image/svg+xml';
 	return $mimes;
 }
 add_filter( 'upload_mimes', 'foxtrot_mime_types' );

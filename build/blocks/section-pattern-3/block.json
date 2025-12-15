@@ -1,0 +1,69 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/section-pattern-3",
+  "version": "1.2.0",
+  "title": "Section Pattern 3",
+  "category": "foxtrot",
+  "icon": "schedule",
+  "description": "Heading, subheading, and list icons.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "align": [
+      "full",
+      "wide"
+    ],
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "What You Get With Foxtrot"
+    },
+    "subheading": {
+      "type": "string",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    },
+    "listStyle": {
+      "type": "string",
+      "default": "default"
+    },
+    "iconId": {
+      "type": "number"
+    },
+    "iconUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": {
+            "top": "120px",
+            "bottom": "120px",
+            "left": "20px",
+            "right": "20px"
+          }
+        }
+      }
+    },
+    "isPreview": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    },
+    "viewportWidth": 600
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

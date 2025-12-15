@@ -1,0 +1,55 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.section-pattern-2-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    width: 100%;
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xl) {
+            gap: 70px;
+            max-width: $content-size;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+    }
+
+    .row-bottom {
+        .row-bottom-inner {
+            gap: 30px;
+            @include respond-to(lg) { gap: 60px; }
+
+            .wp-block-column {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                border-left: 1px solid #C1BCB0;
+                padding-left: 24px;
+
+                .wp-block-image {
+                    margin-bottom: 18px;
+                }
+
+                .wp-block-heading {
+                    margin-block-start: 0;
+                }
+
+                p {
+                    margin: 0;
+                }
+            }
+        }
+    }
+}

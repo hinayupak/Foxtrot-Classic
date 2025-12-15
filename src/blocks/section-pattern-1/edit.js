@@ -224,9 +224,7 @@ export default function Edit({ attributes, setAttributes }) {
 
                     {/* ROW BOTTOM */}
                     <div className="row row-bottom">
-                        <div className="block-insert-enabled"> 
-                            <InnerBlocks template={TEMPLATE} templateLock={false} />
-                        </div>
+                        <InnerBlocks template={TEMPLATE} templateLock={false} />
                     </div>
 
                 </div>

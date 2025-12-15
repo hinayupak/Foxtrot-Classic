@@ -5,7 +5,7 @@
   "version": "1.2.0",
   "title": "Section Pattern 1",
   "category": "foxtrot",
-  "icon": "playlist-video",
+  "icon": "schedule",
   "description": "Section with texts, media and buttons.",
   "textdomain": "foxtrot",
   "supports": {
@@ -69,8 +69,8 @@
       "default": {
         "spacing": {
           "padding": {
-            "top": "0px",
-            "bottom": "0px",
+            "top": "120px",
+            "bottom": "120px",
             "left": "20px",
             "right": "20px"
           }
