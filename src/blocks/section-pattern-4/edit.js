@@ -23,13 +23,13 @@ export default function Edit({ attributes, setAttributes }) {
 
     const TEMPLATE = [
         ['core/details', { summary: 'Accordion Item #1', showContent: true }, [
-            ['core/paragraph', { placeholder: 'Add details content here...' }]
+            ['core/paragraph', { placeholder: 'Add details content here...', content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.'}]
         ]],
         ['core/details', { summary: 'Accordion Item #2', showContent: false }, [
-            ['core/paragraph', { placeholder: 'Add details content here...' }]
+            ['core/paragraph', { placeholder: 'Add details content here...', content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.'}]
         ]],
         ['core/details', { summary: 'Accordion Item #3', showContent: false }, [
-            ['core/paragraph', { placeholder: 'Add details content here...' }]
+            ['core/paragraph', { placeholder: 'Add details content here...', content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.'}]
         ]],
     ];
 

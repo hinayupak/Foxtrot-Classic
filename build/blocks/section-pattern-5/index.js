@@ -8,7 +8,7 @@
   \*********************************************************/
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
-module.exports = __webpack_require__.p + "images/preview.825617a5.jpg";
+module.exports = __webpack_require__.p + "images/preview.f0cf3eb2.jpg";
 
 /***/ }),
 

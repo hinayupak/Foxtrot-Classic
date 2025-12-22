@@ -1,0 +1,250 @@
+@import "../../scss/abstract/variables";
+@import "../../scss/abstract/mixins";
+
+.tab-carousel-block {
+    position: relative;
+    width: 100%;
+
+    * {
+        @include transition(); 
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+
+        @include respond-to(md) {
+            gap: 40px;
+        }
+
+        .row-top {
+            padding-left: 20px;
+            padding-right: 20px;
+
+            @include respond-to(xxl) {
+                padding-left: 5vw;
+                padding-right: 5vw;
+            }
+        }
+
+        .row-middle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-left: 20px;
+            padding-right: 20px;
+
+            @include respond-to(xxl) {
+                padding-left: 5vw;
+                padding-right: 5vw;
+            }
+
+            .slider-navigation {
+                display: none;
+
+                @include respond-to(md) {
+                    display: flex;
+                }
+            }
+        }
+
+        .row-bottom {
+            padding-left: 20px;
+
+            @include respond-to(xxl) {
+                padding-left: 5vw;
+            }
+
+            @include respond-to(max, md) {
+                padding-right: 20px;
+            }
+        }
+
+        .row-mobile {
+            display: flex;
+            justify-content: center;
+            padding-left: 20px;
+            padding-right: 20px;
+
+            @include respond-to(xxl) {
+                padding-left: 5vw;
+                padding-right: 5vw;
+            }
+
+            @include respond-to(md) {
+                display: none;
+            }
+        }
+    }
+
+    .tabs-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        position: relative;
+        width: 100%;
+
+        @include respond-to(md) {
+            width: fit-content;
+        }
+
+        .tab-btn {
+            position: relative;
+            font-family: $font-body;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 150%;
+            letter-spacing: 0.42px;
+            text-transform: uppercase;
+            padding: 16px 28px;
+            border-radius: 0;
+            outline: 0;
+            background-color: transparent;
+            color: $text-main;
+            border: 0;
+
+            &.active,
+            &:hover {
+                background-color: $primary;
+                color: #fff;
+                cursor: pointer;
+
+                &::before,
+                + .item::before {
+                    display: none;
+                }
+            }
+
+            &::before {
+                content: "";
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 1px;
+                height: 75%;
+                background: #E4E2DD;
+
+                @include respond-to(max, sm) {
+                    display: none;
+                }
+            }
+
+            &:first-child:not(.active) {
+                &::after {
+                    content: "";
+                    position: absolute;
+                    right: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 1px;
+                    height: 60%;
+                    background: #ccc;
+
+                    @include respond-to(max, sm) {
+                        display: none;
+                    }
+                }
+            }
+
+            &:last-child {
+                &::before {
+                    display: none;
+                }
+            }
+
+            @include respond-to(max, sm) {
+                width: 100%;
+
+                &::before {
+                    display: none !important;
+                }
+            }
+        }
+    }
+
+    .slider-navigation {
+        .nav-controls {
+            gap: 15px;
+
+            .swiper-button {
+                position: static !important;
+                margin: 0 !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                color: inherit;
+                transition: background 0.3s ease;
+
+                &::after {
+                    display: none !important;
+                }
+
+                svg {
+                    width: 28px;
+                    height: 28px;
+                    display: flex;
+                }
+            }
+        } 
+    }
+
+    .slider-pagination {
+        position: relative;
+        padding-left: 20px;
+        padding-right: 20px;
+
+        @include respond-to(xxl) {
+            padding-left: 5vw;
+            padding-right: 5vw;
+        }
+
+        .swiper-pagination {
+            position: relative;
+            top: unset;
+            bottom: unset;
+            margin-top: 40px;
+
+            @include respond-to(md) {
+                margin-top: 20px;
+            }
+        }
+    }
+
+    .foxtrot-tab-pane {
+        position: relative;
+        width: 100%;
+
+        .swiper-slide {
+            &.card-block {
+                display: flex;
+            }
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// EDITOR
+// ----------------------------------------------------------------
+.editor-styles-wrapper {
+    .tab-carousel-block {
+        .foxtrot-tab-content {
+            .block-editor-block-list__layout {
+                .card-block {
+                    margin-block-start: 0;
+                    min-width: 32%;
+                }
+            }
+        }
+
+        .tabs-navigation {
+            align-items: center;
+
+            .add-tab-btn {
+                margin-left: 20px ;
+            }
+        }
+    }
+}

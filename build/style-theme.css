@@ -329,6 +329,12 @@ h5,
   box-shadow: none;
 }
 
+.swiper-pagination-bullet-active {
+  background: var(--wp--preset--color--yellow);
+  width: 20px;
+  border-radius: 10px;
+}
+
 /* -------------------------------------------------------------------------- */
 /*                                 Base Header                                */
 /* -------------------------------------------------------------------------- */

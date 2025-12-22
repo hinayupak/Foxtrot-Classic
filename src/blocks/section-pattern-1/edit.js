@@ -216,7 +216,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 <img 
                                     src={videoFallbackImageUrl} 
                                     alt="Fallback" 
-                                    style={{ width: '100%', height: 'auto', borderRadius: '8px', display: 'block' }}
+                                    style={{ width: '100%', height: 'auto', display: 'block' }}
                                 />
                             </div>
                         )}

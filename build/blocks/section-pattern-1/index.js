@@ -336,7 +336,6 @@ function Edit({
     style: {
       width: '100%',
       height: 'auto',
-      borderRadius: '8px',
       display: 'block'
     }
   }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {

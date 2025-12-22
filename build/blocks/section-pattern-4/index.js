@@ -73,17 +73,20 @@ function Edit({
     summary: 'Accordion Item #1',
     showContent: true
   }, [['core/paragraph', {
-    placeholder: 'Add details content here...'
+    placeholder: 'Add details content here...',
+    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.'
   }]]], ['core/details', {
     summary: 'Accordion Item #2',
     showContent: false
   }, [['core/paragraph', {
-    placeholder: 'Add details content here...'
+    placeholder: 'Add details content here...',
+    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.'
   }]]], ['core/details', {
     summary: 'Accordion Item #3',
     showContent: false
   }, [['core/paragraph', {
-    placeholder: 'Add details content here...'
+    placeholder: 'Add details content here...',
+    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.'
   }]]]];
   const blockProps = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps)({
     className: 'foxtrot-block section-pattern-4-block'

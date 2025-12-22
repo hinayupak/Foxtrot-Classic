@@ -142,7 +142,7 @@ export default function Edit( { attributes, setAttributes } ) {
                     />
                 </PanelBody>
                 
-                 <PanelBody title={ __( 'Layout & Dimensions', 'foxtrot' ) } initialOpen={ false }>
+                <PanelBody title={ __( 'Layout & Dimensions', 'foxtrot' ) } initialOpen={ false }>
                     <p className="description" style={{marginBottom: '10px', fontSize: '12px', color: '#666'}}>
                         Set minimum height for different screen sizes.
                     </p>

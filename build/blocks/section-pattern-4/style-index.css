@@ -206,5 +206,8 @@
 .section-pattern-4-block .foxtrot-accordion-group .wp-block-details:first-child summary {
   padding-top: 0;
 }
+.section-pattern-4-block .block-list-appender {
+  bottom: -70px;
+}
 
 /*# sourceMappingURL=style-index.css.map*/
