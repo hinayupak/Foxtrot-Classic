@@ -6,7 +6,7 @@
   "title": "Hero Section",
   "category": "foxtrot",
   "icon": "cover-image",
-  "description": "Hero with video background, fallback image, badge, and dual buttons.",
+  "description": "Hero section with background video/image, badge image/text, heading, long text, primary, and secondary button.",
   "textdomain": "foxtrot",
   "supports": {
     "align": [

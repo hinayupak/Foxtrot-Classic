@@ -1,0 +1,113 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.banner-pattern-2-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: #2F372F;
+    color: #fff;
+
+    * {
+        @include transition(); 
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(34, 34, 34, 0.40);
+        pointer-events: none;
+    }
+
+    // Default Height
+    min-height: var(--banner-pattern-2-h-sm, 
+        var(--banner-pattern-2-h-md, 
+            var(--banner-pattern-2-h-lg, 
+                var(--banner-pattern-2-h-xl, 
+                    var(--banner-pattern-2-h-xxl, 404px)
+                )
+            )
+        )
+    );
+
+    // MEDIUM (Tablet)
+    @include respond-to(md) {
+        min-height: var(--banner-pattern-2-h-md, var(--banner-pattern-2-h-sm));
+    }
+
+    // LARGE (Desktop)
+    @include respond-to(lg) {
+        min-height: var(--banner-pattern-2-h-lg, var(--banner-pattern-2-h-md, var(--banner-pattern-2-h-sm)));
+    }
+
+    // XL
+    @include respond-to(xl) {
+        min-height: var(--banner-pattern-2-h-xl, var(--banner-pattern-2-h-lg, var(--banner-pattern-2-h-md, var(--banner-pattern-2-h-sm))));
+    }
+
+    // XXL
+    @include respond-to(xxl) {
+        min-height: var(--banner-pattern-2-h-xxl, var(--banner-pattern-2-h-xl, var(--banner-pattern-2-h-lg, var(--banner-pattern-2-h-md, var(--banner-pattern-2-h-sm)))));
+    }
+
+    // --- CONTENT ---
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        position: relative;
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xl) {
+            flex-direction: row;
+            align-items: flex-end;
+            gap: 10%;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+            gap: 20%;
+        }
+
+        .col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 100%;
+
+            @include respond-to(xl) {
+                width: 60%;
+            }
+        }
+
+        .col-right {
+            width: 100%;
+            max-width: 100%;
+
+            @include respond-to(xl) {
+                width: 40%;
+            }
+        }
+    }
+
+    .btn-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+
+        @include respond-to(sm) { flex-direction: row; }
+        @include respond-to(xl) { justify-content: flex-end; }
+    }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/section-pattern-4",
+  "version": "1.2.0",
+  "title": "Section Pattern 4",
+  "category": "foxtrot",
+  "icon": "grid-view",
+  "description": "2 column, heading, subheading, button, accordion.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "align": [
+      "full",
+      "wide"
+    ],
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "What’s Getting in Your Way?"
+    },
+    "longText": {
+      "type": "string",
+      "default": "Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. Mi ut vel morbi nisl. Gravida vitae neque et in."
+    },
+    "btnText": {
+      "type": "string",
+      "default": "Explore Our Solutions"
+    },
+    "btnUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "btnNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": {
+            "top": "120px",
+            "bottom": "120px",
+            "left": "20px",
+            "right": "20px"
+          }
+        }
+      }
+    },
+    "isPreview": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    },
+    "viewportWidth": 400
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

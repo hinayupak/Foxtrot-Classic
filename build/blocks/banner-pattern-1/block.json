@@ -1,0 +1,108 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/banner-pattern-1",
+  "version": "1.0.0",
+  "title": "Banner Pattern 1",
+  "category": "foxtrot",
+  "icon": "align-center",
+  "description": "Banner section, container width, background image, heading, subheading, primary, and secondary button.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "align": [
+      "full",
+      "wide"
+    ],
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "attributes": {
+    "bgImageId": {
+      "type": "number"
+    },
+    "bgImageUrl": {
+      "type": "string"
+    },
+    "headingLevel": {
+      "type": "string",
+      "default": "h2"
+    },
+    "title": {
+      "type": "string",
+      "default": "100 Heroes Project"
+    },
+    "subheading": {
+      "type": "string",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    },
+    "btnPrimaryText": {
+      "type": "string",
+      "default": "Learn more"
+    },
+    "btnPrimaryUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "btnPrimaryNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "btnSecondaryText": {
+      "type": "string",
+      "default": "How we help you"
+    },
+    "btnSecondaryUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "btnSecondaryNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "minHeightSm": {
+      "type": "string",
+      "default": "384px"
+    },
+    "minHeightMd": {
+      "type": "string"
+    },
+    "minHeightLg": {
+      "type": "string"
+    },
+    "minHeightXl": {
+      "type": "string"
+    },
+    "minHeightXxl": {
+      "type": "string"
+    },
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": {
+            "top": "60px",
+            "bottom": "60px",
+            "left": "48px",
+            "right": "48px"
+          }
+        }
+      }
+    },
+    "isPreview": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    },
+    "viewportWidth": 600
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

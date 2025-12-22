@@ -1,0 +1,101 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.newsletter-block {
+    position: relative;
+    background-color: $beige;
+
+    @include respond-to(xxl) {
+        padding-right: 5vw;
+    }
+
+    .newsletter-block__inner {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+
+        // Desktop: Side by side
+        @include respond-to(lg) {
+            flex-direction: row;
+            align-items: stretch;
+        }
+    }
+
+    .col-image {
+        align-content: center;
+        width: 100%;
+
+        @include respond-to(lg) {
+            width: 45%;
+        }
+
+        .newsletter-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    .col-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        padding: 50px 24px;
+
+        @include respond-to(sm) {
+            padding: 50px 44px;
+        }
+
+        @include respond-to(lg) {
+            width: 55%;
+            padding: 60px 64px;
+        }
+    }
+
+    .heading {
+        margin-bottom: 20px;
+    }
+
+    .subheading {
+        margin-bottom: 35px;
+    }
+
+    .shortcode {
+        margin-bottom: 16px;
+    }
+
+    .newsletter-bottom-text {
+        font-size: 14px;
+    }
+
+    // --- SHORTCODE CONTAINER ---
+    .shortcode {
+        width: 100%;
+
+        // --- Editor Visuals (Shortcode Badge) ---
+        .shortcode-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #555;
+        }
+
+        .shortcode-empty {
+            padding: 20px;
+            border: 1px dashed #ccc;
+            background: rgba(255,255,255,0.5);
+            text-align: center;
+            color: #777;
+            border-radius: 4px;
+        }
+    }
+}
