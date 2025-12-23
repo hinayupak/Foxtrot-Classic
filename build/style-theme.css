@@ -1107,6 +1107,12 @@ body.menu-open .offcanvas-backdrop {
   }
 }
 
+@media (max-width: 640px) {
+  .btn-container {
+    width: 100%;
+  }
+}
+
 .wp-block-button__link {
   display: flex;
   justify-content: center;

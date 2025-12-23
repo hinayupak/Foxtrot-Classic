@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/tab-pattern-1",
+  "version": "1.9.0",
+  "title": "Tab Pattern 1",
+  "category": "foxtrot",
+  "icon": "columns",
+  "description": "Heading, tabs, button, text pattern with large heading, title heading, and long text.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": true, 
+      "padding": true
+    },
+    "background": {
+      "backgroundImage": true,
+      "backgroundSize": true
+    }
+  },
+  "attributes": {
+    "heading": { "type": "string", "default": "How It Works" },
+    "tabTitles": { "type": "array", "default": ["Buying A Home", "Selling A Home", "Rent"] },
+    "activeTab": { "type": "number", "default": 0 },
+
+    "btnText": { "type": "string", "default": "Book a consultation" },
+    "btnUrl": { "type": "string", "default": "#" },
+    "btnNewTab": { "type": "boolean", "default": false },
+
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": {
+            "top": "120px",
+            "bottom": "120px",
+            "left": "20px",
+            "right": "20px"
+          }
+        }
+      }
+    },
+
+    "isPreview": { "type": "boolean", "default": false }
+  },
+  "example": {
+    "attributes": { "isPreview": true },
+    "viewportWidth": 400
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

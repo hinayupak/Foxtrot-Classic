@@ -104,6 +104,10 @@
             color: $text-main;
             border: 0;
 
+            @include respond-to(max, sm) {
+                border-bottom: 1px solid #E4E2DD;
+            }
+
             &.active,
             &:hover {
                 background-color: $primary;
