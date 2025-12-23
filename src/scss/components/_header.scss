@@ -300,14 +300,14 @@ $header-height: 80px;
     box-shadow: 5px 0 20px rgba(0,0,0,0.1); 
     
     // Admin bar offset
-    body.admin-bar & {
-        top: 32px;
-        height: calc(100vh - 32px);
-        @media (max-width: 782px) {
-            top: 46px;
-            height: calc(100vh - 46px);
-        }
-    }
+    // body.admin-bar & {
+    //     top: 32px;
+    //     height: calc(100vh - 32px);
+    //     @media (max-width: 782px) {
+    //         top: 46px;
+    //         height: calc(100vh - 46px);
+    //     }
+    // }
 
     .offcanvas-inner {
         position: relative;
@@ -501,6 +501,9 @@ body.menu-open {
 
         // --- SUBMENU CONTAINER ---
         .sub-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
             position: absolute;
             top: 100%;
             left: 0;

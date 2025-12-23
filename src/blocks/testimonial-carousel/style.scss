@@ -1,0 +1,181 @@
+@import "../../scss/abstract/variables";
+@import "../../scss/abstract/mixins";
+
+.testimonial-carousel-block {
+    position: relative;
+    width: 100%;
+
+    * {
+        @include transition(); 
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 30px;
+        max-width: 100%;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+
+        @include respond-to(lg) {
+            gap: 40px;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+
+        .row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+    }
+
+    .desktop-nav {
+        display: none;
+
+        @include respond-to(md) {
+            display: flex;
+        }
+    }
+
+    .mobile-nav {
+        display: flex;
+        justify-content: center;
+
+        @include respond-to(md) {
+            display: none;
+        }
+    }
+
+    .slider-navigation {
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            .swiper-button {
+                position: static !important;
+                margin: 0 !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                color: inherit;
+                transition: background 0.3s ease;
+
+                &::after {
+                    display: none !important;
+                }
+
+                svg {
+                    width: 28px;
+                    height: 28px;
+                    display: flex;
+                }
+            }
+        } 
+    }
+
+    .slider-pagination {
+        position: relative;
+        padding-left: 20px;
+        padding-right: 20px;
+
+        @include respond-to(xxl) {
+            padding-left: 5vw;
+            padding-right: 5vw;
+        }
+
+        .swiper-pagination {
+            position: relative;
+            top: unset;
+            bottom: unset;
+
+            @include respond-to(md) {
+                margin-top: 20px;
+            }
+        }
+    }
+
+    .swiper-slide {
+        height: auto;
+
+        @include respond-to(md) {
+            display: flex;
+        }
+    }
+
+    .testimonial-card {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        border: 1px solid #E2E0DB;
+        padding: 30px;
+
+        .row-1 {
+            display: flex;
+            gap: 20px;
+
+            .col-left {
+                width: 35%;
+
+                .featured-image {
+                    height: 100%;
+
+                    img {
+                        height: 100%;
+                        object-fit: cover;
+                    }
+                }
+            }
+
+            .col-right {
+                width: 65%;
+                min-height: 100px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 20px;
+
+                .row {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                }
+            }
+        }
+
+        .ratings {
+            display: flex;
+            gap: 4px;
+        }
+
+        .title {
+            font-weight: 500;
+        }
+
+        .position {
+            font-size: 14px;
+        }
+
+        .content {
+            font-family: $font-heading;
+            font-size: 16px;
+            letter-spacing: -0.88px;
+
+            @include respond-to(md) {
+                max-height: 400px;
+                overflow: auto;
+                font-size: 22px;
+            }
+
+            p {
+                margin-block-start: 0;
+            }
+        }
+    }
+}

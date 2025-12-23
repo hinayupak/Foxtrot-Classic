@@ -1,0 +1,191 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/testimonial-carousel/style.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************/
+@keyframes fade-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@view-transition {
+  navigation: auto;
+  ::view-transition-group(h1, h2, h3, h4, h5, h6) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+    animation-name: fade-slide;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+}
+.testimonial-carousel-block {
+  position: relative;
+  width: 100%;
+}
+.testimonial-carousel-block * {
+  transition-property: all;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  transition-delay: 0s;
+}
+.testimonial-carousel-block__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 100%;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 1024px) {
+  .testimonial-carousel-block__inner {
+    gap: 40px;
+  }
+}
+@media (min-width: 1600px) {
+  .testimonial-carousel-block__inner {
+    max-width: var(--wp--style--global--content-size);
+  }
+}
+.testimonial-carousel-block__inner .row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.testimonial-carousel-block .desktop-nav {
+  display: none;
+}
+@media (min-width: 768px) {
+  .testimonial-carousel-block .desktop-nav {
+    display: flex;
+  }
+}
+.testimonial-carousel-block .mobile-nav {
+  display: flex;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .testimonial-carousel-block .mobile-nav {
+    display: none;
+  }
+}
+.testimonial-carousel-block .slider-navigation .nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.testimonial-carousel-block .slider-navigation .nav-controls .swiper-button {
+  position: static !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: inherit;
+  transition: background 0.3s ease;
+}
+.testimonial-carousel-block .slider-navigation .nav-controls .swiper-button::after {
+  display: none !important;
+}
+.testimonial-carousel-block .slider-navigation .nav-controls .swiper-button svg {
+  width: 28px;
+  height: 28px;
+  display: flex;
+}
+.testimonial-carousel-block .slider-pagination {
+  position: relative;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+@media (min-width: 1600px) {
+  .testimonial-carousel-block .slider-pagination {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+}
+.testimonial-carousel-block .slider-pagination .swiper-pagination {
+  position: relative;
+  top: unset;
+  bottom: unset;
+}
+@media (min-width: 768px) {
+  .testimonial-carousel-block .slider-pagination .swiper-pagination {
+    margin-top: 20px;
+  }
+}
+.testimonial-carousel-block .swiper-slide {
+  height: auto;
+}
+@media (min-width: 768px) {
+  .testimonial-carousel-block .swiper-slide {
+    display: flex;
+  }
+}
+.testimonial-carousel-block .testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  border: 1px solid #E2E0DB;
+  padding: 30px;
+}
+.testimonial-carousel-block .testimonial-card .row-1 {
+  display: flex;
+  gap: 20px;
+}
+.testimonial-carousel-block .testimonial-card .row-1 .col-left {
+  width: 35%;
+}
+.testimonial-carousel-block .testimonial-card .row-1 .col-left .featured-image {
+  height: 100%;
+}
+.testimonial-carousel-block .testimonial-card .row-1 .col-left .featured-image img {
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.testimonial-carousel-block .testimonial-card .row-1 .col-right {
+  width: 65%;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.testimonial-carousel-block .testimonial-card .row-1 .col-right .row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.testimonial-carousel-block .testimonial-card .ratings {
+  display: flex;
+  gap: 4px;
+}
+.testimonial-carousel-block .testimonial-card .title {
+  font-weight: 500;
+}
+.testimonial-carousel-block .testimonial-card .position {
+  font-size: 14px;
+}
+.testimonial-carousel-block .testimonial-card .content {
+  font-family: var(--wp--preset--font-family--albert-sans);
+  font-size: 16px;
+  letter-spacing: -0.88px;
+}
+@media (min-width: 768px) {
+  .testimonial-carousel-block .testimonial-card .content {
+    max-height: 400px;
+    overflow: auto;
+    font-size: 22px;
+  }
+}
+.testimonial-carousel-block .testimonial-card .content p {
+  margin-block-start: 0;
+}
+
+/*# sourceMappingURL=style-index.css.map*/

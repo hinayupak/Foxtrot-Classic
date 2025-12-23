@@ -580,16 +580,6 @@ body.menu-open .mobile-toggle span:nth-child(3) {
   padding: 20px;
   box-shadow: 5px 0 20px rgba(0, 0, 0, 0.1);
 }
-body.admin-bar .offcanvas-menu {
-  top: 32px;
-  height: calc(100vh - 32px);
-}
-@media (max-width: 782px) {
-  body.admin-bar .offcanvas-menu {
-    top: 46px;
-    height: calc(100vh - 46px);
-  }
-}
 .offcanvas-menu .offcanvas-inner {
   position: relative;
   height: 100%;
@@ -760,6 +750,9 @@ body.menu-open .offcanvas-backdrop {
   color: inherit;
 }
 .header-nav-desktop ul > li .sub-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   position: absolute;
   top: 100%;
   left: 0;
