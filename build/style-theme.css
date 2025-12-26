@@ -329,6 +329,11 @@ h5,
   box-shadow: none;
 }
 
+.swiper-pagination-bullet:hover {
+  opacity: 1;
+  background: var(--wp--preset--color--yellow);
+}
+
 .swiper-pagination-bullet-active {
   background: var(--wp--preset--color--yellow);
   width: 20px;
@@ -1097,6 +1102,25 @@ body.menu-open .offcanvas-backdrop {
 @media (max-width: 1024px) {
   .site-footer .footer-subscribe {
     width: 100%;
+  }
+}
+
+.foxtrot-block.bordered-top::after {
+  content: "";
+  width: 100%;
+  height: 1px;
+  background-color: #E4E2DD;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 1600px) {
+  .foxtrot-block.bordered-top::after {
+    padding: 0;
+    max-width: var(--wp--style--global--content-size);
   }
 }
 

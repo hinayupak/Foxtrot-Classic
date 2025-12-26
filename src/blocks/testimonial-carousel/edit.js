@@ -163,7 +163,7 @@ export default function Edit({ attributes, setAttributes }) {
                     </div>
 
                     {showPagination && (
-                        <div className="row row-bottom">
+                        <div className="editor-swiper-pagination">
                             <div className="dots-preview"><div className="dot active"></div><div className="dot"></div><div className="dot"></div></div>
                         </div>
                     )}

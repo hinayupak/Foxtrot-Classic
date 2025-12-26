@@ -1,3 +1,10 @@
+.swiper-pagination-bullet {
+    &:hover {
+        opacity: 1;
+        background: $yellow;
+    }
+}
+
 .swiper-pagination-bullet-active {
     background: $yellow;
     width: 20px;

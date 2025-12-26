@@ -122,6 +122,7 @@
 .tab-pattern-1-block .tabs-navigation {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   position: relative;
   width: 100%;
 }

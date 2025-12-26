@@ -201,6 +201,8 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                     <Button 
                                         variant="secondary" 
                                         onClick={handleAddTab}
+                                        style={{ marginLeft: '20px' }}
+                                        className='add-tab-btn'
                                     >
                                         {__('+ Add Tab', 'foxtrot')}
                                     </Button>

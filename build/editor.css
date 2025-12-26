@@ -38,4 +38,28 @@
   border-radius: 10px;
 }
 
+.editor-swiper-pagination .dots-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+.editor-swiper-pagination .dots-preview .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background-color: #000;
+  opacity: 0.2;
+}
+.editor-swiper-pagination .dots-preview .dot:hover {
+  opacity: 1;
+  background-color: #f8cf48;
+}
+.editor-swiper-pagination .dots-preview .dot.active {
+  opacity: 1;
+  width: 20px;
+  border-radius: 10px;
+  background-color: #f8cf48;
+}
+
 /*# sourceMappingURL=editor.css.map*/

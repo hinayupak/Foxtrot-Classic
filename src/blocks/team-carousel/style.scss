@@ -1,0 +1,313 @@
+@import "../../scss/abstract/variables";
+@import "../../scss/abstract/mixins";
+
+.team-carousel-block {
+    position: relative;
+    width: 100%;
+
+    * {
+        @include transition(); 
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 30px;
+
+        @include respond-to(lg) {
+            gap: 40px;
+        }
+
+        .row-top {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 0 20px;
+            max-width: 100%;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+
+            @include respond-to(md) {
+                flex-direction: row;
+                align-items: flex-end;
+            }
+
+            @include respond-to(xxl) {
+                padding: 0;
+                max-width: $content-size;
+            }
+        }
+
+        .row-middle {
+            @include respond-to(max, md) {
+                padding: 0 20px;
+            }
+        }
+
+        .row-pagination {
+            padding: 0 20px;
+        }
+    }
+
+    .btn-container {
+        display: flex;
+        gap: 20px;
+
+        .is-style-outline {
+            color: $primary;
+        }
+    }
+
+    .desktop-btn-container {
+        display: none;
+
+        @include respond-to(md) {
+            display: flex;
+        }
+    }
+
+    .mobile-btn-container {
+        display: flex;
+        flex-direction: column;
+        padding: 0 20px;
+
+        @include respond-to(md) {
+            display: none;
+        }
+    }
+
+    .slider-navigation {
+        .swiper-button {
+            color: $primary;
+
+            &:hover {
+                color: $yellow;
+            }
+        }
+
+        @include respond-to(max, md) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .nav-controls {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+
+                .swiper-button {
+                    position: static !important;
+                    margin: 0 !important;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    color: inherit;
+                    transition: background 0.3s ease;
+
+                    &::after {
+                        display: none !important;
+                    }
+
+                    svg {
+                        width: 28px;
+                        height: 28px;
+                        display: flex;
+                    }
+                }
+            }
+        } 
+    }
+
+    .slider-pagination {
+        position: relative;
+        padding-left: 20px;
+        padding-right: 20px;
+
+        @include respond-to(xxl) {
+            padding-left: 5vw;
+            padding-right: 5vw;
+        }
+
+        .swiper-pagination {
+            position: relative;
+            top: unset;
+            bottom: unset;
+
+            @include respond-to(md) {
+                margin-top: 20px;
+            }
+        }
+    }
+
+    .swiper-slide {
+        height: auto;
+
+        @include respond-to(md) {
+            display: flex;
+        }
+    }
+
+    .team-card {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background-color: gray;
+        overflow: hidden;
+
+        p {
+            margin-block-start: 0;
+            margin-block-end: 0;
+        }
+
+        .static {
+            display: flex;
+            position: relative;
+            color: #fff;
+            overflow: hidden;
+            height: 100%;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                z-index: 2;
+                pointer-events: none;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(180deg, rgba(34, 34, 34, 0.00) 56.36%, rgba(34, 34, 34, 0.50) 100%);
+            }
+
+            .featured-image {
+                z-index: 1;
+                width: 100%;
+
+                 img {
+                    width: 100%;
+                    height: 100%;
+                    aspect-ratio: 5/6;
+                    object-fit: cover;
+                    object-position: center;
+
+                    @include respond-to(sm) {
+                        aspect-ratio: 1/1;
+                    }
+
+                    @include respond-to(md) {
+                        aspect-ratio: 3/4;
+                    }
+                 }
+            }
+
+            .texts {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                position: absolute;
+                bottom: 0;
+                z-index: 3;
+                padding: 16px 20px;
+
+            }
+        }
+
+        .hovered {
+            display: flex;
+            flex-grow: 1;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            background-color: $beige;
+            padding: 20px;
+            width: -webkit-fill-available;
+            width: -moz-available;
+            width: stretch;
+            
+            // hidden effect
+            opacity: 0;
+            position: absolute;
+            transform: translateX(-100%);
+            z-index: 0;
+
+            .texts {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            hr {
+                outline: none;
+                border: 0;
+                background-color: #C1BCB0;
+                width: 100%;
+                height: 1px;
+            }
+
+            .content {
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 150%;
+                overflow: auto;
+
+
+                @include respond-to(md) {
+                    max-height: 40vh;
+                }
+
+                @include respond-to(lg) {
+                    max-height: 30vh;
+                }
+
+                @include respond-to(xl) {
+                    max-height: 20vh;
+                }
+
+                @include respond-to(xxl) {
+                    max-height: 25vh;
+                }
+            }
+
+            .socials {
+                display: flex;
+                gap: 8px;
+
+                a {
+                    text-decoration: none;
+
+                    &:hover {
+                        svg {
+                            path {
+                                fill: $yellow;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .position {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 150%;
+        }
+
+        &:hover {
+            .static {
+                display: none;
+            }
+
+            .hovered {
+                opacity: 1;
+                position: relative;
+                transform: translateX(0);
+                z-index: 5;
+            }
+        }
+    }
+}

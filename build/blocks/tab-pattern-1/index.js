@@ -275,7 +275,11 @@ function Edit({
     text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Tab', 'foxtrot')
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
     variant: "secondary",
-    onClick: handleAddTab
+    onClick: handleAddTab,
+    style: {
+      marginLeft: '20px'
+    },
+    className: "add-tab-btn"
   }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('+ Add Tab', 'foxtrot'))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "btn-container"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {

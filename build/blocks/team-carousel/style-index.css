@@ -1,0 +1,310 @@
+/*!************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/team-carousel/style.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************/
+@keyframes fade-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@view-transition {
+  navigation: auto;
+  ::view-transition-group(h1, h2, h3, h4, h5, h6) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+    animation-name: fade-slide;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+}
+.team-carousel-block {
+  position: relative;
+  width: 100%;
+}
+.team-carousel-block * {
+  transition-property: all;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  transition-delay: 0s;
+}
+.team-carousel-block__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+}
+@media (min-width: 1024px) {
+  .team-carousel-block__inner {
+    gap: 40px;
+  }
+}
+.team-carousel-block__inner .row-top {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0 20px;
+  max-width: 100%;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 768px) {
+  .team-carousel-block__inner .row-top {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+@media (min-width: 1600px) {
+  .team-carousel-block__inner .row-top {
+    padding: 0;
+    max-width: var(--wp--style--global--content-size);
+  }
+}
+@media (max-width: 768px) {
+  .team-carousel-block__inner .row-middle {
+    padding: 0 20px;
+  }
+}
+.team-carousel-block__inner .row-pagination {
+  padding: 0 20px;
+}
+.team-carousel-block .btn-container {
+  display: flex;
+  gap: 20px;
+}
+.team-carousel-block .btn-container .is-style-outline {
+  color: var(--wp--preset--color--primary);
+}
+.team-carousel-block .desktop-btn-container {
+  display: none;
+}
+@media (min-width: 768px) {
+  .team-carousel-block .desktop-btn-container {
+    display: flex;
+  }
+}
+.team-carousel-block .mobile-btn-container {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+}
+@media (min-width: 768px) {
+  .team-carousel-block .mobile-btn-container {
+    display: none;
+  }
+}
+.team-carousel-block .slider-navigation .swiper-button {
+  color: var(--wp--preset--color--primary);
+}
+.team-carousel-block .slider-navigation .swiper-button:hover {
+  color: var(--wp--preset--color--yellow);
+}
+@media (max-width: 768px) {
+  .team-carousel-block .slider-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .team-carousel-block .slider-navigation .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .team-carousel-block .slider-navigation .nav-controls .swiper-button {
+    position: static !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: inherit;
+    transition: background 0.3s ease;
+  }
+  .team-carousel-block .slider-navigation .nav-controls .swiper-button::after {
+    display: none !important;
+  }
+  .team-carousel-block .slider-navigation .nav-controls .swiper-button svg {
+    width: 28px;
+    height: 28px;
+    display: flex;
+  }
+}
+.team-carousel-block .slider-pagination {
+  position: relative;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+@media (min-width: 1600px) {
+  .team-carousel-block .slider-pagination {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+}
+.team-carousel-block .slider-pagination .swiper-pagination {
+  position: relative;
+  top: unset;
+  bottom: unset;
+}
+@media (min-width: 768px) {
+  .team-carousel-block .slider-pagination .swiper-pagination {
+    margin-top: 20px;
+  }
+}
+.team-carousel-block .swiper-slide {
+  height: auto;
+}
+@media (min-width: 768px) {
+  .team-carousel-block .swiper-slide {
+    display: flex;
+  }
+}
+.team-carousel-block .team-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: gray;
+  overflow: hidden;
+}
+.team-carousel-block .team-card p {
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+.team-carousel-block .team-card .static {
+  display: flex;
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+  height: 100%;
+}
+.team-carousel-block .team-card .static::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(34, 34, 34, 0) 56.36%, rgba(34, 34, 34, 0.5) 100%);
+}
+.team-carousel-block .team-card .static .featured-image {
+  z-index: 1;
+  width: 100%;
+}
+.team-carousel-block .team-card .static .featured-image img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 5/6;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+@media (min-width: 640px) {
+  .team-carousel-block .team-card .static .featured-image img {
+    aspect-ratio: 1/1;
+  }
+}
+@media (min-width: 768px) {
+  .team-carousel-block .team-card .static .featured-image img {
+    aspect-ratio: 3/4;
+  }
+}
+.team-carousel-block .team-card .static .texts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: absolute;
+  bottom: 0;
+  z-index: 3;
+  padding: 16px 20px;
+}
+.team-carousel-block .team-card .hovered {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: var(--wp--preset--color--beige);
+  padding: 20px;
+  width: -webkit-fill-available;
+  width: -moz-available;
+  width: stretch;
+  opacity: 0;
+  position: absolute;
+  transform: translateX(-100%);
+  z-index: 0;
+}
+.team-carousel-block .team-card .hovered .texts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.team-carousel-block .team-card .hovered hr {
+  outline: none;
+  border: 0;
+  background-color: #C1BCB0;
+  width: 100%;
+  height: 1px;
+}
+.team-carousel-block .team-card .hovered .content {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  overflow: auto;
+}
+@media (min-width: 768px) {
+  .team-carousel-block .team-card .hovered .content {
+    max-height: 40vh;
+  }
+}
+@media (min-width: 1024px) {
+  .team-carousel-block .team-card .hovered .content {
+    max-height: 30vh;
+  }
+}
+@media (min-width: 1440px) {
+  .team-carousel-block .team-card .hovered .content {
+    max-height: 20vh;
+  }
+}
+@media (min-width: 1600px) {
+  .team-carousel-block .team-card .hovered .content {
+    max-height: 25vh;
+  }
+}
+.team-carousel-block .team-card .hovered .socials {
+  display: flex;
+  gap: 8px;
+}
+.team-carousel-block .team-card .hovered .socials a {
+  text-decoration: none;
+}
+.team-carousel-block .team-card .hovered .socials a:hover svg path {
+  fill: var(--wp--preset--color--yellow);
+}
+.team-carousel-block .team-card .position {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 150%;
+}
+.team-carousel-block .team-card:hover .static {
+  display: none;
+}
+.team-carousel-block .team-card:hover .hovered {
+  opacity: 1;
+  position: relative;
+  transform: translateX(0);
+  z-index: 5;
+}
+
+/*# sourceMappingURL=style-index.css.map*/

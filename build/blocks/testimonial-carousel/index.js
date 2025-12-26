@@ -337,7 +337,7 @@ function Edit({
       label: "Testimonial Carousel"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Spinner, null))
   })), showPagination && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "row row-bottom"
+    className: "editor-swiper-pagination"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "dots-preview"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
