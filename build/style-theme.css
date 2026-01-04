@@ -374,6 +374,8 @@ h5,
 }
 @media (min-width: 1600px) {
   .site-header .site-header__inner {
+    padding-left: 0;
+    padding-right: 0;
     max-width: var(--wp--style--global--content-size);
   }
 }

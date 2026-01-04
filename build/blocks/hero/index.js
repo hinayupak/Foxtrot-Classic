@@ -344,8 +344,7 @@ function Edit({
         cursor: 'pointer'
       }
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
-      src: badgeImageUrl,
-      alt: "Badge"
+      src: badgeImageUrl
     }))
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
     tagName: "span",

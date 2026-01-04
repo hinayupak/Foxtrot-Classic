@@ -34,6 +34,8 @@ $header-height: 80px;
         }
 
         @include respond-to(xxl) {
+            padding-left: 0;
+            padding-right: 0;
             max-width: $content-size;
         }
     }

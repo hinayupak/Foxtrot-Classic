@@ -235,7 +235,7 @@ export default function Edit( { attributes, setAttributes } ) {
                                     value={ badgeImageId }
                                     render={ ( { open } ) => (
                                         <div className="hero-block__badge-img-wrapper" onClick={ open } style={{ cursor: 'pointer' }}>
-                                            <img src={ badgeImageUrl } alt="Badge" />
+                                            <img src={ badgeImageUrl } />
                                         </div>
                                     ) }
                                 />
