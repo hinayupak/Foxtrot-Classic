@@ -1,5 +1,8 @@
-@import "../../scss/abstract/variables";
 @import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
 
 .team-carousel-block {
     position: relative;
