@@ -88,7 +88,7 @@
     &__inner {
         display: flex;
         flex-direction: column;
-        gap: 30px;
+        gap: 24px;
         position: relative;
         max-width: 100%;
         width: 100%;
@@ -96,44 +96,13 @@
         @include respond-to(xxl) {
             max-width: $content-size;
         }
-    }
 
-    &__row--top {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    &__row--bottom {
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-
-        @include respond-to(lg) {
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
-        }
-    }
-
-    &__heading {
-        width: 100%;
-        margin-bottom: 0;
-
-        @include respond-to(lg) {
-            width: 55%;
-        }
-    }
-
-    &__description {
-        width: 100%;
-
-        @include respond-to(lg) {
-            width: 50%;
-        }
-
-        @include respond-to(xl) {
-            width: 30%;
+        p {
+            margin-top: 0;
+            
+            &:last-child {
+                margin-bottom: 0;
+            }
         }
     }
 }

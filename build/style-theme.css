@@ -340,6 +340,19 @@ h5,
   border-radius: 10px;
 }
 
+.wp-block-accordion {
+  width: 100%;
+}
+
+.is-hidden-icon .wp-block-accordion-heading__toggle-icon {
+  display: none;
+}
+.is-hidden-icon .wp-block-accordion-heading__toggle {
+  justify-content: flex-start;
+  width: 100%;
+  display: flex;
+}
+
 /* -------------------------------------------------------------------------- */
 /*                                 Base Header                                */
 /* -------------------------------------------------------------------------- */
@@ -1183,6 +1196,19 @@ body.menu-open .offcanvas-backdrop {
 }
 .wp-block-button__link.btn-roll:hover > span {
   transform: rotateX(360deg);
+}
+
+@media (max-width: 640px) {
+  .wp-block-button {
+    width: 100%;
+  }
+}
+.wp-block-button.is-style-outline .wp-block-button__link {
+  background-color: transparent;
+  color: var(--wp--preset--color--yellow);
+  text-decoration: underline;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 /*# sourceMappingURL=style-theme.css.map*/

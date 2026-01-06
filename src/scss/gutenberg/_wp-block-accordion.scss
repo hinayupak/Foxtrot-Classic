@@ -1,0 +1,15 @@
+.wp-block-accordion {
+    width: 100%;
+}
+
+.is-hidden-icon {
+    .wp-block-accordion-heading__toggle-icon {
+        display: none;
+    }
+    
+    .wp-block-accordion-heading__toggle {
+        justify-content: flex-start;
+        width: 100%;
+        display: flex;
+    }
+}

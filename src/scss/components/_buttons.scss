@@ -56,3 +56,19 @@
         }
     }
 }
+
+.wp-block-button {
+    @include respond-to(max, sm) {
+        width: 100%;
+    }
+    
+    &.is-style-outline {
+        .wp-block-button__link {
+            background-color: transparent;
+            color: $yellow;
+            text-decoration: underline;
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+}
