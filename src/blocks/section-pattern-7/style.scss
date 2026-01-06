@@ -1,0 +1,181 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.section-pattern-7-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+
+    &__inner {
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+
+        .wp-block-columns {
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 30px;
+            width: 100%;
+            margin-bottom: 0;
+
+            @include respond-to(lg) {
+                flex-direction: row;
+            }
+
+            @include respond-to(xl) {
+                gap: 10%;
+            }
+
+            > .wp-block-column:nth-child(odd) {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+
+                @include respond-to(lg) {
+                    width: 50%;
+                }
+
+                @include respond-to(xl) {
+                    width: 45%;
+                }
+
+                p {
+                    margin-top: 0;
+                }
+
+                .wp-block-buttons {
+                    margin-top: 20px;
+                }
+            }
+
+            > .wp-block-column:nth-child(even) {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+                align-items: start;
+
+                @include respond-to(lg) {
+                    width: 50%;
+                }
+
+                @include respond-to(xl) {
+                    width: 55%;
+                }
+            }
+        }
+    }
+
+    .wp-block-buttons {
+        width: 100%;
+    }
+
+    .wp-block-accordion {
+        .wp-block-accordion-item {
+            margin-block-start: 0;
+            padding-left: 20px;
+            border-left: 2px solid transparent;
+
+            @include respond-to(sm) {
+                padding-left: 30px;
+            }
+
+            &.is-open {
+                border-color: $yellow;
+            }
+
+            &:not(:first-child) {
+                .wp-block-accordion-heading {
+                    padding-top: 25px;
+                    border-top: 1px solid $primary;
+                }
+            }
+
+            &:not(:last-child) {
+                margin-bottom: 25px;
+            }
+
+            .wp-block-accordion-heading {
+                .wp-block-accordion-heading__toggle {
+                    &:hover {
+                        .wp-block-accordion-heading__toggle-title {
+                            text-decoration: none;
+                        }
+                    }
+                }
+            }
+
+            .wp-block-accordion-panel {
+                margin-block-start: 12px;
+            }
+        }
+    }
+
+    .scroll-opacity-animation {
+        position: relative;
+
+        .wp-block-accordion-item {
+            will-change: opacity;
+            opacity: 0.12;
+            transition: opacity 0.6s ease-out;
+
+            // Active State (Added via JS)
+            &.is-in-view,
+            &.is-open {
+                opacity: 1;
+            }
+
+            // First item visible immediately
+            // This prevents it from looking dim for 0.1s while JS loads
+            &:first-child {
+                opacity: 1;
+            }
+        }
+    }
+
+    .visible-desktop {
+        display: none;
+
+        @include respond-to(lg) {
+            display: flex;
+        }
+    }
+
+    .visible-mobile {
+        display: flex;
+
+        @include respond-to(lg) {
+            display: none;
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// EDITOR
+// ----------------------------------------------------------------
+.editor-styles-wrapper {
+    .section-pattern-7-block {
+        .block-list-appender {
+            position: relative;
+            width: fit-content;
+            float: right;
+        }
+
+        .scroll-opacity-animation {
+            .wp-block-accordion-item {
+                opacity: 1 !important;
+            }
+        }
+
+        .visible-mobile {
+            display: flex;
+            opacity: 0.5;
+        }
+    }
+}

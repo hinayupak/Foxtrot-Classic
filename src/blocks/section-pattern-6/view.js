@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /**
      * SCROLL OPACITY ANIMATION
      */
-    const containers = document.querySelectorAll('.scroll-opacity-animation');
+    const containers = document.querySelectorAll('.section-pattern-6-block .scroll-opacity-animation');
 
     if (containers.length > 0) {
         const observerOptions = {

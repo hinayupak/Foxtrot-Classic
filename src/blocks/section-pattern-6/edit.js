@@ -58,7 +58,7 @@ export default function Edit( { attributes, clientId } ) {
 				['core/column', { templateLock: 'all' }, [
                     [ 'core/heading', { level: 2, content: 'How We Help You Buy Safely' } ],
                     [ 'core/paragraph', { content: 'Lorem ipsum dolor sit amet...' } ],
-                    [ 'core/buttons', {}, [
+                    [ 'core/buttons', { className: 'visible-desktop' }, [
                         [ 'core/button', { text: 'Book a consultation', className: 'is-style-fill' } ],
                         [ 'core/button',
                             {
@@ -102,6 +102,18 @@ export default function Edit( { attributes, clientId } ) {
                             ], ],
                         ],
                     ],
+
+                    // Mobile buttons
+                    [ 'core/buttons', { className: 'visible-mobile' }, [
+                        [ 'core/button', { text: 'Book a consultation', className: 'is-style-fill' } ],
+                        [ 'core/button',
+                            {
+                                text: 'Our work' + arrowIcon,
+                                className: 'is-style-outline',
+                                style: { border: { width: '0px' }, color: { text: '#222' } },
+                            },
+                        ],
+                    ], ],
                 ], ],
                 
 			],
