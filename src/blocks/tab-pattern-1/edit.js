@@ -10,6 +10,7 @@ import { useSelect, useDispatch } from '@wordpress/data';
 import { PanelBody, TextControl, ToggleControl, Button, Tooltip } from '@wordpress/components';
 import { createBlock } from '@wordpress/blocks';
 import { useEffect } from '@wordpress/element';
+import { close } from '@wordpress/icons'; // Import close icon
 import blockPreviewImage from './assets/preview.jpg'; 
 
 export default function Edit({ attributes, setAttributes, clientId }) {
@@ -24,7 +25,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         select(blockEditorStore).getBlocks(clientId), [clientId]
     );
 
-    const { insertBlock } = useDispatch(blockEditorStore);
+    const { insertBlock, removeBlock } = useDispatch(blockEditorStore);
 
     // Sync Tab Titles
     useEffect(() => {
@@ -49,25 +50,18 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     // --- TEMPLATE LOGIC ---
 
-    // Helper: Formats 1 to "01"
     const formatNum = (n) => String(n).padStart(2, '0');
 
-    // Helper: Creates one Content Group (Number + Heading + Text)
-    // Structure: Group > [Group > Heading(h2)], Heading(h3), Paragraph
     const createItemGroupTemplate = (number) => {
         return ['core/group', { className: 'foxtrot-content-item' }, [
-            // Number Container
             ['core/group', { className: 'number-container' }, [
                 ['core/heading', { level: 2, className: 'highlighted-heading', content: formatNum(number) }]
             ]],
-            // Title
             ['core/heading', { level: 3, placeholder: 'Title Heading', content: 'Heading' }],
-            // Description
             ['core/paragraph', { placeholder: 'Enter description text here...', content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.' }]
         ]];
     };
 
-    // Helper: Creates a Tab Pane with X items
     const createTabPaneTemplate = (itemCount = 3) => {
         const items = [];
         for (let i = 1; i <= itemCount; i++) {
@@ -76,7 +70,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         return ['core/group', { className: 'foxtrot-tab-pane scroll-opacity-animation' }, items];
     };
 
-    // Main Template: 3 Tabs, 3 items each
     const TEMPLATE = [
         createTabPaneTemplate(3),
         createTabPaneTemplate(3),
@@ -85,9 +78,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     // --- HANDLERS ---
 
-    // Add New Tab
     const handleAddTab = () => {
-        // Create new tab with 1 default item (01)
         const newTabBlock = createBlock('core/group', { className: 'foxtrot-tab-pane' }, [
             createBlock('core/group', { className: 'foxtrot-content-item' }, [
                 createBlock('core/group', { className: 'number-container' }, [
@@ -102,16 +93,38 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         setAttributes({ tabTitles: [...tabTitles, `New Tab`], activeTab: innerBlocks.length });
     };
 
-    // Add Content Group to Active Tab
+    // DELETE TAB HANDLER
+    const handleDeleteTab = (index, event) => {
+        event.stopPropagation(); // Prevent clicking the button from selecting the tab
+        
+        const blockToRemove = innerBlocks[index];
+        if (!blockToRemove) return;
+
+        // 1. Remove the InnerBlock (this deletes the actual content)
+        removeBlock(blockToRemove.clientId);
+
+        // 2. Remove the Title from attributes
+        const newTitles = tabTitles.filter((_, i) => i !== index);
+        
+        // 3. Adjust activeTab so it doesn't break if we delete the last tab
+        let newActiveTab = activeTab;
+        if (activeTab >= newTitles.length) {
+            newActiveTab = Math.max(0, newTitles.length - 1);
+        }
+
+        setAttributes({ 
+            tabTitles: newTitles,
+            activeTab: newActiveTab
+        });
+    };
+
     const handleAddItemGroup = () => {
         const activeTabBlock = innerBlocks[activeTab];
         if (!activeTabBlock) return;
 
-        // Calculate next number
         const currentCount = activeTabBlock.innerBlocks.length;
         const nextNum = formatNum(currentCount + 1);
 
-        // Create the Item Group Block
         const newGroupBlock = createBlock('core/group', { className: 'foxtrot-content-item' }, [
             createBlock('core/group', { className: 'number-container' }, [
                 createBlock('core/heading', { level: 2, className: 'highlighted-heading', content: nextNum })
@@ -120,7 +133,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
             createBlock('core/paragraph', { content: 'Add description here...' })
         ]);
 
-        // Insert at the end of the active tab
         insertBlock(newGroupBlock, currentCount, activeTabBlock.clientId);
     };
 
@@ -132,13 +144,10 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     const blockProps = useBlockProps({ className: 'foxtrot-block tab-pattern-1-block' });
 
-    // CSS for Editor Visibility
     const editorStyles = `
-        /* Hide inactive tabs */
         #block-${clientId} .col-right > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"] {
             display: none !important;
         }
-        /* Show active tab */
         #block-${clientId} .col-right > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(${activeTab + 1}) {
             display: block !important;
             animation: fadeIn 0.3s ease;
@@ -169,7 +178,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
                 <div className="tab-pattern-1-block__inner">
                     
-                    {/* LEFT COLUMN */}
                     <div className="col col-left">
                         <div className="row row-top">
                             <RichText
@@ -184,16 +192,29 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                 {innerBlocks.map((block, index) => (
                                     <div 
                                         key={block.clientId} 
-                                        className={`tab-btn ${activeTab === index ? 'active' : ''}`}
-                                        onClick={() => setAttributes({ activeTab: index })}
+                                        className={`tab-btn-wrapper ${activeTab === index ? 'active' : ''}`}
                                     >
-                                        <RichText
-                                            tagName="span"
-                                            value={tabTitles[index] || `Tab ${index + 1}`}
-                                            onChange={(value) => updateTabTitle(value, index)}
-                                            placeholder="Tab Title"
-                                            withoutInteractiveFormatting
+                                        {/* DELETE BUTTON */}
+                                        <Button
+                                            className="delete-tab-btn"
+                                            icon={close}
+                                            label={__('Delete Tab', 'foxtrot')}
+                                            onClick={(e) => handleDeleteTab(index, e)}
+                                            showTooltip
                                         />
+                                        
+                                        <div 
+                                            className="tab-btn"
+                                            onClick={() => setAttributes({ activeTab: index })}
+                                        >
+                                            <RichText
+                                                tagName="span"
+                                                value={tabTitles[index] || `Tab ${index + 1}`}
+                                                onChange={(value) => updateTabTitle(value, index)}
+                                                placeholder="Tab Title"
+                                                withoutInteractiveFormatting
+                                            />
+                                        </div>
                                     </div>
                                 ))}
                                 
@@ -201,7 +222,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                     <Button 
                                         variant="secondary" 
                                         onClick={handleAddTab}
-                                        style={{ marginLeft: '20px' }}
+                                        style={{ marginTop: '25px', marginLeft: '20px' }}
                                         className='add-tab-btn'
                                     >
                                         {__('+ Add Tab', 'foxtrot')}
@@ -217,19 +238,17 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                 value={ btnText }
                                 onChange={ ( val ) => setAttributes( { btnText: val } ) }
                                 placeholder={ __( 'Button Text...', 'foxtrot' ) }
-                                title={ __( 'Button Text', 'foxtrot' ) }
                             />
                         </div>
                     </div>
 
-                    {/* RIGHT COLUMN */}
                     <div className="col col-right">
                         <InnerBlocks 
                             template={TEMPLATE} 
                             allowedBlocks={['core/group']}
                             templateLock={false} 
                             renderAppender={() => (
-                                <div style={{ padding: '10px', border: '1px dashed #ccc', textAlign: 'center', borderRadius: '4px', color: '#666', background: '#f9f9f9', marginTop: '20px' }}>
+                                <div className="tab-appender-custom">
                                     <Button 
                                         variant="link" 
                                         onClick={handleAddItemGroup}
@@ -240,9 +259,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             )}
                         />
                     </div>
-
                 </div>
-
             </div>
         </>
     );

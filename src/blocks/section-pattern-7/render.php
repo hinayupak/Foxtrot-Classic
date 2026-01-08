@@ -9,7 +9,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 ?>
 
 <div <?php echo $wrapper_attributes; ?>>
-    <div class="section-pattern-6-block__inner">
+    <div class="section-pattern-7-block__inner">
         <?php echo $content; ?>
     </div>
 </div>

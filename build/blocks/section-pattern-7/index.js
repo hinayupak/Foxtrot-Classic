@@ -163,7 +163,7 @@ function Edit({
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     ...blockProps
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "section-pattern-6-block__inner"
+    className: "section-pattern-7-block__inner"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InnerBlocks, {
     template: TEMPLATE,
     renderAppender: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {

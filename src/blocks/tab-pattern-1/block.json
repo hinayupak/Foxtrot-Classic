@@ -17,6 +17,10 @@
     "background": {
       "backgroundImage": true,
       "backgroundSize": true
+    },
+    "color": {
+      "background": true,
+      "gradients": true
     }
   },
   "attributes": {

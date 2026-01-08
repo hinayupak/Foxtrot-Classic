@@ -107,7 +107,7 @@ export default function Edit( { attributes, clientId } ) {
 
 	return (
 		<div { ...blockProps }>
-			<div className="section-pattern-6-block__inner">
+			<div className="section-pattern-7-block__inner">
 				<InnerBlocks
                     template={ TEMPLATE }
                     renderAppender={() => (
