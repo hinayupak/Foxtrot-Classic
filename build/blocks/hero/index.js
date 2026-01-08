@@ -1,1 +1,692 @@
-(()=>{"use strict";var e,t={2327:(e,t,a)=>{const l=window.wp.blocks,o=window.React,r=window.wp.i18n,n=window.wp.blockEditor,i=window.wp.components,c=a.p+"images/preview.d4116c09.jpg",m=JSON.parse('{"UU":"foxtrot/hero"}');(0,l.registerBlockType)(m.UU,{edit:function({attributes:e,setAttributes:t}){const{bgVideoId:a,bgVideoUrl:l,bgImageId:m,bgImageUrl:d,bgFilter:s,badgeImageId:g,badgeImageUrl:p,badgeText:h,headingLevel:b,title:u,description:_,btnPrimaryText:v,btnPrimaryUrl:x,btnPrimaryNewTab:E,btnSecondaryText:k,btnSecondaryUrl:f,btnSecondaryNewTab:y,minHeightSm:C,minHeightMd:w,minHeightLg:B,minHeightXl:U,minHeightXxl:T,isPreview:I}=e;if(I)return(0,o.createElement)("img",{src:c,alt:(0,r.__)("Block Preview","foxtrot"),style:{width:"100%",height:"auto",display:"block"}});const S=e=>t({badgeImageId:e.id,badgeImageUrl:e.url}),N=b,P={"--hero-h-sm":C||"421px",...w&&{"--hero-h-md":w},...B&&{"--hero-h-lg":B},...U&&{"--hero-h-xl":U},...T&&{"--hero-h-xxl":T}};return(0,o.createElement)(o.Fragment,null,(0,o.createElement)(n.InspectorControls,null,(0,o.createElement)(i.PanelBody,{title:(0,r.__)("Content Settings","foxtrot")},(0,o.createElement)(i.SelectControl,{label:(0,r.__)("Heading Level","foxtrot"),value:b,options:[{label:"H1",value:"h1"},{label:"H2",value:"h2"},{label:"H3",value:"h3"},{label:"H4",value:"h4"},{label:"H5",value:"h5"}],onChange:e=>t({headingLevel:e})})),(0,o.createElement)(i.PanelBody,{title:(0,r.__)("Badge Settings","foxtrot"),initialOpen:!1},(0,o.createElement)(i.BaseControl,{label:"Badge Icon"},(0,o.createElement)(n.MediaUploadCheck,null,(0,o.createElement)(n.MediaUpload,{onSelect:S,allowedTypes:["image","svg"],value:g,render:({open:e})=>(0,o.createElement)(o.Fragment,null,p&&(0,o.createElement)("img",{src:p,style:{display:"block",marginBottom:"10px",maxWidth:"50px"},alt:"Badge"}),(0,o.createElement)(i.Button,{variant:"secondary",onClick:e},g?(0,r.__)("Replace Badge","foxtrot"):(0,r.__)("Upload Badge","foxtrot")))})),p&&(0,o.createElement)(i.Button,{variant:"link",isDestructive:!0,onClick:()=>t({badgeImageId:0,badgeImageUrl:""})},"Remove Badge"))),(0,o.createElement)(i.PanelBody,{title:(0,r.__)("Background & Overlay","foxtrot"),initialOpen:!1},(0,o.createElement)(i.BaseControl,{label:"Background Video"},(0,o.createElement)(n.MediaUploadCheck,null,(0,o.createElement)(n.MediaUpload,{onSelect:e=>t({bgVideoId:e.id,bgVideoUrl:e.url}),allowedTypes:["video"],value:a,render:({open:e})=>(0,o.createElement)(i.Button,{variant:"secondary",onClick:e},a?(0,r.__)("Replace Video","foxtrot"):(0,r.__)("Upload Video","foxtrot"))})),l&&(0,o.createElement)(i.Button,{variant:"link",isDestructive:!0,onClick:()=>t({bgVideoId:0,bgVideoUrl:""})},"Remove Video")),(0,o.createElement)("hr",null),(0,o.createElement)(i.BaseControl,{label:"Fallback/Background Image"},(0,o.createElement)(n.MediaUploadCheck,null,(0,o.createElement)(n.MediaUpload,{onSelect:e=>t({bgImageId:e.id,bgImageUrl:e.url}),allowedTypes:["image"],value:m,render:({open:e})=>(0,o.createElement)(i.Button,{variant:"secondary",onClick:e},m?(0,r.__)("Replace Image","foxtrot"):(0,r.__)("Upload Image","foxtrot"))})),d&&(0,o.createElement)(i.Button,{variant:"link",isDestructive:!0,onClick:()=>t({bgImageId:0,bgImageUrl:""})},(0,r.__)("Remove Image","foxtrot"))),(0,o.createElement)("hr",null),(0,o.createElement)(i.TextareaControl,{label:(0,r.__)("Background Overlay (CSS)","foxtrot"),help:(0,r.__)("Enter a CSS gradient or color (e.g. linear-gradient(...) or rgba(0,0,0,0.5))","foxtrot"),value:s,onChange:e=>t({bgFilter:e}),rows:4})),(0,o.createElement)(i.PanelBody,{title:(0,r.__)("Layout & Dimensions","foxtrot"),initialOpen:!1},(0,o.createElement)("p",{className:"description",style:{marginBottom:"10px",fontSize:"12px",color:"#666"}},"Set minimum height for different screen sizes."),(0,o.createElement)(i.__experimentalUnitControl,{label:"Default / Small (Mobile)",value:C,onChange:e=>t({minHeightSm:e})}),(0,o.createElement)(i.__experimentalUnitControl,{label:"Medium (Tablet 768px+)",value:w,onChange:e=>t({minHeightMd:e})}),(0,o.createElement)(i.__experimentalUnitControl,{label:"Large (Desktop 1024px+)",value:B,onChange:e=>t({minHeightLg:e})}),(0,o.createElement)(i.__experimentalUnitControl,{label:"XL (1440px+)",value:U,onChange:e=>t({minHeightXl:e})}),(0,o.createElement)(i.__experimentalUnitControl,{label:"XXL (1600px+)",value:T,onChange:e=>t({minHeightXxl:e})})),(0,o.createElement)(i.PanelBody,{title:(0,r.__)("Button Links","foxtrot"),initialOpen:!1},(0,o.createElement)(i.BaseControl,{label:(0,r.__)("Primary Button","foxtrot")},(0,o.createElement)(n.URLInput,{className:"block-editor-url-input__input",value:x,onChange:e=>t({btnPrimaryUrl:e}),autoFocus:!1}),(0,o.createElement)(i.ToggleControl,{label:(0,r.__)("Open in new tab","foxtrot"),checked:E,onChange:e=>t({btnPrimaryNewTab:e}),style:{marginTop:"10px"}})),(0,o.createElement)("hr",null),(0,o.createElement)(i.BaseControl,{label:(0,r.__)("Secondary Button","foxtrot")},(0,o.createElement)(n.URLInput,{className:"block-editor-url-input__input",value:f,onChange:e=>t({btnSecondaryUrl:e}),autoFocus:!1}),(0,o.createElement)(i.ToggleControl,{label:(0,r.__)("Open in new tab","foxtrot"),checked:y,onChange:e=>t({btnSecondaryNewTab:e}),style:{marginTop:"10px"}})))),(0,o.createElement)("div",{...(0,n.useBlockProps)({className:"foxtrot-block hero-block",style:P})},(0,o.createElement)("div",{className:"hero-block__background"},l?(0,o.createElement)("video",{src:l,autoPlay:!0,muted:!0,loop:!0,playsInline:!0}):d&&(0,o.createElement)("img",{src:d,alt:"Hero Background"}),(0,o.createElement)("div",{className:"hero-block__overlay",style:{background:s}})),(0,o.createElement)("div",{className:"hero-block__inner"},(0,o.createElement)("div",{className:"hero-block__row hero-block__row--top"},(0,o.createElement)("div",{className:"hero-block__badge"},(0,o.createElement)(n.MediaUploadCheck,null,(0,o.createElement)(n.MediaUpload,{onSelect:S,allowedTypes:["image","svg"],value:g,render:({open:e})=>(0,o.createElement)("div",{className:"hero-block__badge-img-wrapper",onClick:e,style:{cursor:"pointer"}},(0,o.createElement)("img",{src:p}))})),(0,o.createElement)(n.RichText,{tagName:"span",className:"hero-block__badge-text",value:h,onChange:e=>t({badgeText:e}),placeholder:(0,r.__)("Badge Text","foxtrot")})),(0,o.createElement)(n.RichText,{tagName:N,className:"hero-block__heading",value:u,onChange:e=>t({title:e}),placeholder:(0,r.__)("Write title...","foxtrot")})),(0,o.createElement)("div",{className:"hero-block__row hero-block__row--bottom"},(0,o.createElement)("div",{className:"hero-block__buttons"},(0,o.createElement)(n.RichText,{tagName:"span",className:"wp-block-button__link",value:v,onChange:e=>t({btnPrimaryText:e}),placeholder:(0,r.__)("Primary Btn","foxtrot")}),(0,o.createElement)("span",{className:"wp-block-button__link is-style-outline"},(0,o.createElement)(n.RichText,{tagName:"span",value:k,onChange:e=>t({btnSecondaryText:e}),placeholder:(0,r.__)("Secondary Btn","foxtrot"),allowedFormats:[]}),(0,o.createElement)("svg",{xmlns:"http://www.w3.org/2000/svg",width:"18",height:"13",viewBox:"0 0 18 13",fill:"none"},(0,o.createElement)("path",{d:"M1 6.5H16",stroke:"#F8CF48",strokeWidth:"1.5",strokeLinecap:"round",strokeLinejoin:"round"}),(0,o.createElement)("path",{d:"M12.3506 2L16.8506 6.5L12.3506 11",stroke:"#F8CF48",strokeWidth:"1.5",strokeLinecap:"round",strokeLinejoin:"round"})))),(0,o.createElement)(n.RichText,{tagName:"p",className:"hero-block__desc",value:_,onChange:e=>t({description:e}),placeholder:(0,r.__)("Write description...","foxtrot")})))))}})}},a={};function l(e){var o=a[e];if(void 0!==o)return o.exports;var r=a[e]={exports:{}};return t[e](r,r.exports,l),r.exports}l.m=t,e=[],l.O=(t,a,o,r)=>{if(!a){var n=1/0;for(d=0;d<e.length;d++){for(var[a,o,r]=e[d],i=!0,c=0;c<a.length;c++)(!1&r||n>=r)&&Object.keys(l.O).every(e=>l.O[e](a[c]))?a.splice(c--,1):(i=!1,r<n&&(n=r));if(i){e.splice(d--,1);var m=o();void 0!==m&&(t=m)}}return t}r=r||0;for(var d=e.length;d>0&&e[d-1][2]>r;d--)e[d]=e[d-1];e[d]=[a,o,r]},l.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),(()=>{var e;globalThis.importScripts&&(e=globalThis.location+"");var t=globalThis.document;if(!e&&t&&(t.currentScript&&"SCRIPT"===t.currentScript.tagName.toUpperCase()&&(e=t.currentScript.src),!e)){var a=t.getElementsByTagName("script");if(a.length)for(var o=a.length-1;o>-1&&(!e||!/^http(s?):/.test(e));)e=a[o--].src}if(!e)throw new Error("Automatic publicPath is not supported in this browser");e=e.replace(/^blob:/,"").replace(/#.*$/,"").replace(/\?.*$/,"").replace(/\/[^\/]+$/,"/"),l.p=e+"../../"})(),(()=>{var e={7669:0,5129:0};l.O.j=t=>0===e[t];var t=(t,a)=>{var o,r,[n,i,c]=a,m=0;if(n.some(t=>0!==e[t])){for(o in i)l.o(i,o)&&(l.m[o]=i[o]);if(c)var d=c(l)}for(t&&t(a);m<n.length;m++)r=n[m],l.o(e,r)&&e[r]&&e[r][0](),e[r]=0;return l.O(d)},a=globalThis.webpackChunkfoxtrot=globalThis.webpackChunkfoxtrot||[];a.forEach(t.bind(null,0)),a.push=t.bind(null,a.push.bind(a))})();var o=l.O(void 0,[5129],()=>l(2327));o=l.O(o)})();
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./src/blocks/hero/assets/preview.jpg":
+/*!********************************************!*\
+  !*** ./src/blocks/hero/assets/preview.jpg ***!
+  \********************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+module.exports = __webpack_require__.p + "images/preview.d4116c09.jpg";
+
+/***/ }),
+
+/***/ "./src/blocks/hero/block.json":
+/*!************************************!*\
+  !*** ./src/blocks/hero/block.json ***!
+  \************************************/
+/***/ ((module) => {
+
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/hero","version":"1.0.0","title":"Hero Section","category":"foxtrot","icon":"cover-image","description":"Hero section with background video/image, badge image/text, heading, long text, primary, and secondary button.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true}},"attributes":{"bgVideoId":{"type":"number"},"bgVideoUrl":{"type":"string"},"bgFilter":{"type":"string","default":"linear-gradient(0deg, rgba(34, 34, 34, 0.00) 0%, rgba(34, 34, 34, 0.00) 67.03%, rgba(34, 34, 34, 0.60) 100%), linear-gradient(33deg, rgba(34, 34, 34, 0.50) 8.27%, rgba(34, 34, 34, 0.00) 32.69%)"},"bgImageId":{"type":"number"},"bgImageUrl":{"type":"string"},"badgeImageId":{"type":"number"},"badgeImageUrl":{"type":"string"},"badgeText":{"type":"string","default":"<strong>400+</strong> happy families"},"headingLevel":{"type":"string","default":"h1"},"title":{"type":"string","default":"Homebuying Help for Those Who Serve"},"description":{"type":"string","default":"Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse varius."},"btnPrimaryText":{"type":"string","default":"Book a consultation"},"btnPrimaryUrl":{"type":"string","default":"#"},"btnSecondaryText":{"type":"string","default":"How we help you"},"btnSecondaryUrl":{"type":"string","default":"#"},"btnPrimaryNewTab":{"type":"boolean","default":false},"btnSecondaryNewTab":{"type":"boolean","default":false},"minHeightSm":{"type":"string","default":"421px"},"minHeightMd":{"type":"string"},"minHeightLg":{"type":"string"},"minHeightXl":{"type":"string"},"minHeightXxl":{"type":"string"},"style":{"type":"object","default":{"spacing":{"padding":{"top":"50px","bottom":"50px","left":"20px","right":"20px"}}}},"isPreview":{"type":"boolean","default":false}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","render":"file:./render.php","style":"file:./style-index.css"}');
+
+/***/ }),
+
+/***/ "./src/blocks/hero/edit.js":
+/*!*********************************!*\
+  !*** ./src/blocks/hero/edit.js ***!
+  \*********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Edit)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _assets_preview_jpg__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./assets/preview.jpg */ "./src/blocks/hero/assets/preview.jpg");
+
+
+
+
+
+// Preview image
+
+function Edit({
+  attributes,
+  setAttributes
+}) {
+  const {
+    bgVideoId,
+    bgVideoUrl,
+    bgImageId,
+    bgImageUrl,
+    bgFilter,
+    badgeImageId,
+    badgeImageUrl,
+    badgeText,
+    headingLevel,
+    title,
+    description,
+    btnPrimaryText,
+    btnPrimaryUrl,
+    btnPrimaryNewTab,
+    btnSecondaryText,
+    btnSecondaryUrl,
+    btnSecondaryNewTab,
+    minHeightSm,
+    minHeightMd,
+    minHeightLg,
+    minHeightXl,
+    minHeightXxl,
+    isPreview
+  } = attributes;
+
+  // Preview logic
+  if (isPreview) {
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
+      src: _assets_preview_jpg__WEBPACK_IMPORTED_MODULE_4__,
+      alt: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Block Preview', 'foxtrot'),
+      style: {
+        width: '100%',
+        height: 'auto',
+        display: 'block'
+      }
+    });
+  }
+  const onSelectBgVideo = media => setAttributes({
+    bgVideoId: media.id,
+    bgVideoUrl: media.url
+  });
+  const onSelectBgImage = media => setAttributes({
+    bgImageId: media.id,
+    bgImageUrl: media.url
+  });
+  const onSelectBadgeImage = media => setAttributes({
+    badgeImageId: media.id,
+    badgeImageUrl: media.url
+  });
+  const TagName = headingLevel;
+
+  // Block Height Preview Style
+  const blockStyle = {
+    '--hero-h-sm': minHeightSm || '421px',
+    ...(minHeightMd && {
+      '--hero-h-md': minHeightMd
+    }),
+    ...(minHeightLg && {
+      '--hero-h-lg': minHeightLg
+    }),
+    ...(minHeightXl && {
+      '--hero-h-xl': minHeightXl
+    }),
+    ...(minHeightXxl && {
+      '--hero-h-xxl': minHeightXxl
+    })
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Content Settings', 'foxtrot')
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Heading Level', 'foxtrot'),
+    value: headingLevel,
+    options: [{
+      label: 'H1',
+      value: 'h1'
+    }, {
+      label: 'H2',
+      value: 'h2'
+    }, {
+      label: 'H3',
+      value: 'h3'
+    }, {
+      label: 'H4',
+      value: 'h4'
+    }, {
+      label: 'H5',
+      value: 'h5'
+    }],
+    onChange: val => setAttributes({
+      headingLevel: val
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Badge Settings', 'foxtrot'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.BaseControl, {
+    label: "Badge Icon"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUploadCheck, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUpload, {
+    onSelect: onSelectBadgeImage,
+    allowedTypes: ['image', 'svg'],
+    value: badgeImageId,
+    render: ({
+      open
+    }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, badgeImageUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
+      src: badgeImageUrl,
+      style: {
+        display: 'block',
+        marginBottom: '10px',
+        maxWidth: '50px'
+      },
+      alt: "Badge"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+      variant: "secondary",
+      onClick: open
+    }, badgeImageId ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Replace Badge', 'foxtrot') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload Badge', 'foxtrot')))
+  })), badgeImageUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+    variant: "link",
+    isDestructive: true,
+    onClick: () => setAttributes({
+      badgeImageId: 0,
+      badgeImageUrl: ''
+    })
+  }, "Remove Badge"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background & Overlay', 'foxtrot'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.BaseControl, {
+    label: "Background Video"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUploadCheck, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUpload, {
+    onSelect: onSelectBgVideo,
+    allowedTypes: ['video'],
+    value: bgVideoId,
+    render: ({
+      open
+    }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+      variant: "secondary",
+      onClick: open
+    }, bgVideoId ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Replace Video', 'foxtrot') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload Video', 'foxtrot'))
+  })), bgVideoUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+    variant: "link",
+    isDestructive: true,
+    onClick: () => setAttributes({
+      bgVideoId: 0,
+      bgVideoUrl: ''
+    })
+  }, "Remove Video")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", null), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.BaseControl, {
+    label: "Fallback/Background Image"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUploadCheck, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUpload, {
+    onSelect: onSelectBgImage,
+    allowedTypes: ['image'],
+    value: bgImageId,
+    render: ({
+      open
+    }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+      variant: "secondary",
+      onClick: open
+    }, bgImageId ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Replace Image', 'foxtrot') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload Image', 'foxtrot'))
+  })), bgImageUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+    variant: "link",
+    isDestructive: true,
+    onClick: () => setAttributes({
+      bgImageId: 0,
+      bgImageUrl: ''
+    })
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove Image', 'foxtrot'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", null), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextareaControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background Overlay (CSS)', 'foxtrot'),
+    help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enter a CSS gradient or color (e.g. linear-gradient(...) or rgba(0,0,0,0.5))', 'foxtrot'),
+    value: bgFilter,
+    onChange: val => setAttributes({
+      bgFilter: val
+    }),
+    rows: 4
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Layout & Dimensions', 'foxtrot'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "description",
+    style: {
+      marginBottom: '10px',
+      fontSize: '12px',
+      color: '#666'
+    }
+  }, "Set minimum height for different screen sizes."), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalUnitControl, {
+    label: "Default / Small (Mobile)",
+    value: minHeightSm,
+    onChange: val => setAttributes({
+      minHeightSm: val
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalUnitControl, {
+    label: "Medium (Tablet 768px+)",
+    value: minHeightMd,
+    onChange: val => setAttributes({
+      minHeightMd: val
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalUnitControl, {
+    label: "Large (Desktop 1024px+)",
+    value: minHeightLg,
+    onChange: val => setAttributes({
+      minHeightLg: val
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalUnitControl, {
+    label: "XL (1440px+)",
+    value: minHeightXl,
+    onChange: val => setAttributes({
+      minHeightXl: val
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalUnitControl, {
+    label: "XXL (1600px+)",
+    value: minHeightXxl,
+    onChange: val => setAttributes({
+      minHeightXxl: val
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Button Links', 'foxtrot'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.BaseControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Primary Button', 'foxtrot')
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.URLInput, {
+    className: "block-editor-url-input__input",
+    value: btnPrimaryUrl,
+    onChange: val => setAttributes({
+      btnPrimaryUrl: val
+    }),
+    autoFocus: false
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Open in new tab', 'foxtrot'),
+    checked: btnPrimaryNewTab,
+    onChange: val => setAttributes({
+      btnPrimaryNewTab: val
+    }),
+    style: {
+      marginTop: '10px'
+    }
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", null), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.BaseControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Secondary Button', 'foxtrot')
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.URLInput, {
+    className: "block-editor-url-input__input",
+    value: btnSecondaryUrl,
+    onChange: val => setAttributes({
+      btnSecondaryUrl: val
+    }),
+    autoFocus: false
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Open in new tab', 'foxtrot'),
+    checked: btnSecondaryNewTab,
+    onChange: val => setAttributes({
+      btnSecondaryNewTab: val
+    }),
+    style: {
+      marginTop: '10px'
+    }
+  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ...(0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps)({
+      className: 'foxtrot-block hero-block',
+      style: blockStyle
+    })
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "hero-block__background"
+  }, bgVideoUrl ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("video", {
+    src: bgVideoUrl,
+    autoPlay: true,
+    muted: true,
+    loop: true,
+    playsInline: true
+  }) :
+  // Only render img if URL exists
+  bgImageUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
+    src: bgImageUrl,
+    alt: "Hero Background"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "hero-block__overlay",
+    style: {
+      background: bgFilter
+    }
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "hero-block__inner"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "hero-block__row hero-block__row--top"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "hero-block__badge"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUploadCheck, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUpload, {
+    onSelect: onSelectBadgeImage,
+    allowedTypes: ['image', 'svg'],
+    value: badgeImageId,
+    render: ({
+      open
+    }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+      className: "hero-block__badge-img-wrapper",
+      onClick: open,
+      style: {
+        cursor: 'pointer'
+      }
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
+      src: badgeImageUrl
+    }))
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
+    tagName: "span",
+    className: "hero-block__badge-text",
+    value: badgeText,
+    onChange: val => setAttributes({
+      badgeText: val
+    }),
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Badge Text', 'foxtrot')
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
+    tagName: TagName,
+    className: "hero-block__heading",
+    value: title,
+    onChange: val => setAttributes({
+      title: val
+    }),
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Write title...', 'foxtrot')
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "hero-block__row hero-block__row--bottom"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "hero-block__buttons"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
+    tagName: "span",
+    className: "wp-block-button__link",
+    value: btnPrimaryText,
+    onChange: val => setAttributes({
+      btnPrimaryText: val
+    }),
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Primary Btn', 'foxtrot')
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "wp-block-button__link is-style-outline"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
+    tagName: "span",
+    value: btnSecondaryText,
+    onChange: val => setAttributes({
+      btnSecondaryText: val
+    }),
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Secondary Btn', 'foxtrot'),
+    allowedFormats: []
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "18",
+    height: "13",
+    viewBox: "0 0 18 13",
+    fill: "none"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+    d: "M1 6.5H16",
+    stroke: "#F8CF48",
+    strokeWidth: "1.5",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+    d: "M12.3506 2L16.8506 6.5L12.3506 11",
+    stroke: "#F8CF48",
+    strokeWidth: "1.5",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText, {
+    tagName: "p",
+    className: "hero-block__desc",
+    value: description,
+    onChange: val => setAttributes({
+      description: val
+    }),
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Write description...', 'foxtrot')
+  })))));
+}
+
+/***/ }),
+
+/***/ "./src/blocks/hero/index.js":
+/*!**********************************!*\
+  !*** ./src/blocks/hero/index.js ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/blocks */ "@wordpress/blocks");
+/* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style.scss */ "./src/blocks/hero/style.scss");
+/* harmony import */ var _edit__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./edit */ "./src/blocks/hero/edit.js");
+/* harmony import */ var _block_json__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./block.json */ "./src/blocks/hero/block.json");
+
+
+
+
+(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__.registerBlockType)(_block_json__WEBPACK_IMPORTED_MODULE_3__.name, {
+  edit: _edit__WEBPACK_IMPORTED_MODULE_2__["default"]
+  // No save function needed because we use render.php
+});
+
+/***/ }),
+
+/***/ "./src/blocks/hero/style.scss":
+/*!************************************!*\
+  !*** ./src/blocks/hero/style.scss ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "@wordpress/block-editor":
+/*!*************************************!*\
+  !*** external ["wp","blockEditor"] ***!
+  \*************************************/
+/***/ ((module) => {
+
+module.exports = window["wp"]["blockEditor"];
+
+/***/ }),
+
+/***/ "@wordpress/blocks":
+/*!********************************!*\
+  !*** external ["wp","blocks"] ***!
+  \********************************/
+/***/ ((module) => {
+
+module.exports = window["wp"]["blocks"];
+
+/***/ }),
+
+/***/ "@wordpress/components":
+/*!************************************!*\
+  !*** external ["wp","components"] ***!
+  \************************************/
+/***/ ((module) => {
+
+module.exports = window["wp"]["components"];
+
+/***/ }),
+
+/***/ "@wordpress/i18n":
+/*!******************************!*\
+  !*** external ["wp","i18n"] ***!
+  \******************************/
+/***/ ((module) => {
+
+module.exports = window["wp"]["i18n"];
+
+/***/ }),
+
+/***/ "react":
+/*!************************!*\
+  !*** external "React" ***!
+  \************************/
+/***/ ((module) => {
+
+module.exports = window["React"];
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/******/ 	// expose the modules object (__webpack_modules__)
+/******/ 	__webpack_require__.m = __webpack_modules__;
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/chunk loaded */
+/******/ 	(() => {
+/******/ 		var deferred = [];
+/******/ 		__webpack_require__.O = (result, chunkIds, fn, priority) => {
+/******/ 			if(chunkIds) {
+/******/ 				priority = priority || 0;
+/******/ 				for(var i = deferred.length; i > 0 && deferred[i - 1][2] > priority; i--) deferred[i] = deferred[i - 1];
+/******/ 				deferred[i] = [chunkIds, fn, priority];
+/******/ 				return;
+/******/ 			}
+/******/ 			var notFulfilled = Infinity;
+/******/ 			for (var i = 0; i < deferred.length; i++) {
+/******/ 				var [chunkIds, fn, priority] = deferred[i];
+/******/ 				var fulfilled = true;
+/******/ 				for (var j = 0; j < chunkIds.length; j++) {
+/******/ 					if ((priority & 1 === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every((key) => (__webpack_require__.O[key](chunkIds[j])))) {
+/******/ 						chunkIds.splice(j--, 1);
+/******/ 					} else {
+/******/ 						fulfilled = false;
+/******/ 						if(priority < notFulfilled) notFulfilled = priority;
+/******/ 					}
+/******/ 				}
+/******/ 				if(fulfilled) {
+/******/ 					deferred.splice(i--, 1)
+/******/ 					var r = fn();
+/******/ 					if (r !== undefined) result = r;
+/******/ 				}
+/******/ 			}
+/******/ 			return result;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	(() => {
+/******/ 		// getDefaultExport function for compatibility with non-harmony modules
+/******/ 		__webpack_require__.n = (module) => {
+/******/ 			var getter = module && module.__esModule ?
+/******/ 				() => (module['default']) :
+/******/ 				() => (module);
+/******/ 			__webpack_require__.d(getter, { a: getter });
+/******/ 			return getter;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/publicPath */
+/******/ 	(() => {
+/******/ 		var scriptUrl;
+/******/ 		if (globalThis.importScripts) scriptUrl = globalThis.location + "";
+/******/ 		var document = globalThis.document;
+/******/ 		if (!scriptUrl && document) {
+/******/ 			if (document.currentScript && document.currentScript.tagName.toUpperCase() === 'SCRIPT')
+/******/ 				scriptUrl = document.currentScript.src;
+/******/ 			if (!scriptUrl) {
+/******/ 				var scripts = document.getElementsByTagName("script");
+/******/ 				if(scripts.length) {
+/******/ 					var i = scripts.length - 1;
+/******/ 					while (i > -1 && (!scriptUrl || !/^http(s?):/.test(scriptUrl))) scriptUrl = scripts[i--].src;
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 		// When supporting browsers where an automatic publicPath is not supported you must specify an output.publicPath manually via configuration
+/******/ 		// or pass an empty string ("") and set the __webpack_public_path__ variable from your code to use your own logic.
+/******/ 		if (!scriptUrl) throw new Error("Automatic publicPath is not supported in this browser");
+/******/ 		scriptUrl = scriptUrl.replace(/^blob:/, "").replace(/#.*$/, "").replace(/\?.*$/, "").replace(/\/[^\/]+$/, "/");
+/******/ 		__webpack_require__.p = scriptUrl + "../../";
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/jsonp chunk loading */
+/******/ 	(() => {
+/******/ 		// no baseURI
+/******/ 		
+/******/ 		// object to store loaded and loading chunks
+/******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
+/******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
+/******/ 		var installedChunks = {
+/******/ 			"blocks/hero/index": 0,
+/******/ 			"blocks/hero/style-index": 0
+/******/ 		};
+/******/ 		
+/******/ 		// no chunk on demand loading
+/******/ 		
+/******/ 		// no prefetching
+/******/ 		
+/******/ 		// no preloaded
+/******/ 		
+/******/ 		// no HMR
+/******/ 		
+/******/ 		// no HMR manifest
+/******/ 		
+/******/ 		__webpack_require__.O.j = (chunkId) => (installedChunks[chunkId] === 0);
+/******/ 		
+/******/ 		// install a JSONP callback for chunk loading
+/******/ 		var webpackJsonpCallback = (parentChunkLoadingFunction, data) => {
+/******/ 			var [chunkIds, moreModules, runtime] = data;
+/******/ 			// add "moreModules" to the modules object,
+/******/ 			// then flag all "chunkIds" as loaded and fire callback
+/******/ 			var moduleId, chunkId, i = 0;
+/******/ 			if(chunkIds.some((id) => (installedChunks[id] !== 0))) {
+/******/ 				for(moduleId in moreModules) {
+/******/ 					if(__webpack_require__.o(moreModules, moduleId)) {
+/******/ 						__webpack_require__.m[moduleId] = moreModules[moduleId];
+/******/ 					}
+/******/ 				}
+/******/ 				if(runtime) var result = runtime(__webpack_require__);
+/******/ 			}
+/******/ 			if(parentChunkLoadingFunction) parentChunkLoadingFunction(data);
+/******/ 			for(;i < chunkIds.length; i++) {
+/******/ 				chunkId = chunkIds[i];
+/******/ 				if(__webpack_require__.o(installedChunks, chunkId) && installedChunks[chunkId]) {
+/******/ 					installedChunks[chunkId][0]();
+/******/ 				}
+/******/ 				installedChunks[chunkId] = 0;
+/******/ 			}
+/******/ 			return __webpack_require__.O(result);
+/******/ 		}
+/******/ 		
+/******/ 		var chunkLoadingGlobal = globalThis["webpackChunkfoxtrot"] = globalThis["webpackChunkfoxtrot"] || [];
+/******/ 		chunkLoadingGlobal.forEach(webpackJsonpCallback.bind(null, 0));
+/******/ 		chunkLoadingGlobal.push = webpackJsonpCallback.bind(null, chunkLoadingGlobal.push.bind(chunkLoadingGlobal));
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["blocks/hero/style-index"], () => (__webpack_require__("./src/blocks/hero/index.js")))
+/******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
+/******/ 	
+/******/ })()
+;
+//# sourceMappingURL=index.js.map

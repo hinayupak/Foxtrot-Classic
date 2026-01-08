@@ -42,3 +42,18 @@ require get_template_directory() . '/inc/blocks.php';
 foreach (glob(get_theme_file_path() . '/inc/post-types/*.php') as $file) {
     require_once $file;
 }
+
+
+/**
+* Disable Gutenberg only for specific CPTs
+*/
+function disable_gutenberg_editor( $current_status, $post_type ) {
+    $disabled_post_types = ['testimonials', 'case-studies', 'team-members'];
+
+    if ( in_array( $post_type, $disabled_post_types, true ) ) {
+        return false;
+    }
+
+    return $current_status; // default for other post types
+}
+add_filter( 'use_block_editor_for_post_type', 'disable_gutenberg_editor', 10, 2 );

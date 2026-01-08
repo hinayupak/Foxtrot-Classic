@@ -1,0 +1,11 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+
+.case-study-slider-block {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+}

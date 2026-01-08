@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/case-study-slider",
+  "version": "1.0.0",
+  "title": "Case Study Slider",
+  "category": "foxtrot",
+  "icon": "editor-quote",
+  "description": "Case study slider with category filter.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "align": ["full", "wide"],
+    "html": false,
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "attributes": {
+    
+    "postsToShow": { "type": "number", "default": 3 },
+    "selectedCategories": { "type": "array", "default": [], "items": { "type": "number" } },
+    "orderBy": { "type": "string", "default": "date" },
+
+    "autoplay": { "type": "boolean", "default": false },
+    "autoplayDelay": { "type": "number", "default": 3000 },
+    "speed": { "type": "number", "default": 600 },
+    "loop": { "type": "boolean", "default": true },
+    "showPagination": { "type": "boolean", "default": true },
+    "showNavigation": { "type": "boolean", "default": true },
+
+    "style": {
+      "type": "object",
+      "default": {
+        "color": {
+          "background": "#222"
+        }
+      }
+    },
+    "pauseOnHover": { "type": "boolean", "default": true },
+    "isPreview": { "type": "boolean", "default": false }
+  },
+  "example": {
+    "attributes": { "isPreview": true },
+    "viewportWidth": 600
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

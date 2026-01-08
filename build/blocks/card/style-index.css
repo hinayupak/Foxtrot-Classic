@@ -1,1 +1,161 @@
-@keyframes fade-slide{0%{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@view-transition{navigation:auto;::view-transition-group(h1,h2,h3,h4,h5,h6){animation-duration:.4s;animation-name:fade-slide;animation-timing-function:ease-in-out}::view-transition-group(root){animation-duration:.4s;animation-timing-function:ease-in-out}}.card-block{color:var(--wp--preset--color--dirty-white);display:flex;flex-direction:column;justify-content:flex-end;min-height:434px;overflow:hidden;position:relative;text-decoration:none}.card-block *{transition-delay:0s;transition-duration:.3s;transition-property:all;transition-timing-function:linear}.card-block__bg{height:100%;left:0;position:absolute;top:0;width:100%;z-index:1}.card-block__bg img{display:block;height:100%;-o-object-fit:cover;object-fit:cover;width:100%}.card-block__bg .placeholder-bg{background-color:#555;height:100%;width:100%}.card-block__overlay{height:100%;left:0;pointer-events:none;position:absolute;top:0;width:100%;z-index:2}.card-block__overlay:before{background:linear-gradient(180deg,rgba(34,34,34,.2),rgba(34,34,34,.5));content:"";height:100%;opacity:0;position:absolute;transition-delay:0s;transition-duration:.3s;transition-property:all;transition-timing-function:linear;width:100%}@media(min-width:768px){.card-block__overlay:before{opacity:1}}.card-block__overlay:after{background:linear-gradient(180deg,rgba(34,34,34,.5),#222);content:"";height:100%;opacity:1;position:absolute;transition-delay:0s;transition-duration:.3s;transition-property:all;transition-timing-function:linear;width:100%}@media(min-width:768px){.card-block__overlay:after{opacity:0}}.card-block__inner{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:30px;position:relative;width:100%;z-index:4}.card-block__inner .heading{color:var(--wp--preset--color--dirty-white);margin:0}@media(min-width:768px){.card-block__inner .text{max-height:300px;overflow:auto}}body:not(.block-editor-page) .card-block__inner .btn-container,body:not(.block-editor-page) .card-block__inner .text{opacity:1;position:relative;transform:translateY(0)}@media(min-width:768px){body:not(.block-editor-page) .card-block__inner .btn-container,body:not(.block-editor-page) .card-block__inner .text{opacity:0;position:absolute;transform:translateY(100%)}}.card-block:hover .card-block__overlay:before{opacity:0}.card-block:hover .card-block__overlay:after{opacity:1}body:not(.block-editor-page) .card-block:hover .card-block__inner .btn-container,body:not(.block-editor-page) .card-block:hover .card-block__inner .text{opacity:1;position:relative;transform:translateY(0)}
+/*!***************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/card/style.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************/
+@keyframes fade-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@view-transition {
+  navigation: auto;
+  ::view-transition-group(h1, h2, h3, h4, h5, h6) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+    animation-name: fade-slide;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+}
+.card-block {
+  position: relative;
+  overflow: hidden;
+  min-height: 434px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--wp--preset--color--dirty-white);
+  text-decoration: none;
+}
+.card-block * {
+  transition-property: all;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  transition-delay: 0s;
+}
+.card-block {
+  /* Background Image */
+}
+.card-block__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.card-block__bg img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.card-block__bg .placeholder-bg {
+  width: 100%;
+  height: 100%;
+  background-color: #555; /* Fallback color if no image */
+}
+.card-block {
+  /* Overlay */
+}
+.card-block__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none; /* Let clicks pass through to image if needed */
+}
+.card-block__overlay::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(34, 34, 34, 0.2) 0%, rgba(34, 34, 34, 0.5) 100%);
+  transition-property: all;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  transition-delay: 0s;
+}
+@media (min-width: 768px) {
+  .card-block__overlay::before {
+    opacity: 1;
+  }
+}
+.card-block__overlay::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(34, 34, 34, 0.5) 0%, #222 100%);
+  transition-property: all;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  transition-delay: 0s;
+}
+@media (min-width: 768px) {
+  .card-block__overlay::after {
+    opacity: 0;
+  }
+}
+.card-block {
+  /* Content */
+}
+.card-block__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 4; /* Sit on top of image and overlay */
+  padding: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.card-block__inner .heading {
+  color: var(--wp--preset--color--dirty-white);
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .card-block__inner .text {
+    max-height: 300px;
+    overflow: auto;
+  }
+}
+body:not(.block-editor-page) .card-block__inner .text,
+body:not(.block-editor-page) .card-block__inner .btn-container {
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (min-width: 768px) {
+  body:not(.block-editor-page) .card-block__inner .text,
+  body:not(.block-editor-page) .card-block__inner .btn-container {
+    position: absolute;
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+.card-block:hover .card-block__overlay::before {
+  opacity: 0;
+}
+.card-block:hover .card-block__overlay::after {
+  opacity: 1;
+}
+body:not(.block-editor-page) .card-block:hover .card-block__inner .text,
+body:not(.block-editor-page) .card-block:hover .card-block__inner .btn-container {
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*# sourceMappingURL=style-index.css.map*/
