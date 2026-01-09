@@ -18,7 +18,7 @@ module.exports = __webpack_require__.p + "images/preview.c027aa29.jpg";
   \****************************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/testimonial-carousel","version":"1.6.0","title":"Testimonial Carousel","category":"foxtrot","icon":"slides","description":"Carousel pulling from CPT Testimonials.","textdomain":"foxtrot","supports":{"html":false,"spacing":{"margin":true,"padding":true},"background":{"backgroundImage":true}},"attributes":{"heading":{"type":"string","default":"Hear From Our Clients"},"postsToShow":{"type":"number","default":6},"orderBy":{"type":"string","default":"date"},"order":{"type":"string","default":"DESC"},"selectedCategories":{"type":"array","default":[]},"excludePosts":{"type":"string","default":""},"slidesPerView":{"type":"object","default":{"mobile":1,"tablet":2,"desktop":3,"xl":4,"xxl":5}},"loop":{"type":"boolean","default":false},"autoplay":{"type":"boolean","default":false},"autoplayDelay":{"type":"number","default":3000},"speed":{"type":"number","default":400},"showNavigation":{"type":"boolean","default":true},"showPagination":{"type":"boolean","default":true},"isEditorPreview":{"type":"boolean","default":false},"isPreview":{"type":"boolean","default":false},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}}}}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/testimonial-carousel","version":"1.6.0","title":"Testimonial Carousel","category":"foxtrot","icon":"slides","description":"Carousel pulling from CPT Testimonials.","textdomain":"foxtrot","supports":{"html":false,"spacing":{"margin":true,"padding":true},"background":{"backgroundImage":true}},"attributes":{"heading":{"type":"string","default":"Hear From Our Clients"},"postsToShow":{"type":"number","default":6},"orderBy":{"type":"string","default":"date"},"order":{"type":"string","default":"DESC"},"selectedCategories":{"type":"array","default":[]},"excludePosts":{"type":"string","default":""},"slidesPerView":{"type":"object","default":{"mobile":1,"tablet":2,"desktop":3,"xl":4,"xxl":5}},"loop":{"type":"boolean","default":false},"autoplay":{"type":"boolean","default":false},"autoplayDelay":{"type":"number","default":3000},"speed":{"type":"number","default":400},"showNavigation":{"type":"boolean","default":true},"showPagination":{"type":"boolean","default":true},"isPreview":{"type":"boolean","default":false},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}}}}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
 
 /***/ }),
 
@@ -325,8 +325,7 @@ function Edit({
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)((_wordpress_server_side_render__WEBPACK_IMPORTED_MODULE_5___default()), {
     block: "foxtrot/testimonial-carousel",
     attributes: {
-      ...attributes,
-      isEditorPreview: true
+      ...attributes
     },
     EmptyResponsePlaceholder: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Placeholder, {
       icon: "slides",

@@ -156,7 +156,7 @@ export default function Edit({ attributes, setAttributes }) {
                     <div className="row row-middle">
                         <ServerSideRender
                             block="foxtrot/testimonial-carousel"
-                            attributes={{ ...attributes, isEditorPreview: true }}
+                            attributes={{ ...attributes }}
                             EmptyResponsePlaceholder={() => ( <Placeholder icon="slides" label="Testimonial Carousel"><p>{__('No testimonials found.', 'foxtrot')}</p></Placeholder> )}
                             LoadingResponsePlaceholder={() => ( <Placeholder icon="slides" label="Testimonial Carousel"><Spinner /></Placeholder> )}
                         />

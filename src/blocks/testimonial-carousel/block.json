@@ -33,7 +33,6 @@
     "showNavigation": { "type": "boolean", "default": true },
     "showPagination": { "type": "boolean", "default": true },
     
-    "isEditorPreview": { "type": "boolean", "default": false },
     "isPreview": { "type": "boolean", "default": false },
 
     "style": {

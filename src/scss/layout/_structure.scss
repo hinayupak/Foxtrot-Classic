@@ -33,6 +33,11 @@ body {
     color: $text-main;
 }
 
+p {
+    line-height: 150%;
+    margin-top: 0;
+}
+
 // 1. Main Content Wrapper
 .site-content {
     // Ensures the footer is always at the bottom even on empty pages

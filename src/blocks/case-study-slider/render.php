@@ -1,101 +1,227 @@
 <?php
 /**
- * Render file for Case Study Slider
+ * Render for Case Study Slider
  */
 
-$posts_to_show = $attributes['postsToShow'] ?? 3;
-$selected_cats = $attributes['selectedCategories'] ?? [];
-$order_by      = $attributes['orderBy'] ?? 'date';
+// Detection logic
+$is_editor_mode = (defined('REST_REQUEST') && REST_REQUEST && !empty($_GET['context']) && $_GET['context'] === 'edit') || is_admin();
 
+$posts_to_show   = isset($attributes['postsToShow']) ? intval($attributes['postsToShow']) : 6;
+
+// Query Attributes
+$order_by        = $attributes['orderBy'] ?? 'date';
+$order           = $attributes['order'] ?? 'DESC';
+$categories      = $attributes['selectedCategories'] ?? [];
+$exclude_str     = $attributes['excludePosts'] ?? '';
+
+// Behavior
+$autoplay        = $attributes['autoplay'] ?? false;
+$autoplay_delay  = $attributes['autoplayDelay'] ?? 3000;
+$speed           = $attributes['speed'] ?? 800;
+$loop            = $attributes['loop'] ?? false;
+$show_nav        = true;
+$show_pagination = false;
+
+// Query Arguments
 $args = [
     'post_type'      => 'case-studies',
-    'posts_per_page' => $posts_to_show,
-    'orderby'        => $order_by,
-    'order'          => 'DESC',
+    'post_status'    => 'publish',
+    'no_found_rows'  => true,
+    'orderby'        => sanitize_text_field($order_by),
+    'order'          => sanitize_text_field($order),
 ];
 
-if (!empty($selected_cats)) {
-    $args['tax_query'] = [['taxonomy' => 'case-study-categories', 'field' => 'term_id', 'terms' => $selected_cats]];
+// Handle Posts Limit (Editor vs Frontend)
+if ( $is_editor_mode ) {
+    $args['posts_per_page'] = 2; // Show only 2 in editor for speed
+} else {
+    $args['posts_per_page'] = $posts_to_show;
+}
+
+// Exclusions
+if ( ! empty($exclude_str) ) {
+    $exclude_ids = array_map('intval', explode(',', $exclude_str));
+    $args['post__not_in'] = $exclude_ids;
+}
+
+// Taxonomy Filter
+if ( ! empty($categories) ) {
+    $args['tax_query'] = [
+        [
+            'taxonomy' => 'case-study-categories',
+            'field'    => 'term_id',
+            'terms'    => $categories,
+        ]
+    ];
+}
+
+// Swiper Config
+$config = [
+    'slidesPerView' => 1,
+    'speed'         => $speed,
+    'loop'          => $loop,
+    'navigation'    => $show_nav, 
+    'pagination'    => $show_pagination,
+    'autoHeight'    => true
+];
+
+if ($autoplay) {
+    $config['autoplay'] = ['delay' => $autoplay_delay, 'disableOnInteraction' => false];
 }
 
 $query = new WP_Query($args);
-$posts = $query->posts;
-$count = count($posts);
 
-if (!$query->have_posts()) return;
+// Move helper function outside or wrap it to prevent "Redeclare function" errors
+if ( ! function_exists( 'render_case_study_card_template' ) ) {
+    function render_case_study_card_template($current_post, $total_posts) {
+            $location = get_field('location'); 
+            $value = get_field('value'); 
+            $renovation_cost = get_field('renovation_cost'); 
+            $sold_for = get_field('sold_for');
 
-$swiper_options = wp_json_encode([
-    'autoplay' => $attributes['autoplay'] ? ['delay' => $attributes['autoplayDelay']] : false,
-    'speed'    => $attributes['speed'],
-    'loop'     => $attributes['loop'],
-    'slidesPerView' => 1,
-]);
+            // background style
+            $img_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
+            $style  = 'background: ';
+            $style .= 'linear-gradient(0deg, rgba(34,34,34,0.50) 0%, rgba(34,34,34,0.70) 100%)';
+            if ( $img_url ) {
+                $style .= ", url('" . esc_url($img_url) . "')";
+            }
+        ?>
+        <div class="case-study-card" style="<?php echo esc_attr($style); ?>">
+            <div class="case-study-card__inner">
+                <div class="case-study-card__details">
 
-$wrapper_attributes = get_block_wrapper_attributes([
-    'class' => 'foxtrot-block case-study-slider-block swiper',
-    'data-swiper-config' => esc_attr($swiper_options)
+                    <?php if ($location) : ?>
+                        <div class="location">
+                            <?php echo esc_html($location); ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <h3 class="title">
+                        <?php the_title(); ?>
+                    </h3>
+
+                    <div class="content">
+                        <?php the_content(); ?>
+                    </div>
+
+                    <div class="attributes">
+                        <?php if ($value) : ?>
+                            <div class="attribute-item value">
+                                <div class="label">Value</div>
+                                <h4><?php echo esc_html($value); ?></h4>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if ($renovation_cost) : ?>
+                            <div class="divider"></div>
+                            <div class="attribute-item renovation-cost">
+                                <div class="label">Renovation cost</div>
+                                <h4><?php echo esc_html($renovation_cost); ?></h4>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if ($sold_for) : ?>
+                            <div class="divider"></div>
+                            <div class="attribute-item sold-for">
+                                <div class="label">Sold for</div>
+                                <h4><?php echo esc_html($sold_for); ?></h4>
+                            </div>
+                        <?php endif; ?>
+                        
+                    </div>
+                </div>
+
+                <div class="case-study-card__footer">
+                    <div class="pagination h4">
+                        <span class="current"><?php echo sprintf('%02d', $current_post); ?></span>
+                        <span class="separator">/</span>
+                        <span class="total"><?php echo sprintf('%02d', $total_posts); ?></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+}
+
+// =============================================================================
+// EDITOR PREVIEW
+// =============================================================================
+if ( $is_editor_mode ) {
+    echo '<div class="editor-version" style="border: 2px dashed #ccc; padding: 20px;">';
+    echo '<p style="text-align:center; font-weight:bold;">Editor Preview (Slider disabled)</p>';
+    ?>
+
+    <h3>args</h3>
+    <?php
+        echo '<pre>';
+        print_r($args);
+        echo '</pre>';
+    ?>
+    <h3>config</h3>
+    <?php
+        echo '<pre>';
+        print_r($config);
+        echo '</pre>';
+    ?>
+
+    <?php
+    if ( $query->have_posts() ) {
+        while ( $query->have_posts() ) {
+            $query->the_post();
+            render_case_study_card_template();
+        }
+    } else {
+        echo '<p style="text-align:center;">' . __('No case study found.', 'foxtrot') . '</p>';
+    }
+    echo '</div>';
+    wp_reset_postdata();
+    return; // Stop here so the frontend HTML below isn't rendered in the editor
+}
+
+// =============================================================================
+// FRONTEND VIEW
+// =============================================================================
+$wrapper_attrs = get_block_wrapper_attributes([
+    'class' => 'foxtrot-block case-study-slider-block',
+    'data-swiper-config' => esc_attr(json_encode($config))
 ]);
 ?>
 
-<div <?php echo $wrapper_attributes; ?>>
-    <div class="swiper-wrapper">
-        <?php foreach ($posts as $index => $post) : 
-            $post_id = $post->ID;
-            $bg_image = get_the_post_thumbnail_url($post_id, 'full');
-            
-            // Requirements 4 & 5 Logic
-            $next_index = ($index + 1) % $count;
-            $next_post_id = $posts[$next_index]->ID;
-            $next_featured_img = get_the_post_thumbnail_url($next_post_id, 'medium_large');
-
-            // Custom Meta (Section A)
-            $location = get_post_meta($post_id, 'case_study_location', true) ?: 'Richmond, VA';
-            $value = get_post_meta($post_id, 'case_study_value', true) ?: '$1.2M';
-            $reno = get_post_meta($post_id, 'case_study_reno', true) ?: '$700K';
-            $sold = get_post_meta($post_id, 'case_study_sold', true) ?: '$2.4M';
+<div <?php echo $wrapper_attrs; ?>>
+    <div class="case-study-slider-block__inner">
+        <!-- <?php
+            echo '<pre>';
+            print_r($args);
+            echo '</pre>';
         ?>
-            <div class="swiper-slide" style="background-image: url('<?php echo esc_url($bg_image); ?>');">
-                <div class="slide-overlay"></div>
-                <div class="case-study-slider-block__container">
-                    
-                    <!-- SECTION A: Content -->
-                    <div class="case-study-content-card">
-                        <span class="location-tag"><?php echo esc_html($location); ?></span>
-                        <h2 class="slide-title">Featured Case Study<br><?php echo esc_html(get_the_title($post_id)); ?></h2>
-                        <div class="slide-excerpt"><?php echo wp_kses_post(wp_trim_words(get_the_excerpt($post_id), 20)); ?></div>
-                        
-                        <div class="stats-grid">
-                            <div class="stat-col"><span class="label">Value</span><span class="val"><?php echo esc_html($value); ?></span></div>
-                            <div class="stat-col"><span class="label">Renovation cost</span><span class="val"><?php echo esc_html($reno); ?></span></div>
-                            <div class="stat-col"><span class="label">Sold for</span><span class="val"><?php echo esc_html($sold); ?></span></div>
+        <hr>
+        <?php
+            echo '<pre>';
+            print_r($config);
+            echo '</pre>';
+        ?>
+        <hr> -->
+        <?php if ($query->have_posts()) : ?>
+            <div class="case-study-content">
+                <div class="swiper-wrapper">
+                    <?php while ($query->have_posts()) : $query->the_post(); ?>
+                        <div class="swiper-slide">
+                            <?php
+                            $current_post = $query->current_post + 1;
+                            $total_posts  = $query->post_count;
+                            render_case_study_card_template($current_post, $total_posts); ?>
                         </div>
-                    </div>
-
-                    <!-- SECTION C: Numeric Pagination -->
-                    <?php if ($attributes['showPagination']) : ?>
-                        <div class="slider-numeric-pagination">
-                            <span class="current"><?php echo sprintf('%02d', $index + 1); ?></span>
-                            <span class="divider">/</span>
-                            <span class="total"><?php echo sprintf('%02d', $count); ?></span>
-                        </div>
-                    <?php endif; ?>
-
-                    <!-- SECTION B: Next Slide Box -->
-                    <?php if ($count > 1) : ?>
-                        <div class="next-slide-indicator">
-                            <div class="next-image" style="background-image: url('<?php echo esc_url($next_featured_img); ?>');"></div>
-                            <?php if ($attributes['showNavigation']) : ?>
-                                <div class="next-controls">
-                                    <button class="nav-prev">← PREV</button>
-                                    <button class="nav-next">NEXT →</button>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                    <?php endif; ?>
-
+                    <?php endwhile; wp_reset_postdata(); ?>
                 </div>
             </div>
-        <?php endforeach; ?>
+
+            <div class="nav-controls">
+                <div class="swiper-button swiper-button-prev">prev</div>
+                <div class="swiper-button swiper-button-next">next</div>
+            </div>
+
+        <?php endif; ?>
     </div>
 </div>
-<?php wp_reset_postdata(); ?>

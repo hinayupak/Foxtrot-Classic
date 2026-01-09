@@ -57,6 +57,11 @@ body {
   color: var(--wp--preset--color--text-main);
 }
 
+p {
+  line-height: 150%;
+  margin-top: 0;
+}
+
 .site-content {
   min-height: 65vh;
 }

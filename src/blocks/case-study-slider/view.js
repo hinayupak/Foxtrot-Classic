@@ -1,30 +1,77 @@
 import Swiper from 'swiper';
-import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
+import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
-import 'swiper/css/effect-fade';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 document.addEventListener('DOMContentLoaded', () => {
-    const sliderContainers = document.querySelectorAll('.case-study-slider-block');
+    // 1. Select all block instances on the page
+    const blocks = document.querySelectorAll('.case-study-slider-block');
 
-    sliderContainers.forEach((container) => {
-        if (!container.dataset.swiperConfig) return;
+    blocks.forEach((block) => {
+        // 2. Parse Configuration
+        if (!block.dataset.swiperConfig) return;
+        const baseConfig = JSON.parse(block.dataset.swiperConfig);
         
-        const userConfig = JSON.parse(container.dataset.swiperConfig);
+        // 3. Target the specific carousel container within this block
+        const slider = block.querySelector('.case-study-content');
+        
+        // Safety check: if no posts were found in PHP, this container might not exist
+        if (!slider) return;
 
-        // Merge user config with navigation selectors
-        const swiperOptions = {
-            modules: [Navigation, Pagination, Autoplay, EffectFade],
-            effect: 'fade', // Better for this specific UI overlay style
-            fadeEffect: {
-                crossFade: true
+        // 4. Select Controls (Scoped to this block)
+        // We use querySelectorAll to grab BOTH Desktop and Mobile arrows
+        const prevButtons = block.querySelectorAll('.swiper-button-prev');
+        const nextButtons = block.querySelectorAll('.swiper-button-next');
+        const paginationEl = block.querySelector('.swiper-pagination');
+
+        // Ensure required classes exist
+        slider.classList.add('swiper');
+
+        // 5. Prepare Swiper Config
+        const instanceConfig = { 
+            modules: [Navigation, Pagination, Autoplay],
+            ...baseConfig,
+            // Essential for dynamic layouts or hidden elements
+            observer: true,
+            observeParents: true,
+            // Accessibility
+            a11y: {
+                prevSlideMessage: 'Previous slide',
+                nextSlideMessage: 'Next slide',
             },
-            navigation: {
-                nextEl: container.querySelectorAll('.nav-next'),
-                prevEl: container.querySelectorAll('.nav-prev'),
-            },
-            ...userConfig
         };
 
-        const swiper = new Swiper(container, swiperOptions);
+        // 6. Bind Navigation
+        // Swiper allows passing an Array of HTML elements to control one slider
+        if (baseConfig.navigation && prevButtons.length > 0) {
+            instanceConfig.navigation = {
+                nextEl: Array.from(nextButtons), // Convert NodeList to Array
+                prevEl: Array.from(prevButtons),
+            };
+        } else {
+            instanceConfig.navigation = false;
+        }
+
+        // 7. Bind Pagination
+        if (baseConfig.pagination && paginationEl) {
+            instanceConfig.pagination = {
+                el: paginationEl,
+                clickable: true,
+                type: 'fraction',
+
+                formatFractionCurrent: (number) => {
+                    return number < 10 ? `0${number}` : number;
+                },
+                formatFractionTotal: (number) => {
+                    return number < 10 ? `0${number}` : number;
+                },
+            };
+        } else {
+            instanceConfig.pagination = false;
+        }
+
+        // 8. Initialize Swiper
+        new Swiper(slider, instanceConfig);
     });
 });

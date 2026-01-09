@@ -77,10 +77,6 @@
       "type": "boolean",
       "default": true
     },
-    "isEditorPreview": {
-      "type": "boolean",
-      "default": false
-    },
     "isPreview": {
       "type": "boolean",
       "default": false

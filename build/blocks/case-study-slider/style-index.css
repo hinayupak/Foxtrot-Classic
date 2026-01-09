@@ -551,9 +551,127 @@ button.swiper-pagination-bullet {
 }
 
 .case-study-slider-block {
+  width: 100%;
   position: relative;
   overflow: hidden;
-  color: #fff;
+}
+.case-study-slider-block * {
+  transition-property: all;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  transition-delay: 0s;
+}
+.case-study-slider-block .case-study-card {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: top center !important;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: 60px 30px;
+}
+@media (min-width: 640px) {
+  .case-study-slider-block .case-study-card {
+    padding: 60px 40px;
+  }
+}
+@media (min-width: 768px) {
+  .case-study-slider-block .case-study-card {
+    min-height: 668px;
+    padding: 100px 50px;
+  }
+}
+@media (min-width: 1024px) {
+  .case-study-slider-block .case-study-card {
+    padding: 100px 64px;
+  }
+}
+.case-study-slider-block .case-study-card__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 100px;
+  flex-grow: 1;
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 1600px) {
+  .case-study-slider-block .case-study-card__inner {
+    max-width: var(--wp--style--global--content-size);
+  }
+}
+.case-study-slider-block .case-study-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+}
+@media (min-width: 1024px) {
+  .case-study-slider-block .case-study-card__details {
+    max-width: 50%;
+  }
+}
+@media (min-width: 1440px) {
+  .case-study-slider-block .case-study-card__details {
+    max-width: 35%;
+  }
+}
+.case-study-slider-block .case-study-card .location {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.case-study-slider-block .case-study-card .content p:last-child {
+  margin-bottom: 0;
+}
+.case-study-slider-block .case-study-card .attributes {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 28px;
+}
+@media (min-width: 640px) {
+  .case-study-slider-block .case-study-card .attributes {
+    flex-direction: row;
+    gap: 40px;
+  }
+}
+.case-study-slider-block .case-study-card .attributes .divider {
+  display: none;
+  width: 1px;
+  height: inherit;
+  background-color: #FEFEFE;
+  opacity: 0.4;
+}
+@media (min-width: 640px) {
+  .case-study-slider-block .case-study-card .attributes .divider {
+    display: block;
+  }
+}
+.case-study-slider-block .case-study-card .attributes .attribute-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.case-study-slider-block .case-study-card .attributes .attribute-item .label {
+  font-size: 14px;
+}
+.case-study-slider-block .case-study-card .pagination {
+  font-weight: 500;
+  letter-spacing: -1.2px;
+}
+.case-study-slider-block .case-study-card .pagination .separator,
+.case-study-slider-block .case-study-card .pagination .total {
+  opacity: 0.6;
+}
+.case-study-slider-block .case-study-card .pagination .separator:hover,
+.case-study-slider-block .case-study-card .pagination .total:hover {
+  opacity: 1;
 }
 
 /*# sourceMappingURL=style-index.css.map*/

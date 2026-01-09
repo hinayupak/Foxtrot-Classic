@@ -1,12 +1,11 @@
 import { registerBlockType } from '@wordpress/blocks';
+import { InnerBlocks } from '@wordpress/block-editor';
 import './style.scss';
 import Edit from './edit';
 import metadata from './block.json';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 
 registerBlockType( metadata.name, {
-	edit: Edit,
-	// No save function needed because we use render.php
+    edit: Edit,
+    // This tells WP to save the Inner Blocks structure to the database.
+    save: () => <InnerBlocks.Content /> 
 } );

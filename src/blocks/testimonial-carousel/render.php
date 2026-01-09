@@ -7,7 +7,7 @@
 $heading         = $attributes['heading'] ?? '';
 $posts_to_show   = isset($attributes['postsToShow']) ? intval($attributes['postsToShow']) : 6;
 $space_between   = isset($attributes['spaceBetween']) ? intval($attributes['spaceBetween']) : 20;
-$is_editor_mode  = $attributes['isEditorPreview'] ?? false; 
+$is_editor_mode  = (defined('REST_REQUEST') && REST_REQUEST && !empty($_GET['context']) && $_GET['context'] === 'edit') || is_admin();
 
 // Query Attributes
 $order_by        = $attributes['orderBy'] ?? 'date';
@@ -121,7 +121,7 @@ if ( ! function_exists( 'render_testimonial_card_template' ) ) {
 }
 
 // =============================================================================
-// MODE A: EDITOR PREVIEW
+// EDITOR PREVIEW
 // =============================================================================
 if ( $is_editor_mode ) {
     if ( $query->have_posts() ) {
@@ -145,7 +145,7 @@ if ( $is_editor_mode ) {
 }
 
 // =============================================================================
-// MODE B: FRONTEND
+// FRONTEND
 // =============================================================================
 $config = [
     'slidesPerView' => (float)$slides_view['mobile'],

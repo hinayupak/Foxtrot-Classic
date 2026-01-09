@@ -1545,18 +1545,6 @@ function EffectCube(_ref) {
 
 /***/ }),
 
-/***/ "./node_modules/swiper/modules/effect-fade.css":
-/*!*****************************************************!*\
-  !*** ./node_modules/swiper/modules/effect-fade.css ***!
-  \*****************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
 /***/ "./node_modules/swiper/modules/effect-fade.mjs":
 /*!*****************************************************!*\
   !*** ./node_modules/swiper/modules/effect-fade.mjs ***!
@@ -3291,6 +3279,18 @@ function Mousewheel(_ref) {
 
 /***/ }),
 
+/***/ "./node_modules/swiper/modules/navigation.css":
+/*!****************************************************!*\
+  !*** ./node_modules/swiper/modules/navigation.css ***!
+  \****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
 /***/ "./node_modules/swiper/modules/navigation.mjs":
 /*!****************************************************!*\
   !*** ./node_modules/swiper/modules/navigation.mjs ***!
@@ -3503,6 +3503,18 @@ function Navigation(_ref) {
 }
 
 
+
+
+/***/ }),
+
+/***/ "./node_modules/swiper/modules/pagination.css":
+/*!****************************************************!*\
+  !*** ./node_modules/swiper/modules/pagination.css ***!
+  \****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
 
 
 /***/ }),
@@ -10671,32 +10683,81 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var swiper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! swiper */ "./node_modules/swiper/swiper.mjs");
 /* harmony import */ var swiper_modules__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! swiper/modules */ "./node_modules/swiper/modules/index.mjs");
 /* harmony import */ var swiper_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! swiper/css */ "./node_modules/swiper/swiper.css");
-/* harmony import */ var swiper_css_effect_fade__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! swiper/css/effect-fade */ "./node_modules/swiper/modules/effect-fade.css");
+/* harmony import */ var swiper_css_navigation__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! swiper/css/navigation */ "./node_modules/swiper/modules/navigation.css");
+/* harmony import */ var swiper_css_pagination__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! swiper/css/pagination */ "./node_modules/swiper/modules/pagination.css");
+
 
 
 
 
 document.addEventListener('DOMContentLoaded', () => {
-  const sliderContainers = document.querySelectorAll('.case-study-slider-block');
-  sliderContainers.forEach(container => {
-    if (!container.dataset.swiperConfig) return;
-    const userConfig = JSON.parse(container.dataset.swiperConfig);
+  // 1. Select all block instances on the page
+  const blocks = document.querySelectorAll('.case-study-slider-block');
+  blocks.forEach(block => {
+    // 2. Parse Configuration
+    if (!block.dataset.swiperConfig) return;
+    const baseConfig = JSON.parse(block.dataset.swiperConfig);
 
-    // Merge user config with navigation selectors
-    const swiperOptions = {
-      modules: [swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Navigation, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Pagination, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Autoplay, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.EffectFade],
-      effect: 'fade',
-      // Better for this specific UI overlay style
-      fadeEffect: {
-        crossFade: true
-      },
-      navigation: {
-        nextEl: container.querySelectorAll('.nav-next'),
-        prevEl: container.querySelectorAll('.nav-prev')
-      },
-      ...userConfig
+    // 3. Target the specific carousel container within this block
+    const slider = block.querySelector('.case-study-content');
+
+    // Safety check: if no posts were found in PHP, this container might not exist
+    if (!slider) return;
+
+    // 4. Select Controls (Scoped to this block)
+    // We use querySelectorAll to grab BOTH Desktop and Mobile arrows
+    const prevButtons = block.querySelectorAll('.swiper-button-prev');
+    const nextButtons = block.querySelectorAll('.swiper-button-next');
+    const paginationEl = block.querySelector('.swiper-pagination');
+
+    // Ensure required classes exist
+    slider.classList.add('swiper');
+
+    // 5. Prepare Swiper Config
+    const instanceConfig = {
+      modules: [swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Navigation, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Pagination, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Autoplay],
+      ...baseConfig,
+      // Essential for dynamic layouts or hidden elements
+      observer: true,
+      observeParents: true,
+      // Accessibility
+      a11y: {
+        prevSlideMessage: 'Previous slide',
+        nextSlideMessage: 'Next slide'
+      }
     };
-    const swiper = new swiper__WEBPACK_IMPORTED_MODULE_0__["default"](container, swiperOptions);
+
+    // 6. Bind Navigation
+    // Swiper allows passing an Array of HTML elements to control one slider
+    if (baseConfig.navigation && prevButtons.length > 0) {
+      instanceConfig.navigation = {
+        nextEl: Array.from(nextButtons),
+        // Convert NodeList to Array
+        prevEl: Array.from(prevButtons)
+      };
+    } else {
+      instanceConfig.navigation = false;
+    }
+
+    // 7. Bind Pagination
+    if (baseConfig.pagination && paginationEl) {
+      instanceConfig.pagination = {
+        el: paginationEl,
+        clickable: true,
+        type: 'fraction',
+        formatFractionCurrent: number => {
+          return number < 10 ? `0${number}` : number;
+        },
+        formatFractionTotal: number => {
+          return number < 10 ? `0${number}` : number;
+        }
+      };
+    } else {
+      instanceConfig.pagination = false;
+    }
+
+    // 8. Initialize Swiper
+    new swiper__WEBPACK_IMPORTED_MODULE_0__["default"](slider, instanceConfig);
   });
 });
 })();

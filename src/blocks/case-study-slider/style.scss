@@ -5,7 +5,130 @@
 @import 'swiper/css/pagination';
 
 .case-study-slider-block {
+    width: 100%;
     position: relative;
     overflow: hidden;
-    color: #fff;
+
+    * {
+        @include transition(); 
+    }
+
+    .case-study-card {
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+        background-repeat: no-repeat !important;
+        background-size: cover !important;
+        background-position: top center !important;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 100%;
+        padding: 60px 30px;
+
+        @include respond-to(sm) {
+            padding: 60px 40px;
+        }
+
+        @include respond-to(md) {
+            min-height: 668px;
+            padding: 100px 50px;
+        }
+
+        @include respond-to(lg) {
+            padding: 100px 64px;
+        }
+
+        &__inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 100px;
+            flex-grow: 1;
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            margin-left: auto;
+            margin-right: auto;
+
+            @include respond-to(xxl) {
+                max-width: $content-size;
+            }
+        }
+
+        &__details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 100%;
+
+            @include respond-to(lg) {
+                max-width: 50%;
+            }
+
+            @include respond-to(xl) {
+                max-width: 35%;
+            }
+        }
+
+        .location {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .content {
+            p {
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        .attributes {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 28px;
+
+            @include respond-to(sm) {
+                flex-direction: row;
+                gap: 40px;
+            }
+
+            .divider {
+                display: none;
+                width: 1px;
+                height: inherit;
+                background-color: #FEFEFE;
+                opacity: 0.4;
+
+                @include respond-to(sm) {
+                    display: block;
+                }
+            }
+
+            .attribute-item {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+
+                .label {
+                    font-size: 14px;
+                }
+            }
+        }
+
+        .pagination {
+            font-weight: 500;
+            letter-spacing: -1.2px;
+
+            .separator,
+            .total {
+                opacity: 0.6;
+
+                &:hover {
+                    opacity: 1;
+                }
+            }
+        }
+    }
 }

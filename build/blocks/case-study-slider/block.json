@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "title": "Case Study Slider",
   "category": "foxtrot",
-  "icon": "editor-quote",
+  "icon": "archive",
   "description": "Case study slider with category filter.",
   "textdomain": "foxtrot",
   "supports": {
@@ -22,18 +22,27 @@
   "attributes": {
     "postsToShow": {
       "type": "number",
-      "default": 3
-    },
-    "selectedCategories": {
-      "type": "array",
-      "default": [],
-      "items": {
-        "type": "number"
-      }
+      "default": 6
     },
     "orderBy": {
       "type": "string",
       "default": "date"
+    },
+    "order": {
+      "type": "string",
+      "default": "DESC"
+    },
+    "selectedCategories": {
+      "type": "array",
+      "default": []
+    },
+    "excludePosts": {
+      "type": "string",
+      "default": ""
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false
     },
     "autoplay": {
       "type": "boolean",
@@ -45,31 +54,16 @@
     },
     "speed": {
       "type": "number",
-      "default": 600
-    },
-    "loop": {
-      "type": "boolean",
-      "default": true
-    },
-    "showPagination": {
-      "type": "boolean",
-      "default": true
-    },
-    "showNavigation": {
-      "type": "boolean",
-      "default": true
+      "default": 400
     },
     "style": {
       "type": "object",
       "default": {
         "color": {
-          "background": "#222"
+          "background": "#222",
+          "text": "#fff"
         }
       }
-    },
-    "pauseOnHover": {
-      "type": "boolean",
-      "default": true
     },
     "isPreview": {
       "type": "boolean",
