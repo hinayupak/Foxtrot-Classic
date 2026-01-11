@@ -1,8 +1,6 @@
 @import "../../scss/abstract/mixins";
 @import "../../scss/abstract/variables";
 @import 'swiper/css';
-@import 'swiper/css/navigation';
-@import 'swiper/css/pagination';
 
 .case-study-slider-block {
     width: 100%;
@@ -26,11 +24,11 @@
         padding: 60px 30px;
 
         @include respond-to(sm) {
+            min-height: 80vh;
             padding: 60px 40px;
         }
 
-        @include respond-to(md) {
-            min-height: 668px;
+        @include respond-to(md) { 
             padding: 100px 50px;
         }
 
@@ -49,6 +47,10 @@
             height: 100%;
             margin-left: auto;
             margin-right: auto;
+
+            @include respond-to(xs) {
+                gap: 200px;
+            }
 
             @include respond-to(xxl) {
                 max-width: $content-size;
@@ -130,5 +132,101 @@
                 }
             }
         }
+    }
+
+    .case-study-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .navigation {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 100%;
+        background-color: #fff;
+        padding: 8px 8px 10px 8px;
+
+        @include respond-to(xs) {
+            width: 250px;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            z-index: 2;
+        }
+
+        @include respond-to(md) {
+            width: 325px;
+        }
+
+        .next-slide-preview {
+            background-color: #000;
+
+            &:hover {
+                cursor: pointer;
+            }
+
+            img {
+                width: 100%;
+                height: auto;
+                object-fit: cover;
+                object-position: center;
+                animation: caseStudySliderBlockKeyAnimation 0.4s linear both;
+            }
+
+            .empty-preview {
+                aspect-ratio: 3/2;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 20px;
+            }
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            align-items: center;
+            color: $primary;
+
+            .swiper-button {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                text-transform: uppercase;
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 150%;
+                letter-spacing: 0.42px;
+
+                &:hover {
+                    cursor: pointer;
+                }
+
+                &.swiper-button-disabled {
+                    opacity: 0.4;
+                    pointer-events: none;
+                }
+            }
+
+            .divider {
+                width: 1px;
+                height: 22px;
+                background-color: #E4E2DE;
+            }
+        }
+    }
+}
+
+@keyframes caseStudySliderBlockKeyAnimation {
+    0% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateX(0);
     }
 }

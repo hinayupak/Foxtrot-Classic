@@ -3279,18 +3279,6 @@ function Mousewheel(_ref) {
 
 /***/ }),
 
-/***/ "./node_modules/swiper/modules/navigation.css":
-/*!****************************************************!*\
-  !*** ./node_modules/swiper/modules/navigation.css ***!
-  \****************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
 /***/ "./node_modules/swiper/modules/navigation.mjs":
 /*!****************************************************!*\
   !*** ./node_modules/swiper/modules/navigation.mjs ***!
@@ -3503,18 +3491,6 @@ function Navigation(_ref) {
 }
 
 
-
-
-/***/ }),
-
-/***/ "./node_modules/swiper/modules/pagination.css":
-/*!****************************************************!*\
-  !*** ./node_modules/swiper/modules/pagination.css ***!
-  \****************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
 
 
 /***/ }),
@@ -10576,18 +10552,6 @@ function setInnerHTML(el, html) {
 
 /***/ }),
 
-/***/ "./node_modules/swiper/swiper.css":
-/*!****************************************!*\
-  !*** ./node_modules/swiper/swiper.css ***!
-  \****************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
 /***/ "./node_modules/swiper/swiper.mjs":
 /*!****************************************!*\
   !*** ./node_modules/swiper/swiper.mjs ***!
@@ -10682,82 +10646,70 @@ var __webpack_exports__ = {};
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var swiper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! swiper */ "./node_modules/swiper/swiper.mjs");
 /* harmony import */ var swiper_modules__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! swiper/modules */ "./node_modules/swiper/modules/index.mjs");
-/* harmony import */ var swiper_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! swiper/css */ "./node_modules/swiper/swiper.css");
-/* harmony import */ var swiper_css_navigation__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! swiper/css/navigation */ "./node_modules/swiper/modules/navigation.css");
-/* harmony import */ var swiper_css_pagination__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! swiper/css/pagination */ "./node_modules/swiper/modules/pagination.css");
-
-
-
 
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Select all block instances on the page
   const blocks = document.querySelectorAll('.case-study-slider-block');
   blocks.forEach(block => {
-    // 2. Parse Configuration
+    // EXIT EARLY: If only 1 post, PHP won't output data-swiper-config.
     if (!block.dataset.swiperConfig) return;
-    const baseConfig = JSON.parse(block.dataset.swiperConfig);
+    const sliderEl = block.querySelector('.case-study-content.swiper');
+    const nextPreview = block.querySelector('.next-slide-preview');
+    if (!sliderEl) return;
 
-    // 3. Target the specific carousel container within this block
-    const slider = block.querySelector('.case-study-content');
+    // PRE-CACHE: Grab all thumbnail URLs once at startup
+    const slides = sliderEl.querySelectorAll('.swiper-slide');
+    const thumbCache = Array.from(slides).map(slide => slide.getAttribute('data-next-thumb') || '');
+    const totalSlides = thumbCache.length;
 
-    // Safety check: if no posts were found in PHP, this container might not exist
-    if (!slider) return;
+    /**
+     * Update Next Thumbnail Preview
+     */
+    const updateNextPreview = realIndex => {
+      if (!nextPreview) return;
 
-    // 4. Select Controls (Scoped to this block)
-    // We use querySelectorAll to grab BOTH Desktop and Mobile arrows
-    const prevButtons = block.querySelectorAll('.swiper-button-prev');
-    const nextButtons = block.querySelectorAll('.swiper-button-next');
-    const paginationEl = block.querySelector('.swiper-pagination');
+      // Modulo calculation ensures it loops from last back to first correctly
+      const nextIndex = (realIndex + 1) % totalSlides;
+      const nextThumbUrl = thumbCache[nextIndex];
+      const nextTitle = slides[nextIndex].getAttribute('data-next-title') || 'Next slide';
 
-    // Ensure required classes exist
-    slider.classList.add('swiper');
-
-    // 5. Prepare Swiper Config
-    const instanceConfig = {
-      modules: [swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Navigation, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Pagination, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Autoplay],
-      ...baseConfig,
-      // Essential for dynamic layouts or hidden elements
-      observer: true,
-      observeParents: true,
-      // Accessibility
-      a11y: {
-        prevSlideMessage: 'Previous slide',
-        nextSlideMessage: 'Next slide'
+      // Only update DOM if the source changed (prevents flickering)
+      if (nextPreview.dataset.currentImg === nextThumbUrl) return;
+      nextPreview.dataset.currentImg = nextThumbUrl;
+      if (nextThumbUrl && nextThumbUrl.trim() !== "") {
+        nextPreview.innerHTML = `<img src="${nextThumbUrl}" alt="Next slide" />`;
+      } else {
+        // Fail-safe black box
+        nextPreview.innerHTML = `<div class="empty-preview">${nextTitle}</div>`;
       }
     };
 
-    // 6. Bind Navigation
-    // Swiper allows passing an Array of HTML elements to control one slider
-    if (baseConfig.navigation && prevButtons.length > 0) {
+    // INITIALIZE SWIPER
+    const baseConfig = JSON.parse(block.dataset.swiperConfig);
+    const instanceConfig = {
+      modules: [swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Navigation, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Pagination, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Autoplay],
+      ...baseConfig,
+      on: {
+        init: s => updateNextPreview(s.realIndex),
+        realIndexChange: s => updateNextPreview(s.realIndex)
+      }
+    };
+
+    // Custom Navigation Elements
+    const prevBtn = block.querySelector('.swiper-prev');
+    const nextBtn = block.querySelector('.swiper-next');
+    if (prevBtn && nextBtn) {
       instanceConfig.navigation = {
-        nextEl: Array.from(nextButtons),
-        // Convert NodeList to Array
-        prevEl: Array.from(prevButtons)
+        nextEl: nextBtn,
+        prevEl: prevBtn
       };
-    } else {
-      instanceConfig.navigation = false;
     }
+    const swiper = new swiper__WEBPACK_IMPORTED_MODULE_0__["default"](sliderEl, instanceConfig);
 
-    // 7. Bind Pagination
-    if (baseConfig.pagination && paginationEl) {
-      instanceConfig.pagination = {
-        el: paginationEl,
-        clickable: true,
-        type: 'fraction',
-        formatFractionCurrent: number => {
-          return number < 10 ? `0${number}` : number;
-        },
-        formatFractionTotal: number => {
-          return number < 10 ? `0${number}` : number;
-        }
-      };
-    } else {
-      instanceConfig.pagination = false;
+    // PREVIEW INTERACTION
+    if (nextPreview) {
+      nextPreview.addEventListener('click', () => swiper.slideNext());
     }
-
-    // 8. Initialize Swiper
-    new swiper__WEBPACK_IMPORTED_MODULE_0__["default"](slider, instanceConfig);
   });
 });
 })();

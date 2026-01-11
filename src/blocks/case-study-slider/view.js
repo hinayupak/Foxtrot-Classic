@@ -1,77 +1,71 @@
 import Swiper from 'swiper';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Select all block instances on the page
     const blocks = document.querySelectorAll('.case-study-slider-block');
 
     blocks.forEach((block) => {
-        // 2. Parse Configuration
+        // EXIT EARLY: If only 1 post, PHP won't output data-swiper-config.
         if (!block.dataset.swiperConfig) return;
+
+        const sliderEl = block.querySelector('.case-study-content.swiper');
+        const nextPreview = block.querySelector('.next-slide-preview');
+        if (!sliderEl) return;
+
+        // PRE-CACHE: Grab all thumbnail URLs once at startup
+        const slides = sliderEl.querySelectorAll('.swiper-slide');
+        const thumbCache = Array.from(slides).map(slide => slide.getAttribute('data-next-thumb') || '');
+        const totalSlides = thumbCache.length;
+
+        /**
+         * Update Next Thumbnail Preview
+         */
+        const updateNextPreview = (realIndex) => {
+            if (!nextPreview) return;
+
+            // Modulo calculation ensures it loops from last back to first correctly
+            const nextIndex = (realIndex + 1) % totalSlides;
+            const nextThumbUrl = thumbCache[nextIndex];
+            const nextTitle = slides[nextIndex].getAttribute('data-next-title') || 'Next slide';
+
+            // Only update DOM if the source changed (prevents flickering)
+            if (nextPreview.dataset.currentImg === nextThumbUrl) return;
+            nextPreview.dataset.currentImg = nextThumbUrl;
+
+            if (nextThumbUrl && nextThumbUrl.trim() !== "") {
+                nextPreview.innerHTML = `<img src="${nextThumbUrl}" alt="Next slide" />`;
+            } else {
+                // Fail-safe black box
+                nextPreview.innerHTML = `<div class="empty-preview">${nextTitle}</div>`;
+            }
+        };
+
+        // INITIALIZE SWIPER
         const baseConfig = JSON.parse(block.dataset.swiperConfig);
-        
-        // 3. Target the specific carousel container within this block
-        const slider = block.querySelector('.case-study-content');
-        
-        // Safety check: if no posts were found in PHP, this container might not exist
-        if (!slider) return;
-
-        // 4. Select Controls (Scoped to this block)
-        // We use querySelectorAll to grab BOTH Desktop and Mobile arrows
-        const prevButtons = block.querySelectorAll('.swiper-button-prev');
-        const nextButtons = block.querySelectorAll('.swiper-button-next');
-        const paginationEl = block.querySelector('.swiper-pagination');
-
-        // Ensure required classes exist
-        slider.classList.add('swiper');
-
-        // 5. Prepare Swiper Config
         const instanceConfig = { 
             modules: [Navigation, Pagination, Autoplay],
             ...baseConfig,
-            // Essential for dynamic layouts or hidden elements
-            observer: true,
-            observeParents: true,
-            // Accessibility
-            a11y: {
-                prevSlideMessage: 'Previous slide',
-                nextSlideMessage: 'Next slide',
-            },
+            on: {
+                init: (s) => updateNextPreview(s.realIndex),
+                realIndexChange: (s) => updateNextPreview(s.realIndex)
+            }
         };
 
-        // 6. Bind Navigation
-        // Swiper allows passing an Array of HTML elements to control one slider
-        if (baseConfig.navigation && prevButtons.length > 0) {
+        // Custom Navigation Elements
+        const prevBtn = block.querySelector('.swiper-prev');
+        const nextBtn = block.querySelector('.swiper-next');
+        if (prevBtn && nextBtn) {
             instanceConfig.navigation = {
-                nextEl: Array.from(nextButtons), // Convert NodeList to Array
-                prevEl: Array.from(prevButtons),
+                nextEl: nextBtn,
+                prevEl: prevBtn,
             };
-        } else {
-            instanceConfig.navigation = false;
         }
 
-        // 7. Bind Pagination
-        if (baseConfig.pagination && paginationEl) {
-            instanceConfig.pagination = {
-                el: paginationEl,
-                clickable: true,
-                type: 'fraction',
+        const swiper = new Swiper(sliderEl, instanceConfig);
 
-                formatFractionCurrent: (number) => {
-                    return number < 10 ? `0${number}` : number;
-                },
-                formatFractionTotal: (number) => {
-                    return number < 10 ? `0${number}` : number;
-                },
-            };
-        } else {
-            instanceConfig.pagination = false;
+        // PREVIEW INTERACTION
+        if (nextPreview) {
+            nextPreview.addEventListener('click', () => swiper.slideNext());
         }
-
-        // 8. Initialize Swiper
-        new Swiper(slider, instanceConfig);
     });
 });
