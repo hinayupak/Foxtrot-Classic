@@ -75,9 +75,9 @@
             gap: 20px;
             align-items: start;
 
-                @include respond-to(sm) {
-                    align-items: center;
-                }
+            @include respond-to(sm) {
+                align-items: center;
+            }
         }
     }
 
@@ -140,7 +140,19 @@
     }
 
     .menus-vertical {
+        display: flex;
+        flex-direction: column;
         gap: 30px;
+
+        @include respond-to(sm) {
+            flex-direction: row;
+        }
+
+        .col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
 
         ul.menu {
             display: flex;

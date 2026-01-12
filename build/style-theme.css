@@ -1044,7 +1044,19 @@ body.menu-open .offcanvas-backdrop {
   color: var(--wp--preset--color--text-main);
 }
 .site-footer .menus-vertical {
+  display: flex;
+  flex-direction: column;
   gap: 30px;
+}
+@media (min-width: 640px) {
+  .site-footer .menus-vertical {
+    flex-direction: row;
+  }
+}
+.site-footer .menus-vertical .col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 .site-footer .menus-vertical ul.menu {
   display: flex;
