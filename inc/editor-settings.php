@@ -16,6 +16,22 @@ function foxtrot_register_meta() {
         'auth_callback' => function() { return current_user_can( 'edit_posts' ); }
     ) );
 
+    // Header Minimal
+    register_post_meta( '', '_foxtrot_header_minimal', array(
+        'show_in_rest' => true,
+        'single'       => true,
+        'type'         => 'boolean',
+        'auth_callback' => function() { return current_user_can( 'edit_posts' ); }
+    ) );
+
+    // Footer Minimal
+    register_post_meta( '', '_foxtrot_footer_minimal', array(
+        'show_in_rest' => true,
+        'single'       => true,
+        'type'         => 'boolean',
+        'auth_callback' => function() { return current_user_can( 'edit_posts' ); }
+    ) );
+
     // Full Width Key
     register_post_meta( '', '_foxtrot_full_width', array(
         'show_in_rest' => true,
@@ -101,6 +117,16 @@ function foxtrot_body_classes( $classes ) {
     // Check Header Overlay
     if ( get_post_meta( $post_id, '_foxtrot_header_overlay', true ) ) {
         $classes[] = 'is-header-overlay';
+    }
+
+    // Check Header Minimal
+    if ( get_post_meta( $post_id, '_foxtrot_header_minimal', true ) ) {
+        $classes[] = 'is-header-minimal';
+    }
+
+    // Check Footer Minimal
+    if ( get_post_meta( $post_id, '_foxtrot_footer_minimal', true ) ) {
+        $classes[] = 'is-footer-minimal';
     }
 
     // Check Full Width

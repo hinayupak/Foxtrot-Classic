@@ -41,7 +41,6 @@ $header-height: 80px;
     }
 
     /* --- MODE 1: DEFAULT (Standard Pages) --- */
-    // Behavior: Sticky (Stays in flow, then sticks to top)
     position: sticky;
     top: 0;
     background-color: $beige-white;
@@ -55,8 +54,6 @@ $header-height: 80px;
     }
 
     /* --- MODE 2: OVERLAY (Specific Pages) --- */
-    // Behavior: Fixed (Sits ON TOP of content immediately)
-    // Triggered by PHP: body_class('is-header-overlay')
     body.is-header-overlay & {
         position: fixed;
         top: 0;
@@ -101,6 +98,14 @@ $header-height: 80px;
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
             border-bottom: 0;
+        }
+    }
+
+    /* --- MODE 3: Minimal (Specific Pages) --- */
+    body.is-header-minimal & {
+        .site-header__inner {
+            justify-content: center;
+            text-align: center;
         }
     }
 

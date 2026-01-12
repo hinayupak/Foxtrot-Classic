@@ -1,0 +1,124 @@
+/*!***************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/form/style.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************/
+@keyframes fade-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@view-transition {
+  navigation: auto;
+  ::view-transition-group(h1, h2, h3, h4, h5, h6) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+    animation-name: fade-slide;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+}
+.form-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+.form-block * {
+  transition-property: all;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  transition-delay: 0s;
+}
+.form-block__inner {
+  max-width: 100%;
+  width: 100%;
+}
+@media (min-width: 1600px) {
+  .form-block__inner {
+    max-width: var(--wp--style--global--content-size);
+  }
+}
+.form-block__inner > .wp-block-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+@media (min-width: 768px) {
+  .form-block__inner > .wp-block-columns {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+@media (min-width: 1440px) {
+  .form-block__inner > .wp-block-columns {
+    gap: 10%;
+  }
+}
+.form-block__inner > .wp-block-columns > .wp-block-column {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .form-block__inner > .wp-block-columns > .wp-block-column {
+    width: 50%;
+  }
+}
+.form-block__inner > .wp-block-columns > .wp-block-column:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.form-block__inner > .wp-block-columns > .wp-block-column:first-child p {
+  margin-block-start: 0;
+}
+.form-block__inner > .wp-block-columns > .wp-block-column:first-child p:last-child {
+  margin-bottom: 0;
+}
+.form-block__inner hr {
+  width: 100%;
+  border-width: 1px;
+  border-color: #E4E4E4;
+  margin: 0;
+}
+.form-block__inner .top-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.form-block__inner .links {
+  gap: 0;
+}
+.form-block__inner .links .link-label {
+  font-size: 14px;
+}
+.form-block__inner .links .link-value {
+  font-size: 20px;
+  font-weight: 600;
+}
+.form-block__inner .links .link-value:not(:last-child) {
+  margin-bottom: 20px;
+}
+
+.editor-styles-wrapper .form-block__inner > .wp-block-columns > .wp-block-column:first-child > .block-editor-inner-blocks > .block-editor-block-list__layout {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.editor-styles-wrapper .form-block .form-code {
+  padding: 20px;
+  border: 1px dashed #ccc;
+  background: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  color: #777;
+  border-radius: 4px;
+  max-height: 310px;
+  overflow: hidden;
+}
+
+/*# sourceMappingURL=style-index.css.map*/

@@ -9,6 +9,10 @@
     font-weight: 400;
     line-height: 150%;
 
+    body.is-footer-minimal & {
+        padding: 30px 20px 30px 20px;
+    }
+
     * {
         @include transition(all, 0.3s, ease);
     }

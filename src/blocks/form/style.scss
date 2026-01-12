@@ -1,0 +1,125 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.form-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+
+    * {
+        @include transition(); 
+    }
+
+    &__inner {
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+
+        > .wp-block-columns {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+
+            @include respond-to(md) {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            @include respond-to(xl) {
+                gap: 10%;
+            }
+
+            > .wp-block-column {
+                width: 100%;
+
+                @include respond-to(md) {
+                    width: 50%;
+                }
+
+                // left column
+                &:first-child {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 40px;
+
+                    p {
+                        margin-block-start: 0;
+
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+                    }
+                }
+            }
+        }
+
+        hr {
+            width: 100%;
+            border-width: 1px;
+            border-color: #E4E4E4;
+            margin: 0;
+        }
+
+        .top-texts {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .links {
+            gap: 0;
+
+            .link-label {
+                font-size: 14px;
+            }
+
+            .link-value {
+                font-size: 20px;
+                font-weight: 600;
+
+                &:not(:last-child) {
+                    margin-bottom: 20px;
+                }
+            }
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// EDITOR
+// ----------------------------------------------------------------
+.editor-styles-wrapper {
+    .form-block {
+        &__inner {
+            > .wp-block-columns {
+                > .wp-block-column {
+                    &:first-child {
+                        > .block-editor-inner-blocks {
+                            > .block-editor-block-list__layout {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 40px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .form-code {
+            padding: 20px;
+            border: 1px dashed #ccc;
+            background: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            color: #777;
+            border-radius: 4px;
+            max-height: 310px;
+            overflow: hidden;
+        }
+    }
+}

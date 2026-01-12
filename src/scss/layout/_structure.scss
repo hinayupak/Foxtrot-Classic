@@ -1,7 +1,5 @@
 html {
     box-sizing: border-box;
-
-    /* Apply to all scrollable elements */
     scrollbar-width: thin;
     scrollbar-color: $yellow transparent;
     ::-webkit-scrollbar {
@@ -31,6 +29,9 @@ body {
     margin: 0;
     -webkit-font-smoothing: antialiased;
     color: $text-main;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 p {
@@ -38,13 +39,13 @@ p {
     margin-top: 0;
 }
 
-// 1. Main Content Wrapper
+// Main Content Wrapper
 .site-content {
     // Ensures the footer is always at the bottom even on empty pages
-    min-height: 65vh; 
+    flex: 1;
 }
 
-// 2. Container Logic (90vw)
+// Container Logic (90vw)
 .container {
     width: 100%;
     margin: 0 auto;

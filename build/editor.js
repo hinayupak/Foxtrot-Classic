@@ -44,6 +44,16 @@ module.exports = window["wp"]["editor"];
 
 /***/ }),
 
+/***/ "@wordpress/i18n":
+/*!******************************!*\
+  !*** external ["wp","i18n"] ***!
+  \******************************/
+/***/ ((module) => {
+
+module.exports = window["wp"]["i18n"];
+
+/***/ }),
+
 /***/ "@wordpress/plugins":
 /*!*********************************!*\
   !*** external ["wp","plugins"] ***!
@@ -150,6 +160,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__);
 
 /**
  * Foxtrot Editor Settings
@@ -161,70 +173,150 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const ALLOWED_POST_TYPES = ['post', 'page'];
+const TEXT_DOMAIN = 'foxtrot';
+
+/**
+ * Component: MetaToggle
+ * MOVED OUTSIDE to prevent focus loss
+ */
+const MetaToggle = ({
+  label,
+  metaKey,
+  value,
+  onChange
+}) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.ToggleControl, {
+  label: label,
+  checked: !!value,
+  onChange: val => onChange({
+    [metaKey]: val
+  }),
+  __nextHasNoMarginBottom: true
+});
+
+/**
+ * Component: MetaTextarea
+ * MOVED OUTSIDE to prevent focus loss
+ */
+const MetaTextarea = ({
+  label,
+  help,
+  metaKey,
+  value,
+  onChange
+}) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.TextareaControl, {
+  label: label,
+  help: help,
+  value: value || '',
+  onChange: val => onChange({
+    [metaKey]: val
+  }),
+  rows: 5,
+  __nextHasNoMarginBottom: true
+});
 const FoxtrotSidebar = () => {
-  // ... existing hooks ...
-  const currentPostType = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.useSelect)(select => select('core/editor').getCurrentPostType());
-  const meta = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.useSelect)(select => select('core/editor').getEditedPostAttribute('meta') || {});
+  // Data Selection
+  const {
+    meta,
+    currentPostType
+  } = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.useSelect)(select => ({
+    meta: select('core/editor').getEditedPostAttribute('meta') || {},
+    currentPostType: select('core/editor').getCurrentPostType()
+  }), []);
+
+  // Data Actions
   const {
     editPost
   } = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.useDispatch)('core/editor');
-  const updateMeta = (key, value) => {
-    editPost({
-      meta: {
-        [key]: value
-      }
-    });
-  };
-  if (!ALLOWED_POST_TYPES.includes(currentPostType)) {
-    return null;
-  }
+  const updateMeta = values => editPost({
+    meta: values
+  });
+
+  // Early Exit
+  if (!ALLOWED_POST_TYPES.includes(currentPostType)) return null;
+
+  // Derived State
+  const headerStyle = meta._foxtrot_header_overlay ? 'overlay' : meta._foxtrot_header_minimal ? 'minimal' : 'default';
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_editor__WEBPACK_IMPORTED_MODULE_3__.PluginSidebar, {
     name: "foxtrot-sidebar",
-    title: "Foxtrot Settings",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Foxtrot Settings', TEXT_DOMAIN),
     icon: "admin-settings"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.PanelBody, {
-    title: "Header & Layout",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Layout', TEXT_DOMAIN),
     initialOpen: true
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.ToggleControl, {
-    label: "Enable Overlay Header",
-    checked: !!meta._foxtrot_header_overlay,
-    onChange: value => updateMeta('_foxtrot_header_overlay', value)
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.ToggleControl, {
-    label: "Full Width Content",
-    checked: !!meta._foxtrot_full_width,
-    onChange: value => updateMeta('_foxtrot_full_width', value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.RadioControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Header Style', TEXT_DOMAIN),
+    selected: headerStyle,
+    options: [{
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Default', TEXT_DOMAIN),
+      value: 'default'
+    }, {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Overlay', TEXT_DOMAIN),
+      value: 'overlay'
+    }, {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Minimal', TEXT_DOMAIN),
+      value: 'minimal'
+    }],
+    onChange: val => updateMeta({
+      _foxtrot_header_overlay: val === 'overlay',
+      _foxtrot_header_minimal: val === 'minimal'
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", {
+    style: {
+      margin: '15px 0'
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.RadioControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Footer Style', TEXT_DOMAIN),
+    selected: meta._foxtrot_footer_minimal ? 'minimal' : 'default',
+    options: [{
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Default Footer', TEXT_DOMAIN),
+      value: 'default'
+    }, {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Minimal Footer', TEXT_DOMAIN),
+      value: 'minimal'
+    }],
+    onChange: val => updateMeta({
+      _foxtrot_footer_minimal: val === 'minimal'
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", {
+    style: {
+      margin: '15px 0'
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(MetaToggle, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Full Width Content', TEXT_DOMAIN),
+    metaKey: "_foxtrot_full_width",
+    value: meta._foxtrot_full_width // Pass value explicitly
+    ,
+    onChange: updateMeta // Pass function reference
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.PanelBody, {
-    title: "Visibility",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Visibility', TEXT_DOMAIN),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.ToggleControl, {
-    label: "Hide Page Title",
-    checked: !!meta._foxtrot_hide_title,
-    onChange: value => updateMeta('_foxtrot_hide_title', value)
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.ToggleControl, {
-    label: "Hide Footer",
-    checked: !!meta._foxtrot_hide_footer,
-    onChange: value => updateMeta('_foxtrot_hide_footer', value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(MetaToggle, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Hide Page Title', TEXT_DOMAIN),
+    metaKey: "_foxtrot_hide_title",
+    value: meta._foxtrot_hide_title,
+    onChange: updateMeta
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", null), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(MetaToggle, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Hide Footer', TEXT_DOMAIN),
+    metaKey: "_foxtrot_hide_footer",
+    value: meta._foxtrot_hide_footer,
+    onChange: updateMeta
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.PanelBody, {
-    title: "Code Injection",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Code Injection', TEXT_DOMAIN),
     initialOpen: false
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    style: {
-      fontSize: '12px',
-      color: '#666',
-      marginBottom: '15px'
-    }
-  }, "Inject scripts or styles specific to this page only.", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, "Use with caution.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.TextareaControl, {
-    label: "Header Code (Inside <head>)",
-    help: "Great for meta tags, custom CSS, or tracking scripts.",
-    value: meta._foxtrot_code_head || '',
-    onChange: value => updateMeta('_foxtrot_code_head', value),
-    rows: 5
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.TextareaControl, {
-    label: "Footer Code (Before </body>)",
-    help: "Great for JS that relies on the DOM being loaded.",
-    value: meta._foxtrot_code_footer || '',
-    onChange: value => updateMeta('_foxtrot_code_footer', value),
-    rows: 5
+    className: "sidebar-help-text"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Inject scripts specific to this page only.', TEXT_DOMAIN)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(MetaTextarea, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Header Code', TEXT_DOMAIN),
+    help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Inside <head> tag.', TEXT_DOMAIN),
+    metaKey: "_foxtrot_code_head",
+    value: meta._foxtrot_code_head,
+    onChange: updateMeta
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(MetaTextarea, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Footer Code', TEXT_DOMAIN),
+    help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_6__.__)('Before </body> tag.', TEXT_DOMAIN),
+    metaKey: "_foxtrot_code_footer",
+    value: meta._foxtrot_code_footer,
+    onChange: updateMeta
   })));
 };
 (0,_wordpress_plugins__WEBPACK_IMPORTED_MODULE_2__.registerPlugin)('foxtrot-sidebar-plugin', {

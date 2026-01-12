@@ -1,85 +1,149 @@
 /**
  * Foxtrot Editor Settings
  */
-
 import '../scss/editor.scss';
 import { registerPlugin } from '@wordpress/plugins';
 import { PluginSidebar } from '@wordpress/editor';
-import { ToggleControl, PanelBody, TextareaControl } from '@wordpress/components';
+import { 
+    ToggleControl, 
+    PanelBody, 
+    TextareaControl, 
+    RadioControl 
+} from '@wordpress/components';
 import { useSelect, useDispatch } from '@wordpress/data';
+import { __ } from '@wordpress/i18n';
 
-const ALLOWED_POST_TYPES = [ 'post', 'page' ];
+const ALLOWED_POST_TYPES = ['post', 'page'];
+const TEXT_DOMAIN = 'foxtrot';
+
+/**
+ * Component: MetaToggle
+ * MOVED OUTSIDE to prevent focus loss
+ */
+const MetaToggle = ({ label, metaKey, value, onChange }) => (
+    <ToggleControl
+        label={label}
+        checked={!!value}
+        onChange={(val) => onChange({ [metaKey]: val })}
+        __nextHasNoMarginBottom
+    />
+);
+
+/**
+ * Component: MetaTextarea
+ * MOVED OUTSIDE to prevent focus loss
+ */
+const MetaTextarea = ({ label, help, metaKey, value, onChange }) => (
+    <TextareaControl
+        label={label}
+        help={help}
+        value={value || ''}
+        onChange={(val) => onChange({ [metaKey]: val })}
+        rows={5}
+        __nextHasNoMarginBottom
+    />
+);
 
 const FoxtrotSidebar = () => {
-    // ... existing hooks ...
-    const currentPostType = useSelect( ( select ) => select( 'core/editor' ).getCurrentPostType() );
-    const meta = useSelect( ( select ) => select( 'core/editor' ).getEditedPostAttribute( 'meta' ) || {} );
-    const { editPost } = useDispatch( 'core/editor' );
-    
-    const updateMeta = ( key, value ) => {
-        editPost( { meta: { [ key ]: value } } );
-    };
+    // Data Selection
+    const { meta, currentPostType } = useSelect((select) => ({
+        meta: select('core/editor').getEditedPostAttribute('meta') || {},
+        currentPostType: select('core/editor').getCurrentPostType(),
+    }), []);
 
-    if ( ! ALLOWED_POST_TYPES.includes( currentPostType ) ) {
-        return null;
-    }
+    // Data Actions
+    const { editPost } = useDispatch('core/editor');
+    const updateMeta = (values) => editPost({ meta: values });
+
+    // Early Exit
+    if (!ALLOWED_POST_TYPES.includes(currentPostType)) return null;
+
+    // Derived State
+    const headerStyle = meta._foxtrot_header_overlay ? 'overlay' : 
+                       (meta._foxtrot_header_minimal ? 'minimal' : 'default');
 
     return (
-        <PluginSidebar name="foxtrot-sidebar" title="Foxtrot Settings" icon="admin-settings">
-            
-            {/* ... Existing Panels (Header & Layout, Visibility) ... */}
-            <PanelBody title="Header & Layout" initialOpen={ true }>
-                 <ToggleControl
-                    label="Enable Overlay Header"
-                    checked={ !! meta._foxtrot_header_overlay }
-                    onChange={ ( value ) => updateMeta( '_foxtrot_header_overlay', value ) }
+        <PluginSidebar 
+            name="foxtrot-sidebar" 
+            title={__('Foxtrot Settings', TEXT_DOMAIN)} 
+            icon="admin-settings"
+        >
+            <PanelBody title={__('Layout', TEXT_DOMAIN)} initialOpen={true}>
+                <RadioControl
+                    label={__('Header Style', TEXT_DOMAIN)}
+                    selected={headerStyle}
+                    options={[
+                        { label: __('Default', TEXT_DOMAIN), value: 'default' },
+                        { label: __('Overlay', TEXT_DOMAIN), value: 'overlay' },
+                        { label: __('Minimal', TEXT_DOMAIN), value: 'minimal' },
+                    ]}
+                    onChange={(val) => updateMeta({
+                        _foxtrot_header_overlay: val === 'overlay',
+                        _foxtrot_header_minimal: val === 'minimal'
+                    })}
                 />
-                <ToggleControl
-                    label="Full Width Content"
-                    checked={ !! meta._foxtrot_full_width }
-                    onChange={ ( value ) => updateMeta( '_foxtrot_full_width', value ) }
+                
+                <hr style={{ margin: '15px 0' }} />
+
+                <RadioControl
+                    label={__('Footer Style', TEXT_DOMAIN)}
+                    selected={meta._foxtrot_footer_minimal ? 'minimal' : 'default'}
+                    options={[
+                        { label: __('Default Footer', TEXT_DOMAIN), value: 'default' },
+                        { label: __('Minimal Footer', TEXT_DOMAIN), value: 'minimal' },
+                    ]}
+                    onChange={(val) => updateMeta({ _foxtrot_footer_minimal: val === 'minimal' })}
+                />
+
+                <hr style={{ margin: '15px 0' }} />
+
+                <MetaToggle 
+                    label={__('Full Width Content', TEXT_DOMAIN)} 
+                    metaKey="_foxtrot_full_width" 
+                    value={meta._foxtrot_full_width} // Pass value explicitly
+                    onChange={updateMeta}            // Pass function reference
                 />
             </PanelBody>
 
-            <PanelBody title="Visibility" initialOpen={ false }>
-                <ToggleControl
-                    label="Hide Page Title"
-                    checked={ !! meta._foxtrot_hide_title }
-                    onChange={ ( value ) => updateMeta( '_foxtrot_hide_title', value ) }
+            <PanelBody title={__('Visibility', TEXT_DOMAIN)} initialOpen={false}>
+                <MetaToggle 
+                    label={__('Hide Page Title', TEXT_DOMAIN)} 
+                    metaKey="_foxtrot_hide_title" 
+                    value={meta._foxtrot_hide_title}
+                    onChange={updateMeta}
                 />
-                <ToggleControl
-                    label="Hide Footer"
-                    checked={ !! meta._foxtrot_hide_footer }
-                    onChange={ ( value ) => updateMeta( '_foxtrot_hide_footer', value ) }
+                <hr />
+                <MetaToggle 
+                    label={__('Hide Footer', TEXT_DOMAIN)} 
+                    metaKey="_foxtrot_hide_footer" 
+                    value={meta._foxtrot_hide_footer}
+                    onChange={updateMeta}
                 />
             </PanelBody>
 
-            {/* --- NEW: CODE INJECTION PANEL --- */}
-            <PanelBody title="Code Injection" initialOpen={ false }>
-                <p style={{ fontSize: '12px', color: '#666', marginBottom: '15px' }}>
-                    Inject scripts or styles specific to this page only. 
-                    <strong>Use with caution.</strong>
+            <PanelBody title={__('Code Injection', TEXT_DOMAIN)} initialOpen={false}>
+                <p className="sidebar-help-text">
+                    {__('Inject scripts specific to this page only.', TEXT_DOMAIN)}
                 </p>
 
-                <TextareaControl
-                    label="Header Code (Inside <head>)"
-                    help="Great for meta tags, custom CSS, or tracking scripts."
-                    value={ meta._foxtrot_code_head || '' }
-                    onChange={ ( value ) => updateMeta( '_foxtrot_code_head', value ) }
-                    rows={ 5 }
+                <MetaTextarea
+                    label={__('Header Code', TEXT_DOMAIN)}
+                    help={__('Inside <head> tag.', TEXT_DOMAIN)}
+                    metaKey="_foxtrot_code_head"
+                    value={meta._foxtrot_code_head}
+                    onChange={updateMeta}
                 />
 
-                <TextareaControl
-                    label="Footer Code (Before </body>)"
-                    help="Great for JS that relies on the DOM being loaded."
-                    value={ meta._foxtrot_code_footer || '' }
-                    onChange={ ( value ) => updateMeta( '_foxtrot_code_footer', value ) }
-                    rows={ 5 }
+                <MetaTextarea
+                    label={__('Footer Code', TEXT_DOMAIN)}
+                    help={__('Before </body> tag.', TEXT_DOMAIN)}
+                    metaKey="_foxtrot_code_footer"
+                    value={meta._foxtrot_code_footer}
+                    onChange={updateMeta}
                 />
             </PanelBody>
-
         </PluginSidebar>
     );
 };
 
-registerPlugin( 'foxtrot-sidebar-plugin', { render: FoxtrotSidebar } );
+registerPlugin('foxtrot-sidebar-plugin', { render: FoxtrotSidebar });
