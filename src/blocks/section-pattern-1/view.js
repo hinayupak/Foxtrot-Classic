@@ -1,4 +1,4 @@
-// 1. Import GLightbox
+// Import GLightbox
 import GLightbox from 'glightbox';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // --- FEATURE B: CINEMATIC AUTOPLAY (Existing) ---
-    const animatedWrappers = document.querySelectorAll('.foxtrot-animated-video');
+    const animatedWrappers = document.querySelectorAll('.section-pattern-1-block .foxtrot-animated-video');
 
     animatedWrappers.forEach(wrapper => {
         const overlay = wrapper.querySelector('.foxtrot-video-overlay');

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/section-pattern-8",
+  "version": "1.2.0",
+  "title": "Section Pattern 8",
+  "category": "foxtrot",
+  "icon": "grid-view",
+  "description": "2 column, heading, long text, primary, secondary button, video/image.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "align": ["full", "wide"],
+    "html": false,
+    "spacing": { 
+        "margin": true, 
+        "padding": true 
+    },
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "attributes": {
+    "videoId": { "type": "number" },
+    "videoUrl": { "type": "string" },
+    "videoFallbackImageId": { "type": "number" },
+    "videoFallbackImageUrl": { "type": "string" },
+    "openInModal": { "type": "boolean", "default": true },
+
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": {
+            "top": "80px",
+            "bottom": "80px",
+            "left": "20px",
+            "right": "20px"
+          }
+        }
+      }
+    },
+    "isPreview": { "type": "boolean", "default": false }
+  },
+  "example": {
+    "attributes": { "isPreview": true },
+    "viewportWidth": 400
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

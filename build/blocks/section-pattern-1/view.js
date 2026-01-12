@@ -89,7 +89,7 @@ var __webpack_exports__ = {};
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var glightbox__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! glightbox */ "./node_modules/glightbox/dist/js/glightbox.min.js");
 /* harmony import */ var glightbox__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(glightbox__WEBPACK_IMPORTED_MODULE_0__);
-// 1. Import GLightbox
+// Import GLightbox
 
 document.addEventListener('DOMContentLoaded', () => {
   // --- FEATURE A: LIGHTBOX (New) ---
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --- FEATURE B: CINEMATIC AUTOPLAY (Existing) ---
-  const animatedWrappers = document.querySelectorAll('.foxtrot-animated-video');
+  const animatedWrappers = document.querySelectorAll('.section-pattern-1-block .foxtrot-animated-video');
   animatedWrappers.forEach(wrapper => {
     const overlay = wrapper.querySelector('.foxtrot-video-overlay');
     const videoEl = wrapper.querySelector('video');
