@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/timeline-carousel",
+  "version": "1.6.0",
+  "title": "Timeline Carousel",
+  "category": "foxtrot",
+  "icon": "align-wide",
+  "description": "Heading, long text, and timeline carousel.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "html": false,
+    "spacing": { "margin": true, "padding": true },
+    "background": { "backgroundImage": true },
+    "color": { "text": true, "background": true }
+  },
+  "attributes": {
+
+    "heading": { "type": "string", "default": "Our History" },
+    "longText": { "type": "string", "default": "Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. " },
+
+    "loop": { "type": "boolean", "default": false },
+    "autoplay": { "type": "boolean", "default": false },
+    "autoplayDelay": { "type": "number", "default": 3000 },
+    "speed": { "type": "number", "default": 400 },
+    
+    "isPreview": { "type": "boolean", "default": false },
+
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": { "top": "120px", "bottom": "120px", "left": "20px", "right": "20px" }
+        },
+        "color": { "background": "#D7D2C4" }
+      }
+    }
+  },
+  "example": {
+    "attributes": { "isPreview": true },
+    "viewportWidth": 600
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

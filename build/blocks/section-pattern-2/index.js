@@ -2,30 +2,30 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ "./src/blocks/section-patter-2/assets/preview.jpg":
-/*!********************************************************!*\
-  !*** ./src/blocks/section-patter-2/assets/preview.jpg ***!
-  \********************************************************/
+/***/ "./src/blocks/section-pattern-2/assets/preview.jpg":
+/*!*********************************************************!*\
+  !*** ./src/blocks/section-pattern-2/assets/preview.jpg ***!
+  \*********************************************************/
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 module.exports = __webpack_require__.p + "images/preview.f63d08b3.jpg";
 
 /***/ }),
 
-/***/ "./src/blocks/section-patter-2/block.json":
-/*!************************************************!*\
-  !*** ./src/blocks/section-patter-2/block.json ***!
-  \************************************************/
+/***/ "./src/blocks/section-pattern-2/block.json":
+/*!*************************************************!*\
+  !*** ./src/blocks/section-pattern-2/block.json ***!
+  \*************************************************/
 /***/ ((module) => {
 
 module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/section-pattern-2","version":"1.2.0","title":"Section Pattern 2","category":"foxtrot","icon":"schedule","description":"Heading, column grid with image and texts.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true},"color":{"text":true,"background":true}},"attributes":{"heading":{"type":"string","default":"Our Guarantees"},"style":{"type":"object","default":{"color":{"background":"#D7D2C4"},"spacing":{"padding":{"top":"100px","bottom":"100px","left":"20px","right":"20px"}}}},"isPreview":{"type":"boolean","default":false}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","render":"file:./render.php","style":"file:./style-index.css"}');
 
 /***/ }),
 
-/***/ "./src/blocks/section-patter-2/edit.js":
-/*!*********************************************!*\
-  !*** ./src/blocks/section-patter-2/edit.js ***!
-  \*********************************************/
+/***/ "./src/blocks/section-pattern-2/edit.js":
+/*!**********************************************!*\
+  !*** ./src/blocks/section-pattern-2/edit.js ***!
+  \**********************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
@@ -38,7 +38,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _assets_preview_jpg__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./assets/preview.jpg */ "./src/blocks/section-patter-2/assets/preview.jpg");
+/* harmony import */ var _assets_preview_jpg__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./assets/preview.jpg */ "./src/blocks/section-pattern-2/assets/preview.jpg");
 
 
 
@@ -123,10 +123,10 @@ function Edit({
 
 /***/ }),
 
-/***/ "./src/blocks/section-patter-2/index.js":
-/*!**********************************************!*\
-  !*** ./src/blocks/section-patter-2/index.js ***!
-  \**********************************************/
+/***/ "./src/blocks/section-pattern-2/index.js":
+/*!***********************************************!*\
+  !*** ./src/blocks/section-pattern-2/index.js ***!
+  \***********************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
@@ -136,9 +136,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_blocks__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./style.scss */ "./src/blocks/section-patter-2/style.scss");
-/* harmony import */ var _edit__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./edit */ "./src/blocks/section-patter-2/edit.js");
-/* harmony import */ var _block_json__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./block.json */ "./src/blocks/section-patter-2/block.json");
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./style.scss */ "./src/blocks/section-pattern-2/style.scss");
+/* harmony import */ var _edit__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./edit */ "./src/blocks/section-pattern-2/edit.js");
+/* harmony import */ var _block_json__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./block.json */ "./src/blocks/section-pattern-2/block.json");
 
 
 
@@ -153,10 +153,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./src/blocks/section-patter-2/style.scss":
-/*!************************************************!*\
-  !*** ./src/blocks/section-patter-2/style.scss ***!
-  \************************************************/
+/***/ "./src/blocks/section-pattern-2/style.scss":
+/*!*************************************************!*\
+  !*** ./src/blocks/section-pattern-2/style.scss ***!
+  \*************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
@@ -338,8 +338,8 @@ module.exports = window["React"];
 /******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
 /******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
 /******/ 		var installedChunks = {
-/******/ 			"blocks/section-patter-2/index": 0,
-/******/ 			"blocks/section-patter-2/style-index": 0
+/******/ 			"blocks/section-pattern-2/index": 0,
+/******/ 			"blocks/section-pattern-2/style-index": 0
 /******/ 		};
 /******/ 		
 /******/ 		// no chunk on demand loading
@@ -389,7 +389,7 @@ module.exports = window["React"];
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
-/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["blocks/section-patter-2/style-index"], () => (__webpack_require__("./src/blocks/section-patter-2/index.js")))
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["blocks/section-pattern-2/style-index"], () => (__webpack_require__("./src/blocks/section-pattern-2/index.js")))
 /******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
 /******/ 	
 /******/ })()

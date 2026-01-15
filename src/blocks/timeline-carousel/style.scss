@@ -1,0 +1,189 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+
+.timeline-carousel-block {
+    position: relative;
+    width: 100%;
+
+    * {
+        @include transition(); 
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 40px;
+        max-width: 100%;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+
+        @include respond-to(lg) {
+            gap: 70px;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+
+        > .row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+
+            .col {
+                &.col-left {
+                    display: flex;
+
+                    flex-direction: column;
+                    gap: 20px;
+                }
+            }
+        }
+    }
+
+    .individual-navigation {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+
+        .card-button {
+            &:hover {
+                cursor: pointer;
+            }
+        }
+    }
+
+    .timeline-card {
+        gap: 0;
+
+        .card-year {
+            padding-right: 20px;
+        }
+
+        .card-body {
+            gap: 12px;
+            padding-right: 20px;
+        }
+
+        .card-progress-bar {
+            position: relative;
+            height: 2px;
+            background: #C2BCB0; /* Gray line */
+            margin: 40px 0;
+            width: 100%;
+            overflow: visible;
+
+            .progress-fill {
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 0%;
+                background: $primary;
+                transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .dot {
+                position: absolute;
+                top: 50%;
+                right: 1.5px;
+                transform: translateY(-50%);
+                width: 15px;
+                height: 15px;
+                background: $primary;
+                border-radius: 50%;
+                transition: background 0.3s ease;
+                z-index: 2;
+
+                @include respond-to(md) {
+                    right: 0;
+                }
+            }
+        }
+
+        &.is-filled {
+            .progress-fill {
+                width: 100%;
+            }
+
+            &:not(:has(+ .timeline-card.is-filled)) {
+                .dot {
+                    width: 23px;
+                    height: 23px;
+                    background: $yellow;
+                    animation: timelineCarouselBlockPulse 1s infinite;
+                }
+            }
+        }
+    }
+
+    @keyframes timelineCarouselBlockPulse {
+        0% {
+            box-shadow: 0 0 0 2px rgb(0, 0, 0, 0.1);
+        }
+        50% {
+            box-shadow: 0 0 0 8px rgb(0, 0, 0, 0.2);
+        }
+        100% {
+            box-shadow: 0 0 0 12px rgb(0, 0, 0, 0.5);
+        }
+    }
+
+    .visible-desktop {
+        display: none;
+
+        @include respond-to(lg) {
+            display: flex;
+        }
+    }
+
+    .visible-mobile {
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+
+        @include respond-to(lg) {
+            display: none;
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// EDITOR
+// ----------------------------------------------------------------
+.editor-styles-wrapper {
+    .timeline-carousel-block {
+        .is-editor-grid {
+            > .block-editor-inner-blocks {
+                > .block-editor-block-list__layout {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 15px;
+                }
+            }
+        }
+
+        .timeline-card {
+            border: 1px solid $primary;
+            padding: 5px;
+        }
+
+        .timeline-add-card-wrapper {
+            button {
+                padding: 10px;
+                border: 1px dashed #ccc;
+                text-align: center;
+                border-radius: 4px;
+                color: #666;
+                background: #f9f9f9;
+                margin-top: 20px;
+            }
+        }
+    }
+}

@@ -33,6 +33,9 @@
                 { "slug": "black", "color": "#000000", "name": "Black" },
                 { "slug": "transparent", "color": "transparent", "name": "Transparent" }
             ]
+        },
+        "spacing": {
+            "blockGap": true
         }
     },
     "styles": {
@@ -48,6 +51,9 @@
             "h5": { "fontFamily": "var(--wp--preset--font-family--albert-sans)", "color": "var(--wp--preset--color--primary)" },
             "h6": { "fontFamily": "var(--wp--preset--font-family--albert-sans)", "color": "var(--wp--preset--color--primary)" },
             "link": { "color": "var(--wp--preset--color--primary)" }
+        },
+        "spacing": {
+            "blockGap": "20px"
         }
     }
 }

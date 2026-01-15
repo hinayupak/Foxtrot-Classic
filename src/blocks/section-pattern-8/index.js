@@ -6,6 +6,6 @@ import metadata from './block.json';
 
 registerBlockType( metadata.name, {
     edit: Edit,
-    // IMPORTANT: This line is required to save the columns to the DB
+    // This tells WP to save the Inner Blocks structure to the database.
     save: () => <InnerBlocks.Content /> 
 } );

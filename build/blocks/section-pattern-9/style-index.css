@@ -1,0 +1,125 @@
+/*!****************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/section-pattern-9/style.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************/
+@keyframes fade-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@view-transition {
+  navigation: auto;
+  ::view-transition-group(h1, h2, h3, h4, h5, h6) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+    animation-name: fade-slide;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+}
+.section-pattern-9-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+.section-pattern-9-block__inner {
+  max-width: 100%;
+  width: 100%;
+}
+@media (min-width: 1600px) {
+  .section-pattern-9-block__inner {
+    max-width: var(--wp--style--global--content-size);
+  }
+}
+.section-pattern-9-block__inner > .wp-block-columns {
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  gap: 30px;
+  width: 100%;
+  margin-bottom: 0;
+}
+@media (min-width: 1024px) {
+  .section-pattern-9-block__inner > .wp-block-columns {
+    flex-direction: row;
+  }
+}
+@media (min-width: 1440px) {
+  .section-pattern-9-block__inner > .wp-block-columns {
+    gap: 10%;
+  }
+}
+.section-pattern-9-block__inner > .wp-block-columns > .wp-block-column {
+  margin-block-start: 0;
+}
+.section-pattern-9-block__inner > .wp-block-columns > .wp-block-column:nth-child(odd) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .section-pattern-9-block__inner > .wp-block-columns > .wp-block-column:nth-child(odd) {
+    gap: 30px;
+  }
+}
+.section-pattern-9-block__inner > .wp-block-columns > .wp-block-column:nth-child(odd) p {
+  margin-block-start: 0;
+}
+@media (min-width: 1024px) {
+  .section-pattern-9-block__inner > .wp-block-columns > .wp-block-column:nth-child(odd) h3 {
+    font-size: 50px;
+  }
+}
+.section-pattern-9-block__inner > .wp-block-columns > .wp-block-column hr {
+  width: 100%;
+  border-width: 1px;
+  border-color: #E4E2DD;
+  margin: 0;
+}
+.section-pattern-9-block__inner > .wp-block-columns > .wp-block-column > .wp-block-columns {
+  margin-block-start: 0;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .section-pattern-9-block__inner > .wp-block-columns > .wp-block-column > .wp-block-columns {
+    gap: 0;
+  }
+}
+.section-pattern-9-block__inner > .wp-block-columns > .wp-block-column > .wp-block-columns > .wp-block-column {
+  position: relative;
+  gap: 10px;
+}
+@media (min-width: 768px) {
+  .section-pattern-9-block__inner > .wp-block-columns > .wp-block-column > .wp-block-columns > .wp-block-column:nth-child(odd) {
+    padding-right: 40px;
+  }
+  .section-pattern-9-block__inner > .wp-block-columns > .wp-block-column > .wp-block-columns > .wp-block-column:nth-child(odd)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background-color: #E4E2DD;
+  }
+}
+@media (min-width: 768px) {
+  .section-pattern-9-block__inner > .wp-block-columns > .wp-block-column > .wp-block-columns > .wp-block-column:nth-child(even) {
+    padding-left: 40px;
+  }
+}
+
+.editor-styles-wrapper .section-pattern-9-block .block-list-appender {
+  position: relative;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+/*# sourceMappingURL=style-index.css.map*/

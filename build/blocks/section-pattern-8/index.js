@@ -266,7 +266,7 @@ __webpack_require__.r(__webpack_exports__);
 
 (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_1__.registerBlockType)(_block_json__WEBPACK_IMPORTED_MODULE_5__.name, {
   edit: _edit__WEBPACK_IMPORTED_MODULE_4__["default"],
-  // IMPORTANT: This line is required to save the columns to the DB
+  // This tells WP to save the Inner Blocks structure to the database.
   save: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InnerBlocks.Content, null)
 });
 

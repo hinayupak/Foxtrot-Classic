@@ -231,14 +231,14 @@
     width: 100% !important;
   }
 }
-.newsletter-block #field_submit {
+.newsletter-block .gform_wrapper #field_submit {
   justify-content: flex-end;
 }
-.newsletter-block #field_submit input {
+.newsletter-block .gform_wrapper #field_submit input {
   height: 49px;
   box-shadow: none;
 }
-.newsletter-block .gform-footer {
+.newsletter-block .gform_wrapper .gform-footer {
   display: none;
 }
 

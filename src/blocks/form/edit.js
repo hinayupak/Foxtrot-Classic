@@ -20,30 +20,30 @@ export default function Edit({ attributes, setAttributes }) {
 
     // 2. Define the template for Column 1
     const COLUMN_1_TEMPLATE = [
-    ['core/group', { className: 'top-texts' }, [
-        ['core/heading', { 
-            level: 2, 
-            placeholder: 'Enter Heading...', 
-            content: 'Book A Consultation' 
-        }],
-        ['core/paragraph', { 
-            placeholder: 'Enter description text here...', 
-            content: 'Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. Mi ut vel morbi nisl. Gravida vitae neque et in.' 
-        }],
-    ]],
+        ['core/group', { className: 'top-texts' }, [
+            ['core/heading', { 
+                level: 2, 
+                placeholder: 'Enter Heading...', 
+                content: 'Book A Consultation' 
+            }],
+            ['core/paragraph', { 
+                placeholder: 'Enter description text here...', 
+                content: 'Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. Mi ut vel morbi nisl. Gravida vitae neque et in.' 
+            }],
+        ]],
 
-    ['core/separator', { className: 'is-style-wide' }],
+        ['core/separator', { className: 'is-style-wide' }],
 
-    ['core/group', { 
-        className: 'links', 
-        layout: { type: 'flex', orientation: 'vertical' } 
-    }, [
-        ['core/paragraph', { className: 'link-label', placeholder: 'Label', content: 'Email:' }],
-        ['core/paragraph', { className: 'link-value', placeholder: 'example@domain.com', content: 'example@domain.com' }],
-        ['core/paragraph', { className: 'link-label', placeholder: 'Label', content: 'Phone:' }],
-        ['core/paragraph', { className: 'link-value', placeholder: '571.556.3394', content: '571.556.3394' }],
-    ]],
-];
+        ['core/group', { 
+            className: 'links', 
+            layout: { type: 'flex', orientation: 'vertical' } 
+        }, [
+            ['core/paragraph', { className: 'link-label', placeholder: 'Label', content: 'Email:' }],
+            ['core/paragraph', { className: 'link-value', placeholder: 'example@domain.com', content: 'example@domain.com' }],
+            ['core/paragraph', { className: 'link-label', placeholder: 'Label', content: 'Phone:' }],
+            ['core/paragraph', { className: 'link-value', placeholder: '571.556.3394', content: '571.556.3394' }],
+        ]],
+    ];
 
     const blockProps = useBlockProps({
         className: 'foxtrot-block form-block'

@@ -59,6 +59,13 @@ export default function Edit( { attributes, clientId } ) {
                     ['core/image', {}],
                     [ 'core/buttons', { className: 'visible-desktop' }, [
                         [ 'core/button', { text: 'Book a consultation', className: 'is-style-fill' } ],
+                        [ 'core/button',
+                            {
+                                text: 'Our work' + arrowIcon,
+                                className: 'is-style-outline',
+                                style: { border: { width: '0px' }, color: { text: '#222' } },
+                            },
+                        ],
                     ], ],
                 ], ],
 				['core/column', { templateLock: false }, [
@@ -99,6 +106,13 @@ export default function Edit( { attributes, clientId } ) {
 					// Mobile buttons
                     [ 'core/buttons', { className: 'visible-mobile' }, [
                         [ 'core/button', { text: 'Book a consultation', className: 'is-style-fill' } ],
+                        [ 'core/button',
+                            {
+                                text: 'Our work' + arrowIcon,
+                                className: 'is-style-outline',
+                                style: { border: { width: '0px' }, color: { text: '#222' } },
+                            },
+                        ],
                     ], ],
                 ], ],
 			],

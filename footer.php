@@ -110,7 +110,7 @@
 						<div class="subscribe-text">
 							Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.
 						</div>
-						<div class="subscribe-container">
+						<div class="subscribe-container gform-bg-white">
 							<?php echo do_shortcode( '[gravityform id="1" title="false" ajax="true"]' ); ?>
 						</div>
 					</div>

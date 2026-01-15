@@ -1,0 +1,120 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.section-pattern-9-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+
+    &__inner {
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+
+        > .wp-block-columns {
+            flex-direction: column-reverse;
+            justify-content: space-between;
+            gap: 30px;
+            width: 100%;
+            margin-bottom: 0;
+
+            @include respond-to(lg) {
+                flex-direction: row;
+            }
+
+            @include respond-to(xl) {
+                gap: 10%;
+            }
+
+            // left column
+            > .wp-block-column {
+                margin-block-start: 0;
+
+                &:nth-child(odd) {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+
+                    @include respond-to(md) {
+                        gap: 30px;
+                    }
+
+                    p {
+                        margin-block-start: 0;
+                    }
+
+                    h3 {
+                        @include respond-to(lg) {
+                            font-size: 50px;
+                        }
+                    }
+                }
+
+                hr {
+                    width: 100%;
+                    border-width: 1px;
+                    border-color: #E4E2DD;
+                    margin: 0;
+                }
+
+                // 2 column row
+                > .wp-block-columns {
+                    margin-block-start: 0;
+                    gap: 20px;
+
+                    @include respond-to(md) {
+                        gap: 0;
+                    }
+
+                    // column
+                    > .wp-block-column {
+                        position: relative;
+                        gap: 10px;
+                        
+
+                        // left
+                        &:nth-child(odd) {
+                            @include respond-to(md) {
+                                padding-right: 40px;
+
+                                &::after {
+                                    content: "";
+                                    position: absolute;
+                                    right: 0;
+                                    top: 0;
+                                    width: 1px;
+                                    height: 100%;
+                                    background-color: #E4E2DD;
+                                }
+                            }
+                        }
+
+                        // right
+                        &:nth-child(even) {
+                            @include respond-to(md) {
+                                padding-left: 40px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// EDITOR
+// ----------------------------------------------------------------
+.editor-styles-wrapper {
+    .section-pattern-9-block {
+        .block-list-appender {
+            position: relative;
+            width: fit-content;
+        }
+    }
+}

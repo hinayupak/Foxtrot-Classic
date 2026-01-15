@@ -114,6 +114,17 @@ function Edit({
   }, [['core/button', {
     text: 'Book a consultation',
     className: 'is-style-fill'
+  }], ['core/button', {
+    text: 'Our work' + arrowIcon,
+    className: 'is-style-outline',
+    style: {
+      border: {
+        width: '0px'
+      },
+      color: {
+        text: '#222'
+      }
+    }
   }]]]]], ['core/column', {
     templateLock: false
   }, [['core/heading', {
@@ -159,6 +170,17 @@ function Edit({
   }, [['core/button', {
     text: 'Book a consultation',
     className: 'is-style-fill'
+  }], ['core/button', {
+    text: 'Our work' + arrowIcon,
+    className: 'is-style-outline',
+    style: {
+      border: {
+        width: '0px'
+      },
+      color: {
+        text: '#222'
+      }
+    }
   }]]]]]]]];
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     ...blockProps

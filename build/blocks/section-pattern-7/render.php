@@ -1,6 +1,6 @@
 <?php
 /**
- * Section Pattern 6 Block
+ * Section Pattern 7 Block
  */
 
 $wrapper_attributes = get_block_wrapper_attributes( [
