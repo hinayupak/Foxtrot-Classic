@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/image-carousel",
+  "version": "1.6.0",
+  "title": "Image Carousel",
+  "category": "foxtrot",
+  "icon": "images-alt2",
+  "description": "Image gallery into carousel.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "html": false,
+    "spacing": { "margin": true, "padding": true },
+    "background": { "backgroundImage": true },
+    "color": { "text": true, "background": true }
+  },
+  "attributes": {
+    "images": {
+        "type": "array",
+        "default": []
+    },
+    "slidesPerView": {
+      "type": "object",
+      "default": { "mobile": 1, "tablet": 2, "desktop": 3, "xl": 3, "xxl": 4 }
+    },
+    "loop": { "type": "boolean", "default": false },
+    "autoplay": { "type": "boolean", "default": false },
+    "autoplayDelay": { "type": "number", "default": 3000 },
+    "speed": { "type": "number", "default": 400 },
+    "showNavigation": { "type": "boolean", "default": true },
+    "showPagination": { "type": "boolean", "default": true },
+    "isPreview": { "type": "boolean", "default": false }
+  },
+  "example": {
+    "attributes": { "isPreview": true },
+    "viewportWidth": 600
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

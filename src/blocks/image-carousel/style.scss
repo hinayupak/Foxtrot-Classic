@@ -1,0 +1,81 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+
+.image-carousel-block {
+    position: relative;
+    width: 100%;
+
+    * {
+        @include transition(); 
+    }
+
+    .swiper-button {
+        color: $yellow;
+    }
+
+    .swiper-wrapper {
+        align-items: stretch;
+
+        .swiper-slide {
+            height: auto;
+            display: flex;
+
+            .image-wrapper {
+                flex: 1;
+                width: 100%;
+                height: 100%;
+                
+                .carousel-image {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// EDITOR
+// ----------------------------------------------------------------
+.editor-styles-wrapper {
+    .image-carousel-block {
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+
+            .image-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+                justify-content: center;
+                align-items: center;
+                width: fit-content;
+                padding: 5px;
+                margin: 0;
+                list-style: none;
+                border: 2px dashed grey;
+
+                .image-item {
+                    position: relative;
+
+                    .remove-img {
+                        position: absolute;
+                        top: 5px;
+                        right: 5px;
+                    }
+                }
+            }
+
+            .grid-footer {
+                text-align: center;
+            }
+        }
+    }
+}
