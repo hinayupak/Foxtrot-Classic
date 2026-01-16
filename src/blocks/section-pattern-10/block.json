@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/section-pattern-10",
+  "version": "1.6.0",
+  "title": "Section Pattern 10",
+  "category": "foxtrot",
+  "icon": "grid-view",
+  "description": "2 column, 2 heading, long text, list item, and image.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "html": false,
+    "spacing": { "margin": true, "padding": true },
+    "background": { "backgroundImage": true },
+    "color": { "text": true, "background": true }
+  },
+  "attributes": {
+    "isReversed": { "type": "boolean", "default": false },
+    "listStyle": { "type": "string", "default": "default" },
+    "iconId": { "type": "number" },
+    "iconUrl": { "type": "string", "default": "" },
+
+    "isPreview": { "type": "boolean", "default": false },
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": { "top": "60px", "bottom": "60px", "left": "20px", "right": "20px" }
+        }
+      }
+    }
+  },
+  "example": {
+    "attributes": { "isPreview": true },
+    "viewportWidth": 600
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

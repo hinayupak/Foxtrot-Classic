@@ -1,0 +1,105 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.section-pattern-10-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+
+    &__inner {
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+
+        > .wp-block-columns {
+            flex-direction: column;
+
+            @include respond-to(lg) {
+                flex-direction: row;
+            }
+        }
+    }
+
+    &.is-reversed {
+        .section-pattern-10-block__inner {
+            > .wp-block-columns {
+                flex-direction: column;
+
+                @include respond-to(lg) {
+                    flex-direction: row-reverse;
+                }
+            }
+        }
+    }
+
+    // List native style (Square, Decimal, Disc, Circle)
+    &:not(.list-icon-default):not(.list-icon-custom) {
+        ul, ol {
+            list-style-type: var(--list-style-type, disc) !important;
+            padding-left: 20px; 
+            margin-left: 0;
+            
+            li {
+                padding-left: 0;
+                &::before {
+                    display: none !important;
+                }
+            }
+        }
+    }
+
+    // Custom & default icons
+    &.list-icon-default,
+    &.list-icon-custom {
+        ul, ol {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            list-style: none !important;
+            padding-left: 0;
+            margin-left: 0;
+            
+            li {
+                padding-left: 40px;
+                position: relative;
+                
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 24px;
+                    height: 24px;
+                    background-image: var(--list-icon);
+                    background-repeat: no-repeat;
+                    background-size: contain;
+                    display: block;
+                }
+            }
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// EDITOR
+// ----------------------------------------------------------------
+.editor-styles-wrapper {
+    .section-pattern-10-block {
+        &.is-reversed {
+            .section-pattern-10-block__inner {
+                > .block-editor-inner-blocks {
+                    > .block-editor-block-list__layout {
+                        > .block-editor-block-list__block {
+                            flex-direction: row-reverse;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
