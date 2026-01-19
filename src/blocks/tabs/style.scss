@@ -1,0 +1,204 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.tabs-block {
+    border-top: 1px solid #E4E2DD;
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        @include respond-to(md) {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            border: none;
+            overflow: visible;
+        }
+    }
+
+    // Tab Panel Wrapper
+    .tab-panel-block {
+        display: flex;
+        flex-direction: column;
+
+        @include respond-to(md) {
+            display: contents; // Keep this to allow triggers/panels to react to .tabs-block__inner
+        }
+
+        .tab-trigger {
+            position: relative;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 150%;
+            letter-spacing: 0.42px;
+            text-transform: uppercase;
+            background-color: transparent;
+            border: 0;
+            border-bottom: 1px solid #E4E2DD;
+            box-shadow: none;
+            outline: none;
+            appearance: none;
+            cursor: pointer;
+            width: 100%;
+            padding: 16px 28px;
+            // Add transitions for smooth color fading
+            transition: background 0.3s ease, color 0.3s ease;
+
+            @include respond-to(md) {
+                width: auto;       // Triggers only take as much space as needed
+                order: 1;          // All triggers stay at the top
+                text-align: center;
+                margin-top: 10px;
+                margin-bottom: 10px;
+                border-bottom: 0;
+            }
+
+            &.active {
+                background-color: $primary;
+                color: #fff;
+            }
+
+            &:hover {
+                background-color: #000;
+                color: #fff;
+            }
+        }
+
+        .tab-panel {
+            display: grid; 
+            grid-template-rows: 0fr;
+            opacity: 0;
+            visibility: hidden;
+            border-top: 1px solid #E4E2DD;
+            transition: grid-template-rows 0.4s ease, opacity 0.4s ease, visibility 0.4s;
+
+            @include respond-to(md) {
+                width: 100%;
+                order: 2;          // All panels stay below all triggers
+                grid-template-rows: 1fr; // Always expanded height on desktop
+            }
+
+            &.active {
+                grid-template-rows: 1fr;
+                opacity: 1;
+                visibility: visible;
+            }
+
+            &:not(.active) {
+                height: 0;
+                overflow: hidden;
+            }
+        }
+
+        &:not(:last-of-type) {
+            @include respond-to(md) {
+                .tab-trigger {
+                    border-right: 0;
+                }
+
+                &:not(.active) {
+                    .tab-trigger {
+                        // border-right: 1px solid #E4E2DD;
+                        &::after {
+                            content: "";
+                            position: absolute;
+                            right: 0;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            width: 1px;
+                            height: 75%;
+                            background: #E4E2DD;
+
+                            @include respond-to(max, sm) {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &.active {
+            border-bottom: 1px solid #E4E2DD;
+
+            @include respond-to(md) {
+                border-bottom: 0;
+            }
+        }
+        
+    }
+}
+
+// ----------------------------------------------------------------
+// EDITOR
+// ----------------------------------------------------------------
+.editor-styles-wrapper {
+    .tabs-block {
+        .tabs-editor-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: center;
+            border-top: 1px solid #E4E2DD;
+            border-bottom: 1px solid #E4E2DD;
+
+            .tab-nav-item {
+                display: flex;
+                align-items: center;
+                position: relative;
+
+                &.is-active {
+                    background-color: $primary;
+                    color: #fff;
+                }
+
+                &:hover {
+                    background-color: #000;
+                    color: #fff;
+                }
+
+                .block-editor-rich-text__editable {
+                    display: block;
+                    padding: 16px 28px;
+                }
+
+                .delete-tab-btn {
+                    position: absolute;
+                    top: -10px;
+                    right: -15px;
+                    transform: translateX(-50%);
+                    min-width: 20px;
+                    height: 20px;
+                    padding: 0;
+                    background: #cc0000;
+                    color: #fff;
+                    border-radius: 50%;
+                    opacity: 1;
+                    transition: opacity 0.2s ease, background 0.2s ease;
+                    z-index: 10;
+
+                    svg {
+                        width: 12px;
+                        height: 12px;
+                    }
+                }
+            }
+
+            .add-tab-btn {
+                height: 100%;
+                padding-right: 15px;
+                margin-left: 15px;
+
+                &:hover {
+                    background-color: #fff;
+                }
+            }
+        }
+
+        .block-editor-block-list__block {
+            width: 100%;
+        }
+    }
+}

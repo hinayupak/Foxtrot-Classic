@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/tabs",
+  "version": "1.6.0",
+  "title": "Tabs Container",
+  "category": "foxtrot",
+  "icon": "columns",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"],
+    "spacing": { "margin": true, "padding": true, "blockGap": true },
+    "color": { "text": true, "background": true }
+  },
+  "attributes": {
+    "activeTabId": { "type": "string", "default": "" },
+    "isPreview": { "type": "boolean", "default": false }
+  },
+  "providesContext": { "foxtrot/activeTabId": "activeTabId" },
+  "allowedBlocks": [ "foxtrot/tab-panel" ],
+  "example": { "attributes": { "isPreview": true } },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}
