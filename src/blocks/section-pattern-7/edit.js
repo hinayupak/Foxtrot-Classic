@@ -8,20 +8,30 @@ import blockPreviewImage from './assets/preview.jpg';
 export default function Edit( { attributes, clientId } ) {
 	const { isPreview } = attributes;
 
-	// Get the Accordion's Client ID and its child blocks
-	const { accordionBlock, accordionClientId } = useSelect(
+	// 1. DYNAMICALLY FIND THE ACCORDION
+	const { accordionClientId, lastAccordionItem, totalItems } = useSelect(
 		( select ) => {
-			const { getBlocks, getBlockOrder } = select( blockEditorStore );
+			const { getBlocks } = select( blockEditorStore );
 			const rootBlocks = getBlocks( clientId );
 			
-			// Navigate the template: Columns -> Right Column -> Accordion
-			const columns = rootBlocks[ 0 ];
-			const rightColumn = columns?.innerBlocks?.[ 1 ];
-			const accordion = rightColumn?.innerBlocks?.[ 0 ];
+			// Helper to find the accordion inside the nested columns
+			const findBlockByName = ( blocks, name ) => {
+				for ( const block of blocks ) {
+					if ( block.name === name ) return block;
+					if ( block.innerBlocks.length ) {
+						const found = findBlockByName( block.innerBlocks, name );
+						if ( found ) return found;
+					}
+				}
+				return null;
+			};
+
+			const accordion = findBlockByName( rootBlocks, 'core/accordion' );
 
 			return {
-				accordionBlock: accordion,
 				accordionClientId: accordion?.clientId,
+				lastAccordionItem: accordion?.innerBlocks?.[ accordion.innerBlocks.length - 1 ],
+				totalItems: accordion?.innerBlocks?.length || 0,
 			};
 		},
 		[ clientId ]
@@ -29,13 +39,15 @@ export default function Edit( { attributes, clientId } ) {
 
 	const { insertBlocks } = useDispatch( blockEditorStore );
 
-	// Duplicate the last item
+	// 2. FIXED DUPLICATION LOGIC
 	const duplicateLastAccordionItem = () => {
-		if ( ! accordionBlock || ! accordionBlock.innerBlocks.length ) return;
-		const lastItem = accordionBlock.innerBlocks[ accordionBlock.innerBlocks.length - 1 ];
-		// Clone the block and set it to be closed by default
-		const newItem = cloneBlock( lastItem, { openByDefault: false } );
-		insertBlocks( newItem, accordionBlock.innerBlocks.length, accordionClientId );
+		if ( ! accordionClientId || ! lastAccordionItem ) return;
+
+		// Clone the last item and ensure it's closed
+		const newItem = cloneBlock( lastAccordionItem, { openByDefault: false } );
+
+		// Insert at the very end of the accordion's inner blocks
+		insertBlocks( newItem, totalItems, accordionClientId );
 	};
 
 	if ( isPreview ) {
@@ -55,7 +67,7 @@ export default function Edit( { attributes, clientId } ) {
 				templateLock: false, 
 			},
 			[
-				['core/column', { templateLock: 'all' }, [
+				['core/column', { templateLock: false }, [
                     ['core/image', {}],
                     [ 'core/buttons', { className: 'visible-desktop' }, [
                         [ 'core/button', { text: 'Book a consultation', className: 'is-style-fill' } ],
@@ -74,7 +86,10 @@ export default function Edit( { attributes, clientId } ) {
                     [ 'core/accordion',
                         { 
                             autoclose: true,
-                            templateLock: false,
+                            // 3. DISABLE DEFAULT ADD BUTTON
+                            // 'all' prevents users from adding/deleting manually, 
+                            // but insertBlocks() still works via your custom button.
+                            templateLock: 'all', 
                             className: 'scroll-opacity-animation'
                         },
                         [

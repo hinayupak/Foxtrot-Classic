@@ -100,7 +100,6 @@
 
                 &:not(.active) {
                     .tab-trigger {
-                        // border-right: 1px solid #E4E2DD;
                         &::after {
                             content: "";
                             position: absolute;

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "foxtrot/two-column-grid",
+  "version": "1.6.0",
+  "title": "2 Column Grid Section",
+  "category": "foxtrot",
+  "icon": "grid-view",
+  "description": "heading, long text, and 2 column area for inner blocks.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "background": {
+      "backgroundImage": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "attributes": {
+    "isPreview": {
+      "type": "boolean",
+      "default": false
+    },
+    "style": {
+      "type": "object",
+      "default": {
+        "spacing": {
+          "padding": {
+            "top": "120px",
+            "bottom": "120px",
+            "left": "20px",
+            "right": "20px"
+          }
+        }
+      }
+    }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

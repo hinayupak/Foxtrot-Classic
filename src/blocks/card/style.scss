@@ -94,6 +94,8 @@
         }
 
         .text {
+            line-height: 150%;
+
             @include respond-to(md) {
                 max-height: 300px;
                 overflow: auto;
@@ -116,7 +118,23 @@
         }
     }
 
+    .floating-btn {
+        display: flex;
+        justify-content: center;
+        align-self: center;
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        background-color: $yellow;
+        padding: 17px;
+        z-index: 2;
+    }
+
     &:hover {
+        .floating-btn {
+            opacity: 0;
+        }
+
         .card-block__overlay {
             &::before {
                 opacity: 0;

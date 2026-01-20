@@ -1,0 +1,48 @@
+/*!************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/2-column-grid/style.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************/
+@keyframes fade-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@view-transition {
+  navigation: auto;
+  ::view-transition-group(h1, h2, h3, h4, h5, h6) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+    animation-name: fade-slide;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+}
+.two-column-grid-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+.two-column-grid-block__inner {
+  max-width: 100%;
+  width: 100%;
+}
+@media (min-width: 1600px) {
+  .two-column-grid-block__inner {
+    max-width: var(--wp--style--global--content-size);
+  }
+}
+@media (min-width: 1440px) {
+  .two-column-grid-block__inner .row-1 > .wp-block-column:nth-child(even) {
+    max-width: 500px;
+  }
+}
+
+/*# sourceMappingURL=style-index.css.map*/

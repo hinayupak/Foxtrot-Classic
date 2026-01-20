@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls, MediaPlaceholder, MediaUpload, MediaUploadCheck, BlockControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, ToggleControl, ToolbarGroup, ToolbarButton, Icon, __experimentalDivider as Divider } from '@wordpress/components';
 import { pencil } from '@wordpress/icons';
+import blockPreviewImage from './assets/preview.jpg';
 
 export default function Edit({ attributes, setAttributes }) {
     const { 
@@ -10,13 +11,14 @@ export default function Edit({ attributes, setAttributes }) {
         isPreview 
     } = attributes;
 
+    if ( isPreview ) {
+        return <img src={ blockPreviewImage } alt={ __( 'Preview', 'foxtrot' ) } />;
+    }
+
     const blockProps = useBlockProps({
         className: 'foxtrot-block image-carousel-block is-editor-view'
     });
 
-    /**
-     * Update individual responsive values within the slidesPerView object
-     */
     const updateSlidesPerView = (device, value) => {
         setAttributes({
             slidesPerView: {
@@ -25,17 +27,6 @@ export default function Edit({ attributes, setAttributes }) {
             },
         });
     };
-
-    if (isPreview) {
-        return (
-            <div {...blockProps}>
-                <div className="components-placeholder">
-                    <Icon icon="align-wide" />
-                    <p>{__('Image Carousel Preview', 'foxtrot')}</p>
-                </div>
-            </div>
-        );
-    }
 
     const onSelectImages = (newImages) => {
         setAttributes({ images: newImages });

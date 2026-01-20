@@ -1,0 +1,29 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.two-column-grid-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+
+    &__inner {
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+
+        .row-1 {
+            > .wp-block-column {
+                &:nth-child(even) {
+                    @include respond-to(xl) {
+                        max-width: 500px;
+                    }
+                }
+            }
+        }
+    }
+}
