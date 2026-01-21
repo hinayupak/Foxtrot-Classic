@@ -1,5 +1,5 @@
-<div class="footer-banner">
-    <div class="footer-banner__inner">
+<section class="template-part-footer-banner">
+    <div class="inner">
 
         <div class="col col-left">
             <h2 class="heading">Final CTA will <br />go here</h2>
@@ -25,4 +25,4 @@
         </div>
 
     </div>
-</div>
+</section>

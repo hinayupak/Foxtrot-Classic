@@ -33,7 +33,7 @@
 
 		<?php else: ?>
 
-			<!-- 1. Left: Branding -->
+			<!-- Branding -->
 			<div class="header-branding">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 					<?php if( has_custom_logo() ): ?>
@@ -53,7 +53,7 @@
 				</a>
 			</div>
 			
-			<!-- 2. Middle: Desktop Menu (Hidden on Mobile) -->
+			<!-- Desktop Menu (Hidden on Mobile) -->
 			<div class="header-nav-desktop">
 				<?php
 				wp_nav_menu( array(
@@ -66,14 +66,14 @@
 				?>
 			</div>
 
-			<!-- 3. Right: Actions (Button + Toggle) -->
+			<!-- Actions (Button + Toggle) -->
 			<div class="header-actions">
 				<!-- Primary Button -->
-				<a href="#contact" class="btn btn-primary">
-					<?php esc_html_e( 'Get Started', 'foxtrot' ); ?>
+				<a href="/book-a-consultation/" class="btn btn-primary">
+					<?php esc_html_e( 'Book a consultation', 'foxtrot' ); ?>
 				</a>
 
-				<!-- Mobile Toggle (Visible on Mobile only) -->
+				<!-- Mobile Toggle -->
 				<button class="mobile-toggle" aria-label="Toggle Navigation">
 					<span></span>
 					<span></span>

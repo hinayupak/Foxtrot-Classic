@@ -7,5 +7,6 @@ import './gutenberg/wp-block-accordion';
 // Import Modules
 import './modules/header';
 import './modules/navigation';
+import './modules/toc';
 
-console.log('Foxtrot Theme: Assets Loaded');
+// console.log('Foxtrot Theme: Assets Loaded');

@@ -10,10 +10,10 @@ get_header();
 
     <header class="entry-header">
         <div class="inner">
-            <h1 class="title">
+            <h1 class="heading">
                 <?php echo get_the_archive_title(); ?>
             </h1>
-            <div class="long-text">
+            <div class="subheading">
                 Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. Mi ut vel morbi nisl. Gravida vitae neque et in.
             </div>
         </div>
@@ -23,40 +23,7 @@ get_header();
         <div class="inner">
 
             <!-- filter -->
-            <?php
-            $categories = get_categories([
-                'hide_empty' => true,
-            ]);
-
-            if ( ! empty( $categories ) ) :
-                $blog_page_id  = get_option( 'page_for_posts' );
-                $blog_page_url = $blog_page_id ? get_permalink( $blog_page_id ) : home_url( '/' );
-
-                $current_cat_id = is_category() ? get_queried_object_id() : 0;
-                $is_blog_page   = is_home() && ! is_category();
-            ?>
-                <nav class="posts-filter categories" aria-label="Categories">
-                    <ul class="posts-filter__list">
-                        <?php if ( count( $categories ) > 1 ) : ?>
-                            <li class="filter-item category-all<?php echo $is_blog_page ? ' active' : ''; ?>" <?php echo $is_blog_page ? 'aria-current="page"' : ''; ?>>
-                                <a href="<?php echo esc_url( $blog_page_url ); ?>">View all</a>
-                            </li>
-                        <?php endif; ?>
-
-                        <?php foreach ( $categories as $category ) : 
-                            $active = ( $current_cat_id === $category->term_id );
-                        ?>
-                            <li class="filter-item<?php echo $active ? ' active' : ''; ?>" <?php echo $active ? 'aria-current="page"' : ''; ?>>
-                                <a href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>">
-                                    <?php echo esc_html( $category->name ); ?>
-                                </a>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </nav>
-            <?php endif; ?>
-
-
+            <?php get_template_part( 'template-parts/content', 'filter' ); ?>
 
             <!-- posts -->
             <section class="posts-grid" aria-label="Blog posts">

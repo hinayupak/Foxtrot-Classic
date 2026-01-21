@@ -1,9 +1,9 @@
-.posts-filter {
+.template-part-posts-filter {
     * {
         @include transition(); 
     }
 
-    .posts-filter__list {
+    .filter-list {
         display: flex;
         flex-direction: column;
         flex-wrap: wrap;

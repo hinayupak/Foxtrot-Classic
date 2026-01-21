@@ -4,68 +4,44 @@
  *
  * @package Foxtrot
  */
-
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+    <header class="post-hero">
+        <div class="inner">
+            <h1 class="heading h2">
+                <?php the_title(); ?>
+            </h1>
 
-	<header class="entry-header">
-		<?php
-		// 1. Post Title
-		the_title( '<h1 class="entry-title">', '</h1>' );
+            <?php if ( has_post_thumbnail() ) : ?>
+                <figure class="media">
+                    <?php the_post_thumbnail( 'full', ['loading' => 'eager'] ); ?>
+                </figure>
+            <?php endif; ?>
+        </div>
+    </header>
 
-		// 2. Entry Meta (Date / Author)
-		if ( 'post' === get_post_type() ) :
-			?>
-			<div class="entry-meta">
-				<span class="posted-on">
-					<?php echo get_the_date(); ?>
-				</span>
-				<span class="byline">
-					<?php esc_html_e( ' by ', 'foxtrot' ); ?>
-					<span class="author vcard">
-						<a class="url fn n" href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>">
-							<?php echo esc_html( get_the_author() ); ?>
-						</a>
-					</span>
-				</span>
-			</div><!-- .entry-meta -->
-		<?php endif; ?>
-	</header><!-- .entry-header -->
+	<div class="post-body">
+		<div class="post-layout">
+			<div class="inner">
 
-	<!-- 3. Featured Image -->
-	<?php if ( has_post_thumbnail() ) : ?>
-		<div class="post-thumbnail">
-			<?php the_post_thumbnail( 'full' ); // 'full', 'large', etc. ?>
+				<main class="content" id="post-content">
+					<?php the_content(); ?>
+				</main>
+
+				<?php get_template_part( 'template-parts/sidebar', 'post' ); ?>
+
+			</div>
 		</div>
-	<?php endif; ?>
 
-	<div class="entry-content">
-		<?php
-		the_content();
+		<div class="post-separator">
+			<hr>
+		</div>
 
-		wp_link_pages(
-			array(
-				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'foxtrot' ),
-				'after'  => '</div>',
-			)
-		);
-		?>
-	</div><!-- .entry-content -->
+		<section class="post-related">
+			<h2>Related articles</h2>
+		</section>
 
-	<footer class="entry-footer">
-		<?php
-		// Categories and Tags
-		$categories_list = get_the_category_list( esc_html__( ', ', 'foxtrot' ) );
-		if ( $categories_list ) {
-			printf( '<span class="cat-links">' . esc_html__( 'Posted in %1$s', 'foxtrot' ) . '</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		}
-
-		$tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'foxtrot' ) );
-		if ( $tags_list ) {
-			printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'foxtrot' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		}
-		?>
-	</footer><!-- .entry-footer -->
-
-</article><!-- #post-<?php the_ID(); ?> -->
+		<?php get_template_part( 'template-parts/content', 'banner' ); ?>
+	</div>
+</article>

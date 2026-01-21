@@ -1,0 +1,121 @@
+body.single {
+    .post-hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        position: relative;
+        padding: 40px 20px;
+
+        @include respond-to(lg) {
+            padding: 80px 20px;
+        }
+
+        > .inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: start;
+            gap: 40px;
+            max-width: 100%;
+            width: 100%;
+
+            @include respond-to(xxl) {
+                max-width: $content-size;
+            }
+        }
+        
+        .figure,
+        .media {
+            width: 100%;
+
+            img {
+                width: 100%;
+                object-fit: cover;
+
+                @include respond-to(md) {
+                    max-height: 55vh;
+                }
+            }
+        }
+    }
+
+    .post-body {
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+
+        @include respond-to(lg) {
+            gap: 120px;
+        }
+    }
+
+    .post-separator {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 0 20px;
+
+        hr {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            height: 1px;
+            background-color: #e4e2dd;
+            width: 100%;
+            max-width: 100%;
+
+            @include respond-to(xxl) {
+                max-width: $content-size;
+            }
+        }
+    }
+
+    .post-layout {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        position: relative;
+        padding: 0 20px;
+
+        > .inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: stretch;
+            gap: 40px;
+            max-width: 100%;
+            width: 100%;
+
+            @include respond-to(lg) {
+                gap: 60px;
+                flex-direction: row;
+            }
+
+            @include respond-to(xxl) {
+                gap: 10%;
+                max-width: $content-size;
+            }
+
+            > main {
+                width: 100%;
+
+                &:has(+ aside) {
+                    @include respond-to(lg) {
+                        width: 70%;
+                    }
+                }
+            }
+
+            > aside {
+                width: 100%;
+
+                @include respond-to(lg) {
+                    width: 30%;
+                }
+            }
+        }
+    }
+}

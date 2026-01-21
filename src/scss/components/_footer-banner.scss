@@ -1,6 +1,6 @@
 // location: template-parts/content-banner.php
 
-.footer-banner {
+.template-part-footer-banner {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -26,7 +26,7 @@
         pointer-events: none;
     }
 
-    &__inner {
+    > .inner {
         z-index: 2;
         display: flex;
         flex-direction: column;
