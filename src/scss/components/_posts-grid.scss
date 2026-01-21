@@ -1,0 +1,127 @@
+.posts-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+
+    * {
+        @include transition(); 
+    }
+
+    &__inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+        column-gap: 20px;
+
+        @include respond-to(md) {
+            grid-template-columns: repeat(2, 1fr);
+            row-gap: 40px;
+            column-gap: 23px;
+        }
+
+        @include respond-to(lg) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .card {
+        a {
+            text-decoration: none;
+        }
+
+        .card-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+
+            .card-body {
+                .card-media {
+                    margin-bottom: 30px;
+
+                    img {
+                        aspect-ratio: 3/2;
+                        object-fit: cover;
+                        width: 100%;
+                    }
+                }
+
+                .card-title {
+                    color: $primary;
+                    margin-bottom: 12px;
+                }
+
+                .card-excerpt {
+                    color: #4e4e4c;
+                    margin-bottom: 20px;
+                }
+            }
+
+            .card-meta {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                color: $primary;
+                padding-top: 20px;
+                border-top: 1px solid #e4e2dd;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 150%;
+
+                @include respond-to(md) {
+                    flex-direction: row;
+                    justify-content: space-between;
+                    align-items: start;
+                }
+
+                .meta-categories {
+                    display: flex;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.42px;
+                }
+
+                .meta-date {
+                    white-space: nowrap;
+                }
+            }
+        }
+        
+        &:hover {
+            .card-meta {
+                padding-top: 20px;
+                border-top: 2px solid $yellow;
+            }
+        }
+    }
+
+    .posts-pagination {
+        ul {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        a {
+            display: flex;
+            text-decoration: none;
+            color: $primary;
+
+            &:hover {
+                color: $yellow;
+
+                svg {
+                    path {
+                        stroke: $yellow;
+                    }
+                }
+            }
+        }
+    }
+}

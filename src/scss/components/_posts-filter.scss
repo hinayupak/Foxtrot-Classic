@@ -1,0 +1,75 @@
+.posts-filter {
+    * {
+        @include transition(); 
+    }
+
+    .posts-filter__list {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        @include respond-to(sm) {
+            flex-direction: row;
+        }
+
+        .filter-item {
+            width: 100%;
+            text-align: center;
+            position: relative;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 150%;
+            letter-spacing: 0.42px;
+            text-transform: uppercase;
+            color: $primary;
+            border-bottom: 1px solid #E4E2DD;
+
+            @include respond-to(sm) {
+                width: fit-content;
+                border-bottom: 0;
+            }
+
+            &.active,
+            &:hover {
+                background-color: $primary;
+                color: #fff;
+
+                a {
+                    color: #fff;
+                }
+            }
+
+            &:not(:last-of-type) {
+                @include respond-to(md) {
+                    &:not(.active) {
+                        &::after {
+                            content: "";
+                            position: absolute;
+                            right: 0;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            width: 1px;
+                            height: 75%;
+                            background: #E4E2DD;
+
+                            @include respond-to(max, sm) {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+            }
+
+            a {
+                display: block;
+                color: $primary;
+                text-decoration: none;
+                padding: 16px 28px;
+            }
+        }
+    }
+}

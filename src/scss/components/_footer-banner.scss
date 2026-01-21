@@ -1,0 +1,81 @@
+// location: template-parts/content-banner.php
+
+.footer-banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 404px;
+    position: relative;
+    background-image: url('../assets/images/bg-family.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    padding-left: 64px;
+    padding-right: 64px;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(34, 34, 34, 0.4);
+        pointer-events: none;
+    }
+
+    &__inner {
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        position: relative;
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xl) {
+            flex-direction: row;
+            align-items: flex-end;
+            gap: 10%;
+        }
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+            gap: 20%;
+        }
+
+        .col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 100%;
+
+            @include respond-to(xl) {
+                width: 60%;
+            }
+        }
+
+        .col-right {
+            width: 100%;
+            max-width: 100%;
+
+            @include respond-to(xl) {
+                width: 40%;
+            }
+        }
+    }
+
+    .btn-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+
+        @include respond-to(sm) { flex-direction: row; }
+        @include respond-to(xl) { justify-content: flex-end; }
+    }
+}

@@ -5,24 +5,24 @@
 get_header();
 ?>
 
-<main id="primary" class="site-main single-post">
+<main id="primary" class="site-main single-post none-gutenberg">
+    <div class="container">
+        <?php
+            if ( have_posts() ) :
+                while ( have_posts() ) :
+                    the_post();
 
-  <?php
-  if ( have_posts() ) :
-    while ( have_posts() ) :
-      the_post();
+                    get_template_part( 'template-parts/content', 'single' );
 
-      get_template_part( 'template-parts/content', 'single' );
+                    // Optional: comments
+                    // if ( comments_open() || get_comments_number() ) {
+                    //     comments_template();
+                    // }
 
-      // Optional: comments
-      if ( comments_open() || get_comments_number() ) {
-        comments_template();
-      }
-
-    endwhile;
-  endif;
-  ?>
-
+                endwhile;
+            endif;
+        ?>
+    </div>
 </main>
 
 <?php get_footer(); ?>
