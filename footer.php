@@ -8,12 +8,15 @@
 	$facebook  = get_theme_mod( 'foxtrot_social_facebook' );
 	$linkedin  = get_theme_mod( 'foxtrot_social_linkedin' );
 	$instagram = get_theme_mod( 'foxtrot_social_instagram' );
+
+	// is 404
+	$is_404 = is_404();
 ?>
 
 <footer class="site-footer">
 	<div class="inner">
 
-		<?php if(!$footer_minimal): ?>
+		<?php if( !$footer_minimal && !$is_404 ): ?>
 
 			<div class="row row-1">
 				<div class="col">

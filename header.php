@@ -19,7 +19,7 @@
 <header class="site-header">
 	<div class="site-header__inner">
 
-		<?php if($header_minimal): ?>
+		<?php if( $header_minimal || is_404() ): ?>
 
 			<div class="header-branding">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">

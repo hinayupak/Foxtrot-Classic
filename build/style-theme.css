@@ -2092,4 +2092,36 @@ body.single .post-layout > .inner > aside {
   }
 }
 
+body.error404 .site-header__inner {
+  justify-content: center;
+}
+body.error404 .site-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.error404 .template-part-error-404 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 120px 20px;
+}
+body.error404 .template-part-error-404 > .inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  max-width: 100%;
+  width: 100%;
+  text-align: center;
+}
+@media (min-width: 1600px) {
+  body.error404 .template-part-error-404 > .inner {
+    max-width: var(--wp--style--global--content-size);
+  }
+}
+
 /*# sourceMappingURL=style-theme.css.map*/

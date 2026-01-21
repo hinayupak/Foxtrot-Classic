@@ -1,0 +1,37 @@
+body.error404 {
+    .site-header {
+        &__inner {
+            justify-content: center;
+        }
+    }
+
+    .site-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .template-part-error-404 {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        padding: 120px 20px;
+
+        > .inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            max-width: 100%;
+            width: 100%;
+            text-align: center;
+
+            @include respond-to(xxl) {
+                max-width: $content-size;
+            }
+        }
+    }
+}
