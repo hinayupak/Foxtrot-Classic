@@ -1,0 +1,51 @@
+.template-part-related-posts {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    padding: 0 20px;
+
+    > .inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: start;
+        gap: 40px;
+        max-width: 100%;
+        width: 100%;
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+    }
+
+    .top {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+
+        @include respond-to(md) {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: $primary;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 150%;
+            letter-spacing: 0.42px;
+            text-transform: uppercase;
+
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+}

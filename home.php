@@ -27,7 +27,7 @@ get_header();
             <!-- posts -->
             <section class="posts-grid" aria-label="Blog posts">
                 <?php if ( have_posts() ) : ?>
-                    <div class="posts-grid__inner">
+                    <div class="inner">
                         <?php
                             while ( have_posts() ) :
                                 the_post();

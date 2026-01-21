@@ -8,10 +8,9 @@ aside.sidebar {
     > .inner {
         display: flex;
         flex-direction: column;
-        gap: 30px;
+        gap: 60px;
 
         @include respond-to(lg) {
-            gap: 60px;
             position: sticky;
             top: 120px;
         }

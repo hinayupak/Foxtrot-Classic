@@ -107,6 +107,12 @@ body.single {
                         width: 70%;
                     }
                 }
+
+                p {
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
             }
 
             > aside {

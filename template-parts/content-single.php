@@ -38,9 +38,7 @@
 			<hr>
 		</div>
 
-		<section class="post-related">
-			<h2>Related articles</h2>
-		</section>
+		<?php get_template_part( 'template-parts/content', 'related-posts' ); ?>
 
 		<?php get_template_part( 'template-parts/content', 'banner' ); ?>
 	</div>
