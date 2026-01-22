@@ -165,39 +165,39 @@ function Edit({
   }, [['foxtrot/card', {
     heading: 'Card 1',
     text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.',
-    linkWholeCard: false
+    linkWholeCard: true
   }], ['foxtrot/card', {
     heading: 'Card 2',
     text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.',
-    linkWholeCard: false
+    linkWholeCard: true
   }], ['foxtrot/card', {
     heading: 'Card 3',
     text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.',
-    linkWholeCard: false
+    linkWholeCard: true
   }], ['foxtrot/card', {
     heading: 'Card 4',
     text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.',
-    linkWholeCard: false
+    linkWholeCard: true
   }], ['foxtrot/card', {
     heading: 'Card 5',
     text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.',
-    linkWholeCard: false
+    linkWholeCard: true
   }], ['foxtrot/card', {
     heading: 'Card 6',
     text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.',
-    linkWholeCard: false
+    linkWholeCard: true
   }]]], ['core/group', {
     className: 'foxtrot-tab-pane'
   }, [['foxtrot/card', {
     heading: 'Card 1',
     text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.',
-    linkWholeCard: false
+    linkWholeCard: true
   }]]], ['core/group', {
     className: 'foxtrot-tab-pane'
   }, [['foxtrot/card', {
     heading: 'Card 1',
     text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.',
-    linkWholeCard: false
+    linkWholeCard: true
   }]]]];
 
   // HANDLERS
@@ -215,7 +215,7 @@ function Edit({
     }, [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_5__.createBlock)('foxtrot/card', {
       heading: 'New Card',
       text: 'Description',
-      linkWholeCard: false
+      linkWholeCard: true
     })]);
     insertBlock(newBlock, innerBlocks.length, clientId);
     setAttributes({
@@ -254,7 +254,7 @@ function Edit({
     `;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.PanelBody, {
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Carousel Configuration', 'foxtrot'),
-    initialOpen: false
+    initialOpen: true
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.RangeControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Mobile (<768px)', 'foxtrot'),
     value: slidesPerView.mobile,
@@ -398,7 +398,7 @@ function Edit({
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InnerBlocks, {
     template: TEMPLATE,
     allowedBlocks: ['core/group'],
-    templateLock: false,
+    templateLock: true,
     renderAppender: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       style: {
         textAlign: 'center',

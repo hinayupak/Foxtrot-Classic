@@ -22,32 +22,32 @@
 		<?php if( $header_minimal || is_404() ): ?>
 
 			<div class="header-branding">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-					<?php if( has_custom_logo() ): ?>
-						<?php the_custom_logo(); ?>
-					<?php else : ?>
+				<?php if ( has_custom_logo() ) : ?>
+					<?php the_custom_logo(); ?>
+				<?php else : ?>
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 						<span class="site-title"><?php echo esc_html( $site_name ); ?></span>
-					<?php endif; ?>
-				</a>
+					</a>
+				<?php endif; ?>
 			</div>
 
 		<?php else: ?>
 
-			<!-- Branding -->
 			<div class="header-branding">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-					<?php if( has_custom_logo() ): ?>
-						<?php if( $header_overlay && $overlay_logo_id ): ?>
-							<?php $overlay_logo_url = wp_get_attachment_image_url( $overlay_logo_id, 'full' ); ?>
-							<img 
-								class="custom-logo custom-logo-overlay"
-								src="<?php echo esc_url( $overlay_logo_url ); ?>"
-								alt="<?php echo esc_attr( $site_name ); ?>"
-							/>
-						<?php else : ?>
-							<?php the_custom_logo(); ?>
-						<?php endif; ?>
+					<?php if ( $header_overlay && $overlay_logo_id ) : ?>
+						<!-- Overlay Logo -->
+						<img class="custom-logo custom-logo-overlay" src="<?php echo esc_url( wp_get_attachment_image_url( $overlay_logo_id, 'full' ) ); ?>" alt="<?php echo esc_attr( $site_name ); ?>" />
+					
+					<?php elseif ( has_custom_logo() ) : ?>
+						<!-- Standard Logo Image Only (No Wrapper) -->
+						<?php 
+							$custom_logo_id = get_theme_mod( 'custom_logo' );
+							echo wp_get_attachment_image( $custom_logo_id, 'full', false, array( 'class' => 'custom-logo' ) ); 
+						?>
+
 					<?php else : ?>
+						<!-- Text Fallback -->
 						<span class="site-title"><?php echo esc_html( $site_name ); ?></span>
 					<?php endif; ?>
 				</a>
@@ -89,6 +89,7 @@
 <!-- Offcanvas Mobile Drawer -->
 <div class="offcanvas-menu">
 	<div class="offcanvas-inner">
+		
 		<button class="offcanvas-close" aria-label="Close Menu">&times;</button>
 		<div class="logo-container">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
@@ -108,6 +109,13 @@
 			) );
 			?>
 		</nav>
+
+		<div class="btn-container">
+			<a href="/book-a-consultation/" class="wp-block-button__link">
+				<?php esc_html_e( 'Book a consultation', 'foxtrot' ); ?>
+			</a>
+		</div>
+		
 	</div>
 </div>
 <!-- Overlay background for when menu is open -->

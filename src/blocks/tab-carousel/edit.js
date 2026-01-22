@@ -73,18 +73,18 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     // TEMPLATE
     const TEMPLATE = [
         ['core/group', { className: 'foxtrot-tab-pane' }, [
-            [ 'foxtrot/card', { heading: 'Card 1', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: false } ],
-            [ 'foxtrot/card', { heading: 'Card 2', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: false } ],
-            [ 'foxtrot/card', { heading: 'Card 3', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: false } ],
-            [ 'foxtrot/card', { heading: 'Card 4', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: false } ],
-            [ 'foxtrot/card', { heading: 'Card 5', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: false } ],
-            [ 'foxtrot/card', { heading: 'Card 6', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: false } ],
+            [ 'foxtrot/card', { heading: 'Card 1', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: true } ],
+            [ 'foxtrot/card', { heading: 'Card 2', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: true } ],
+            [ 'foxtrot/card', { heading: 'Card 3', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: true } ],
+            [ 'foxtrot/card', { heading: 'Card 4', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: true } ],
+            [ 'foxtrot/card', { heading: 'Card 5', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: true } ],
+            [ 'foxtrot/card', { heading: 'Card 6', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: true } ],
         ]],
         ['core/group', { className: 'foxtrot-tab-pane' }, [
-            [ 'foxtrot/card', { heading: 'Card 1', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: false } ]
+            [ 'foxtrot/card', { heading: 'Card 1', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: true } ]
         ]],
         ['core/group', { className: 'foxtrot-tab-pane' }, [
-            [ 'foxtrot/card', { heading: 'Card 1', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: false } ]
+            [ 'foxtrot/card', { heading: 'Card 1', text: 'Lorem ipsum dolor sit amet, consectetur adipisci elit suspendisse varius. Lorem ipsum dolor sitam, consectetur adipisci dolor elit.', linkWholeCard: true } ]
         ]],
     ];
 
@@ -95,7 +95,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     const handleAddTab = () => {
         const newBlock = createBlock('core/group', { className: 'foxtrot-tab-pane' }, [
-            createBlock('foxtrot/card', { heading: 'New Card', text: 'Description', linkWholeCard: false })
+            createBlock('foxtrot/card', { heading: 'New Card', text: 'Description', linkWholeCard: true })
         ]);
         insertBlock(newBlock, innerBlocks.length, clientId);
         setAttributes({ tabTitles: [...tabTitles, `New Tab`], activeTab: innerBlocks.length });
@@ -131,7 +131,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     return (
         <>
             <InspectorControls>
-                <PanelBody title={ __( 'Carousel Configuration', 'foxtrot' ) } initialOpen={ false }>
+                <PanelBody title={ __( 'Carousel Configuration', 'foxtrot' ) } initialOpen={ true }>
                     <RangeControl label={__('Mobile (<768px)', 'foxtrot')} value={slidesPerView.mobile} onChange={(v) => updateSlidesPerView('mobile', v)} min={1} max={3} step={0.1} />
                     <RangeControl label={__('Tablet (768px+)', 'foxtrot')} value={slidesPerView.tablet} onChange={(v) => updateSlidesPerView('tablet', v)} min={1} max={4} step={0.1} />
                     <RangeControl label={__('Desktop (1024px+)', 'foxtrot')} value={slidesPerView.desktop} onChange={(v) => updateSlidesPerView('desktop', v)} min={1} max={5} step={0.1} />
@@ -183,7 +183,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     {/* Bottom: Content + Dots */}
                     <div className='row row-bottom'>
                         <div className="foxtrot-tab-content">
-                            <InnerBlocks template={TEMPLATE} allowedBlocks={['core/group']} templateLock={false} renderAppender={() => ( <div style={{ textAlign: 'center', padding: '10px', color: '#999', fontSize: '12px', marginTop: '10px' }}> {__('Select a Tab above to edit its content', 'foxtrot')} </div> )} />
+                            <InnerBlocks template={TEMPLATE} allowedBlocks={['core/group']} templateLock={true} renderAppender={() => ( <div style={{ textAlign: 'center', padding: '10px', color: '#999', fontSize: '12px', marginTop: '10px' }}> {__('Select a Tab above to edit its content', 'foxtrot')} </div> )} />
                         </div>
                         
                         {showPagination && (

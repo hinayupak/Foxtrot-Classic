@@ -5,6 +5,10 @@
     position: relative;
     background-color: $beige;
 
+    * {
+        @include transition(); 
+    }
+
     @include respond-to(xxl) {
         padding-right: 5vw;
     }
@@ -70,6 +74,15 @@
 
     .newsletter-bottom-text {
         font-size: 14px;
+
+        a {
+            color: $primary;
+            text-decoration: none;
+
+            &:hover {
+                font-weight: 600;
+            }
+        }
     }
 
     // Shortcode

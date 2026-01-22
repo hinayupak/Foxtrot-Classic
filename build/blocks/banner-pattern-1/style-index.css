@@ -37,6 +37,12 @@
   margin-left: auto;
   margin-right: auto;
 }
+@media (max-width: 640px) {
+  .banner-pattern-1-block {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+  }
+}
 .banner-pattern-1-block * {
   transition-property: all;
   transition-duration: 0.3s;
@@ -55,8 +61,13 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(34, 34, 34, 0.4);
+  background: rgba(34, 34, 34, 0.7);
   pointer-events: none;
+}
+@media (min-width: 640px) {
+  .banner-pattern-1-block::before {
+    background: rgba(34, 34, 34, 0.4);
+  }
 }
 .banner-pattern-1-block {
   min-height: var(--banner-pattern-1-h-sm, var(--banner-pattern-1-h-md, var(--banner-pattern-1-h-lg, var(--banner-pattern-1-h-xl, var(--banner-pattern-1-h-xxl, 384px)))));

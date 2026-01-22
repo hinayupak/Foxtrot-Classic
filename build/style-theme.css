@@ -134,10 +134,16 @@ h5 {
 
 h1,
 .h1 {
-  font-size: 60px;
+  font-size: 45px;
   line-height: 100%;
   letter-spacing: -2.4px;
   text-transform: uppercase;
+}
+@media (min-width: 430px) {
+  h1,
+  .h1 {
+    font-size: 60px;
+  }
 }
 @media (min-width: 1024px) {
   h1,
@@ -148,10 +154,16 @@ h1,
 
 h2,
 .h2 {
-  font-size: 50px;
+  font-size: 40px;
   line-height: 105%;
   letter-spacing: -1.95px;
   text-transform: uppercase;
+}
+@media (min-width: 430px) {
+  h2,
+  .h2 {
+    font-size: 50px;
+  }
 }
 @media (min-width: 1024px) {
   h2,
@@ -162,11 +174,17 @@ h2,
 
 h3,
 .h3 {
-  font-size: 30px;
+  font-size: 25px;
   font-style: normal;
   line-height: 105%;
   letter-spacing: -1.2px;
   text-transform: capitalize;
+}
+@media (min-width: 430px) {
+  h3,
+  .h3 {
+    font-size: 30px;
+  }
 }
 @media (min-width: 1024px) {
   h3,
@@ -177,11 +195,17 @@ h3,
 
 h4,
 .h4 {
-  font-size: 25px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 110%;
   letter-spacing: -0.9px;
   text-transform: capitalize;
+}
+@media (min-width: 430px) {
+  h4,
+  .h4 {
+    font-size: 25px;
+  }
 }
 @media (min-width: 1024px) {
   h4,
@@ -192,11 +216,17 @@ h4,
 
 h5,
 .h5 {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 110%;
   letter-spacing: -0.72px;
   text-transform: capitalize;
+}
+@media (min-width: 430px) {
+  h5,
+  .h5 {
+    font-size: 20px;
+  }
 }
 @media (min-width: 1024px) {
   h5,
@@ -467,6 +497,7 @@ h5,
 .gform-bg-white .gform_wrapper #field_submit input {
   height: 49px;
   box-shadow: none;
+  white-space: nowrap;
 }
 .gform-bg-white .gform_wrapper .gform-footer {
   display: none;
@@ -507,7 +538,7 @@ h5,
   z-index: 1000;
   transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
 }
-.site-header .site-header__inner {
+.site-header__inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -516,20 +547,16 @@ h5,
   padding-right: 15px;
   height: 100%;
   max-width: 100%;
-}
-@media (max-width: 640px) {
-  .site-header .site-header__inner {
-    gap: 20px;
-  }
+  gap: 20px;
 }
 @media (min-width: 640px) {
-  .site-header .site-header__inner {
+  .site-header__inner {
     padding-left: 20px;
     padding-right: 20px;
   }
 }
 @media (min-width: 1600px) {
-  .site-header .site-header__inner {
+  .site-header__inner {
     padding-left: 0;
     padding-right: 0;
     max-width: var(--wp--style--global--content-size);
@@ -612,6 +639,7 @@ body.is-header-minimal .site-header .site-header__inner {
   letter-spacing: 0.5px;
 }
 .header-branding a {
+  display: flex;
   text-decoration: none;
   color: inherit;
 }
@@ -742,19 +770,26 @@ body.menu-open .mobile-toggle span:nth-child(3) {
   top: 0;
   left: 0;
   width: 280px;
+  max-width: 100%;
   height: 100vh;
   background-color: var(--wp--preset--color--beige);
   z-index: 2000;
   transform: translateX(-100%);
   transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
-  padding: 20px;
+  padding: 20px 15px;
   box-shadow: 5px 0 20px rgba(0, 0, 0, 0.1);
+}
+@media (min-width: 640px) {
+  .offcanvas-menu {
+    width: 35%;
+  }
 }
 .offcanvas-menu .offcanvas-inner {
   position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
+  gap: 30px;
 }
 .offcanvas-menu .offcanvas-close {
   align-self: flex-end;
@@ -765,13 +800,9 @@ body.menu-open .mobile-toggle span:nth-child(3) {
   cursor: pointer;
   color: var(--wp--preset--color--text-main);
   padding: 0;
-  margin-bottom: 20px;
 }
 .offcanvas-menu .offcanvas-close:hover {
   font-weight: 600;
-}
-.offcanvas-menu .logo-container {
-  margin-bottom: 30px;
 }
 .offcanvas-menu .mobile-navigation ul {
   list-style: none;
@@ -797,6 +828,9 @@ body.menu-open .mobile-toggle span:nth-child(3) {
 .offcanvas-menu .mobile-navigation ul .current-menu-ancestor > a,
 .offcanvas-menu .mobile-navigation ul .current-menu-item > a {
   font-weight: 600;
+}
+.offcanvas-menu .wp-block-button__link {
+  width: 100%;
 }
 
 .offcanvas-backdrop {
@@ -918,6 +952,10 @@ body.menu-open .offcanvas-backdrop {
   font-size: 1.2rem;
   line-height: 0.8;
   color: inherit;
+  transition: transform 0.2s linear;
+}
+.header-nav-desktop ul > li.menu-item-has-children:hover > a::after {
+  transform: rotate(45deg);
 }
 .header-nav-desktop ul > li .sub-menu {
   display: flex;
@@ -1136,6 +1174,8 @@ body.is-footer-minimal .site-footer {
 .site-footer .inner .row-3 {
   gap: 20px;
   align-items: start;
+  border-top: 1px solid #C1BCB0;
+  padding-top: 30px;
 }
 @media (min-width: 640px) {
   .site-footer .inner .row-3 {
@@ -1328,6 +1368,8 @@ body.is-footer-minimal .site-footer {
   text-underline-offset: 2px;
   white-space: nowrap;
   box-sizing: border-box;
+}
+.wp-block-button__link * {
   transition-property: all;
   transition-duration: 0.3s;
   transition-timing-function: linear;
@@ -1345,9 +1387,18 @@ body.is-footer-minimal .site-footer {
 .wp-block-button__link.is-style-outline {
   background-color: transparent;
   color: var(--wp--preset--color--yellow);
-  text-decoration: underline;
-  padding-left: 0;
-  padding-right: 0;
+  border: 1px solid var(--wp--preset--color--yellow);
+}
+@media (min-width: 640px) {
+  .wp-block-button__link.is-style-outline {
+    text-decoration: underline;
+    border-color: transparent;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+.wp-block-button__link.is-style-outline:hover svg path {
+  stroke-width: 2.5px;
 }
 .wp-block-button__link.btn-roll {
   perspective: 500px;
@@ -1371,9 +1422,18 @@ body.is-footer-minimal .site-footer {
 .wp-block-button.is-style-outline .wp-block-button__link {
   background-color: transparent;
   color: var(--wp--preset--color--yellow);
-  text-decoration: underline;
-  padding-left: 0;
-  padding-right: 0;
+  border: 1px solid var(--wp--preset--color--yellow);
+}
+@media (min-width: 640px) {
+  .wp-block-button.is-style-outline .wp-block-button__link {
+    text-decoration: underline;
+    border-color: transparent;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+.wp-block-button.is-style-outline:hover svg path {
+  stroke-width: 2.5px;
 }
 .wp-block-button.has-icon-arrow > .wp-block-button__link::after {
   content: "";

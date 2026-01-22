@@ -55,9 +55,9 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     const createItemGroupTemplate = (number) => {
         return ['core/group', { className: 'foxtrot-content-item' }, [
             ['core/group', { className: 'number-container' }, [
-                ['core/heading', { level: 2, className: 'highlighted-heading', content: formatNum(number) }]
+                ['core/heading', { level: 3, className: 'highlighted-heading', style: { color: { text: '#F8CF48' } }, content: formatNum(number) }]
             ]],
-            ['core/heading', { level: 3, placeholder: 'Title Heading', content: 'Heading' }],
+            ['core/heading', { level: 4, placeholder: 'Title Heading', content: 'Heading' }],
             ['core/paragraph', { placeholder: 'Enter description text here...', content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.' }]
         ]];
     };

@@ -22,7 +22,10 @@
     text-underline-offset: 2px;
     white-space: nowrap;
     box-sizing: border-box;
-    @include transition(); 
+
+    * {
+        @include transition(); 
+    }
 
     @include respond-to(sm) {
         width: fit-content;
@@ -35,9 +38,22 @@
     &.is-style-outline {
         background-color: transparent;
         color: $yellow;
-        text-decoration: underline;
-        padding-left: 0;
-        padding-right: 0;
+        border: 1px solid $yellow;
+        
+        @include respond-to(sm) {
+            text-decoration: underline;
+            border-color: transparent;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        &:hover {
+            svg {
+                path {
+                    stroke-width: 2.5px;
+                }
+            }
+        }
     }
 
     &.btn-roll {
@@ -66,9 +82,22 @@
         .wp-block-button__link {
             background-color: transparent;
             color: $yellow;
-            text-decoration: underline;
-            padding-left: 0;
-            padding-right: 0;
+            border: 1px solid $yellow;
+            
+            @include respond-to(sm) {
+                text-decoration: underline;
+                border-color: transparent;
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        &:hover {
+            svg {
+                path {
+                    stroke-width: 2.5px;
+                }
+            }
         }
     }
 

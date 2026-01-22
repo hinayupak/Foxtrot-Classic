@@ -16,17 +16,14 @@ $header-height: 80px;
     transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
 
     // Flex container for the inner content
-    .site-header__inner {
+    &__inner {
         @include flex-between;
         width: 100%;
         padding-left: 15px;
         padding-right: 15px;
         height: 100%;
         max-width: 100%;
-
-        @include respond-to(max, sm) {
-            gap: 20px;
-        }
+        gap: 20px;
 
         @include respond-to(sm) {
             padding-left: 20px;
@@ -137,6 +134,7 @@ $header-height: 80px;
     }
 
     a {
+        display: flex;
         text-decoration: none;
         color: inherit;
     }
@@ -291,19 +289,15 @@ $header-height: 80px;
 .offcanvas-menu {
     position: fixed;
     top: 0;
-    left: 0; // Changed from right: 0
+    left: 0;
     width: 280px;
+    max-width: 100%;
     height: 100vh;
     background-color: $beige;
     z-index: 2000;
-    
-    // Start off-screen to the LEFT
     transform: translateX(-100%); 
-    
     transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
-    padding: 20px;
-    
-    // Shadow falls to the right now
+    padding: 20px 15px;
     box-shadow: 5px 0 20px rgba(0,0,0,0.1); 
     
     // Admin bar offset
@@ -316,17 +310,21 @@ $header-height: 80px;
     //     }
     // }
 
+    @include respond-to(sm) {
+        width: 35%;
+    }
+
     .offcanvas-inner {
         position: relative;
         height: 100%;
         display: flex;
         flex-direction: column;
+        gap: 30px;
     }
 
     .offcanvas-close {
         // Keeps the X on the top-right of the drawer (standard UI)
         align-self: flex-end; 
-        
         background: none;
         border: none;
         font-size: 2rem;
@@ -334,15 +332,10 @@ $header-height: 80px;
         cursor: pointer;
         color: $text-main;
         padding: 0;
-        margin-bottom: 20px;
         
         &:hover {
             font-weight: 600;
         }
-    }
-    
-    .logo-container {
-        margin-bottom: 30px;
     }
 
     .mobile-navigation ul {
@@ -374,6 +367,10 @@ $header-height: 80px;
                 font-weight: 600;
             }
         }
+    }
+
+    .wp-block-button__link {
+        width: 100%;
     }
 }
 
@@ -497,13 +494,26 @@ body.menu-open {
 
         // --- THE PLUS ICON (Desktop) ---
         // children
-        &.menu-item-has-children > a::after {
-            content: '+'; 
-            display: inline-block;
-            font-weight: 400;
-            font-size: 1.2rem;
-            line-height: 0.8;
-            color: inherit;
+        &.menu-item-has-children {
+            > a {
+                &::after {
+                    content: '+'; 
+                    display: inline-block;
+                    font-weight: 400;
+                    font-size: 1.2rem;
+                    line-height: 0.8;
+                    color: inherit;
+                    transition: transform 0.2s linear; 
+                }
+            }
+
+            &:hover {
+                > a {
+                    &::after {
+                        transform: rotate(45deg);
+                    }
+                }
+            }
         }
 
         // --- SUBMENU CONTAINER ---

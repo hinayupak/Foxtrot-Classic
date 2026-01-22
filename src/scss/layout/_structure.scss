@@ -122,10 +122,14 @@ h5 {
 
 h1,
 .h1 {
-    font-size: 60px;
+    font-size: 45px;
     line-height: 100%;
     letter-spacing: -2.4px;
     text-transform: uppercase;
+
+    @include respond-to(xs) {
+        font-size: 60px;
+    }
 
     @include respond-to(lg) {
         font-size: 80px;
@@ -134,10 +138,14 @@ h1,
 
 h2,
 .h2 {
-    font-size: 50px;
+    font-size: 40px;
     line-height: 105%;
     letter-spacing: -1.95px;
     text-transform: uppercase;
+
+    @include respond-to(xs) {
+        font-size: 50px;
+    }
 
     @include respond-to(lg) {
         font-size: 65px;
@@ -146,11 +154,15 @@ h2,
 
 h3,
 .h3 {
-    font-size: 30px;
+    font-size: 25px;
     font-style: normal;
     line-height: 105%;
     letter-spacing: -1.2px;
     text-transform: capitalize;
+
+    @include respond-to(xs) {
+        font-size: 30px;
+    }
 
     @include respond-to(lg) {
         font-size: 40px;
@@ -159,11 +171,15 @@ h3,
 
 h4,
 .h4 {
-    font-size: 25px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 110%;
     letter-spacing: -0.9px;
     text-transform: capitalize;
+
+    @include respond-to(xs) {
+        font-size: 25px;
+    }
 
     @include respond-to(lg) {
         font-size: 30px;
@@ -172,11 +188,15 @@ h4,
 
 h5,
 .h5 {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
     line-height: 110%;
     letter-spacing: -0.72px;
     text-transform: capitalize;
+
+    @include respond-to(xs) {
+        font-size: 20px;
+    }
 
     @include respond-to(lg) {
         font-size: 24px;

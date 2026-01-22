@@ -1494,11 +1494,16 @@ function Edit({
     }, [['core/group', {
       className: 'number-container'
     }, [['core/heading', {
-      level: 2,
+      level: 3,
       className: 'highlighted-heading',
+      style: {
+        color: {
+          text: '#F8CF48'
+        }
+      },
       content: formatNum(number)
     }]]], ['core/heading', {
-      level: 3,
+      level: 4,
       placeholder: 'Title Heading',
       content: 'Heading'
     }], ['core/paragraph', {

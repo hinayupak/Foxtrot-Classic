@@ -34,6 +34,12 @@
   background-color: #2F372F;
   color: #fff;
 }
+@media (max-width: 640px) {
+  .banner-pattern-2-block {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+  }
+}
 .banner-pattern-2-block * {
   transition-property: all;
   transition-duration: 0.3s;

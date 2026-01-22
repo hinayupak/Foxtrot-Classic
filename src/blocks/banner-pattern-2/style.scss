@@ -12,6 +12,11 @@
     background-color: #2F372F;
     color: #fff;
 
+    @include respond-to(max, sm) {
+        padding-left: 30px !important;
+        padding-right: 30px !important;
+    }
+
     * {
         @include transition(); 
     }

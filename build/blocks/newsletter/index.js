@@ -180,7 +180,8 @@ function Edit({
     onChange: val => setAttributes({
       bottomText: val
     }),
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Disclaimer text...', 'foxtrot')
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Disclaimer text...', 'foxtrot'),
+    allowedFormats: ['core/bold', 'core/italic', 'core/link']
   })))));
 }
 

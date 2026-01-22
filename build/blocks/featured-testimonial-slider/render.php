@@ -11,7 +11,7 @@ $swiper_config = [
     'spaceBetween'  => 0,
     'loop'          => isset($attributes['loop']) ? $attributes['loop'] : true,
     'speed'         => $attributes['speed'],
-    'autoHeight'    => true,
+    'autoHeight'    => false,
     'navigation'    => $attributes['showNavigation'] ? [ 'nextEl' => '.swiper-button-next', 'prevEl' => '.swiper-button-prev' ] : false,
     'pagination'    => $attributes['showPagination'] ? [ 'el' => '.swiper-pagination', 'clickable' => true ] : false,
     'autoplay'      => $attributes['autoplay'] ? [ 'delay' => $attributes['autoplayDelay'], 'disableOnInteraction' => false ] : false,

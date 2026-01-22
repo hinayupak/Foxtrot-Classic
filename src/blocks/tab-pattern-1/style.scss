@@ -219,7 +219,9 @@
             }
 
             .highlighted-heading {
-                color: $yellow;
+                @include respond-to(lg) {
+                    font-size: 50px;
+                }
             }
 
             .wp-block-heading {
@@ -255,9 +257,20 @@
 
     .row-mobile {
         width: 100%;
+    }
+
+    .desktop-only {
+        display: none;
+
+        @include respond-to(lg) {
+            display: flex;
+        }
+    }
+
+    .mobile-only {
         display: flex;
 
-        @include respond-to(md) {
+        @include respond-to(lg) {
             display: none;
         }
     }

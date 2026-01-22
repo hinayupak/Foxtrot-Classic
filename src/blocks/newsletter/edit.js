@@ -142,7 +142,8 @@ export default function Edit( { attributes, setAttributes } ) {
                             className="newsletter-bottom-text"
                             value={ bottomText }
                             onChange={ ( val ) => setAttributes( { bottomText: val } ) }
-                            placeholder={ __( 'Disclaimer text...', 'foxtrot' ) }
+                            placeholder={ __( 'Disclaimer text...', 'foxtrot' ) } 
+                            allowedFormats={ [ 'core/bold', 'core/italic', 'core/link' ] } 
                         />
                     </div>
 

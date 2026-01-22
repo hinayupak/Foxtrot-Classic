@@ -234,8 +234,10 @@
     margin: 40px 0 28px 0;
   }
 }
-.tab-pattern-1-block .foxtrot-tab-pane .foxtrot-content-item .highlighted-heading {
-  color: var(--wp--preset--color--yellow);
+@media (min-width: 1024px) {
+  .tab-pattern-1-block .foxtrot-tab-pane .foxtrot-content-item .highlighted-heading {
+    font-size: 50px;
+  }
 }
 .tab-pattern-1-block .foxtrot-tab-pane .foxtrot-content-item .wp-block-heading {
   margin-block-start: 0;
@@ -259,10 +261,20 @@
 }
 .tab-pattern-1-block .row-mobile {
   width: 100%;
+}
+.tab-pattern-1-block .desktop-only {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .tab-pattern-1-block .desktop-only {
+    display: flex;
+  }
+}
+.tab-pattern-1-block .mobile-only {
   display: flex;
 }
-@media (min-width: 768px) {
-  .tab-pattern-1-block .row-mobile {
+@media (min-width: 1024px) {
+  .tab-pattern-1-block .mobile-only {
     display: none;
   }
 }
