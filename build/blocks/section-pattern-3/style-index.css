@@ -31,6 +31,11 @@
   position: relative;
   width: 100%;
 }
+@media (max-width: 640px) {
+  .section-pattern-3-block {
+    background-size: cover !important;
+  }
+}
 .section-pattern-3-block__inner {
   display: flex;
   flex-direction: column;

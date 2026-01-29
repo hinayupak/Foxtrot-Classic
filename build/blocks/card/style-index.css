@@ -86,7 +86,7 @@
   transition-timing-function: linear;
   transition-delay: 0s;
 }
-@media (min-width: 768px) {
+@media (min-width: 1440px) {
   .card-block__overlay::before {
     opacity: 1;
   }
@@ -103,7 +103,7 @@
   transition-timing-function: linear;
   transition-delay: 0s;
 }
-@media (min-width: 768px) {
+@media (min-width: 1440px) {
   .card-block__overlay::after {
     opacity: 0;
   }
@@ -128,7 +128,7 @@
 .card-block__inner .text {
   line-height: 150%;
 }
-@media (min-width: 768px) {
+@media (min-width: 1440px) {
   .card-block__inner .text {
     max-height: 300px;
     overflow: auto;
@@ -140,7 +140,7 @@ body:not(.block-editor-page) .card-block__inner .btn-container {
   opacity: 1;
   transform: translateY(0);
 }
-@media (min-width: 768px) {
+@media (min-width: 1440px) {
   body:not(.block-editor-page) .card-block__inner .text,
   body:not(.block-editor-page) .card-block__inner .btn-container {
     position: absolute;
@@ -158,6 +158,12 @@ body:not(.block-editor-page) .card-block__inner .btn-container {
   background-color: var(--wp--preset--color--yellow);
   padding: 17px;
   z-index: 2;
+  opacity: 0;
+}
+@media (min-width: 1440px) {
+  .card-block .floating-btn {
+    opacity: 1;
+  }
 }
 .card-block:hover .floating-btn {
   opacity: 0;

@@ -103,6 +103,7 @@
 }
 .newsletter-block .newsletter-bottom-text a:hover {
   font-weight: 600;
+  text-decoration: underline;
 }
 .newsletter-block .shortcode {
   width: 100%;

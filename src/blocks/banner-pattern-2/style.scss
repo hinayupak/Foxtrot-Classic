@@ -28,8 +28,12 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(34, 34, 34, 0.40);
+        background: rgba(0, 0, 0, 0.70);
         pointer-events: none;
+
+        @include respond-to(sm) {
+            background: rgba(34, 34, 34, 0.40);
+        }
     }
 
     // Default Height

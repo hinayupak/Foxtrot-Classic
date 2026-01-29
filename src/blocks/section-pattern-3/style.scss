@@ -9,6 +9,10 @@
     position: relative;
     width: 100%;
 
+    @include respond-to(max, sm) {
+        background-size: cover !important;
+    }
+
     &__inner {
         display: flex;
         flex-direction: column;

@@ -82,7 +82,8 @@
         .wp-block-button__link {
             background-color: transparent;
             color: $yellow;
-            border: 1px solid $yellow;
+            border: 1px solid currentColor;
+            border-width: 1px;
             
             @include respond-to(sm) {
                 text-decoration: underline;

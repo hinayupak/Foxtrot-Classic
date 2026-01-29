@@ -647,7 +647,7 @@ button.swiper-pagination-bullet {
   }
 }
 .testimonial-carousel-block .swiper-slide {
-  height: auto;
+  height: 100%;
 }
 @media (min-width: 768px) {
   .testimonial-carousel-block .swiper-slide {

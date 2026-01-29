@@ -49,9 +49,7 @@ if ( ! function_exists( 'render_case_study_card_template' ) ) {
         $renovation_cost = get_field('renovation_cost'); 
         $sold_for = get_field('sold_for');
         $img_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
-
-        $style = 'background: linear-gradient(0deg, rgba(34,34,34,0.50) 0%, rgba(34,34,34,0.70) 100%)';
-        if ($img_url) $style .= ", url('" . esc_url($img_url) . "')";
+        $style = $img_url ? sprintf("background-image: url('%s');", esc_url($img_url)) : '';
         ?>
         <div class="case-study-card" style="<?php echo esc_attr($style); ?>">
             <div class="case-study-card__inner">
@@ -112,7 +110,7 @@ $config = [
     'slidesPerView' => 1,
     'speed'         => $speed,
     'loop'          => $loop,
-    'autoHeight'    => true
+    'autoHeight'    => false
 ];
 if ($autoplay) {
     $config['autoplay'] = ['delay' => $autoplay_delay, 'disableOnInteraction' => false];
