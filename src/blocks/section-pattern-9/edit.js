@@ -56,25 +56,25 @@ export default function Edit( { attributes, clientId } ) {
     const TEMPLATE = [
         ['core/columns', { templateLock: false, },
             [
-                ['core/column', { templateLock: false, className: 'col-left' }, [
+                ['core/column', { templateLock: false, className: 'col-left animation-group-counter' }, [
                     ['core/columns', {}, [
                         ['core/column', {}, [
-                            ['core/heading', { level: 3, content: '2013' }],
+                            ['core/heading', { level: 3, content: '2013', className: 'animation-counter' }],
                             ['core/paragraph', { content: 'Founded' }]
                         ]],
                         ['core/column', {}, [
-                            ['core/heading', { level: 3, content: '$20m' }],
+                            ['core/heading', { level: 3, content: '$20m', className: 'animation-counter' }],
                             ['core/paragraph', { content: 'Product sales' }]
                         ]]
                     ]],
                     ['core/separator', { className: 'is-style-wide' }],
                     ['core/columns', {}, [
                         ['core/column', {}, [
-                            ['core/heading', { level: 3, content: '50+' }],
+                            ['core/heading', { level: 3, content: '50+', className: 'animation-counter' }],
                             ['core/paragraph', { content: 'Team members' }]
                         ]],
                         ['core/column', {}, [
-                            ['core/heading', { level: 3, content: '5k+' }],
+                            ['core/heading', { level: 3, content: '5k+', className: 'animation-counter' }],
                             ['core/paragraph', { content: 'Customers' }]
                         ]]
                     ]],

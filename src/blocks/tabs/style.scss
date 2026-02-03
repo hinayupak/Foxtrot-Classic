@@ -127,6 +127,15 @@
             }
         }
         
+        &__inner {
+            @include respond-to(max, md) {
+                .foxtrot-block {
+                    &:not(:last-of-type) {
+                        padding-bottom: 0px !important;
+                    }
+                }
+            }
+        }
     }
 }
 

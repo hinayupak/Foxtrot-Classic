@@ -43,7 +43,7 @@ export default function Edit({ attributes, setAttributes }) {
                     text: 'Back to home' + arrowIcon,
                     placeholder: 'Secondary Button',
                     className: 'is-style-outline',
-                    style: { border: { width: '0px' }, color: { text: '#222' } },
+                    style: { color: { text: '#222' } },
                 },
             ],
         ], ],

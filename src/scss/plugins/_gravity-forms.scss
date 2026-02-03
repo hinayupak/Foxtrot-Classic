@@ -105,6 +105,10 @@
 
         a {
             color: $primary;
+
+            &:hover {
+                font-weight: 600;
+            }
         }
     }
 

@@ -113,27 +113,31 @@ function Edit({
     templateLock: false
   }, [['core/column', {
     templateLock: false,
-    className: 'col-left'
+    className: 'col-left animation-group-counter'
   }, [['core/columns', {}, [['core/column', {}, [['core/heading', {
     level: 3,
-    content: '2013'
+    content: '2013',
+    className: 'animation-counter'
   }], ['core/paragraph', {
     content: 'Founded'
   }]]], ['core/column', {}, [['core/heading', {
     level: 3,
-    content: '$20m'
+    content: '$20m',
+    className: 'animation-counter'
   }], ['core/paragraph', {
     content: 'Product sales'
   }]]]]], ['core/separator', {
     className: 'is-style-wide'
   }], ['core/columns', {}, [['core/column', {}, [['core/heading', {
     level: 3,
-    content: '50+'
+    content: '50+',
+    className: 'animation-counter'
   }], ['core/paragraph', {
     content: 'Team members'
   }]]], ['core/column', {}, [['core/heading', {
     level: 3,
-    content: '5k+'
+    content: '5k+',
+    className: 'animation-counter'
   }], ['core/paragraph', {
     content: 'Customers'
   }]]]]]]], ['core/column', {

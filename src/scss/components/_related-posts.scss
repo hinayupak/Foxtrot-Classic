@@ -32,20 +32,8 @@
             align-items: center;
         }
 
-        .link {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .wp-block-button__link {
             color: $primary;
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 150%;
-            letter-spacing: 0.42px;
-            text-transform: uppercase;
-
-            &:hover {
-                text-decoration: none;
-            }
         }
     }
 }

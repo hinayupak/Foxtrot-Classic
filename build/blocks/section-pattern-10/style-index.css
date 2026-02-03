@@ -41,6 +41,7 @@
 }
 .section-pattern-10-block__inner > .wp-block-columns {
   flex-direction: column;
+  margin-bottom: 0;
 }
 @media (min-width: 1024px) {
   .section-pattern-10-block__inner > .wp-block-columns {

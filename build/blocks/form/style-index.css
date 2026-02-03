@@ -94,6 +94,13 @@
 .form-block__inner .links {
   gap: 0;
 }
+.form-block__inner .links a {
+  text-decoration: none;
+  color: var(--wp--preset--color--primary);
+}
+.form-block__inner .links a:hover {
+  text-decoration: underline;
+}
 .form-block__inner .links .link-label {
   font-size: 14px;
 }

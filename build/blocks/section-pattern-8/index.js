@@ -88,9 +88,6 @@ function Edit({
     placeholder: 'Secondary Button',
     className: 'is-style-outline',
     style: {
-      border: {
-        width: '0px'
-      },
       color: {
         text: '#222'
       }

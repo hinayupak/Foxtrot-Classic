@@ -112,6 +112,16 @@ body.single {
                     &:last-child {
                         margin-bottom: 0;
                     }
+
+                    & {
+                        @at-root #{&}:has(+ .wp-block-heading) {
+                            margin-bottom: 40px;
+                        }
+                    }
+                }
+
+                .wp-block-heading {
+                    margin-bottom: 14px;
                 }
             }
 

@@ -68,13 +68,15 @@ if ( ! empty( $related_posts ) ) : ?>
                     $blog_page_id  = get_option( 'page_for_posts' );
                     $blog_page_url = $blog_page_id ? get_permalink( $blog_page_id ) : home_url( '/' );
                 ?>
-                <a class="link" href="<?php echo esc_url( $blog_page_url ); ?>">
-                    <span>View all</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="13" viewBox="0 0 18 13" fill="none">
-                        <path d="M1 6.5H16" stroke="#222222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12.3516 2L16.8516 6.5L12.3516 11" stroke="#222222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </a>
+                <div class="wp-block-button is-style-outline">
+                    <a class="wp-block-button__link" href="<?php echo esc_url( $blog_page_url ); ?>">
+                        <span>View all</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="13" viewBox="0 0 18 13" fill="none">
+                            <path d="M1 6.5H16" stroke="#222222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12.3516 2L16.8516 6.5L12.3516 11" stroke="#222222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
 
             <div class="posts-grid">

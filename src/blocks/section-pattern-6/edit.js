@@ -110,7 +110,7 @@ export default function Edit( { attributes, clientId } ) {
                             {
                                 text: 'Our work' + arrowIcon,
                                 className: 'is-style-outline',
-                                style: { border: { width: '0px' }, color: { text: '#222' } },
+                                style: { color: { text: '#222' } },
                             },
                         ],
                     ], ],

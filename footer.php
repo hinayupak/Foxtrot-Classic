@@ -11,9 +11,12 @@
 
 	// is 404
 	$is_404 = is_404();
+
+	// 
+	$footer_class = $footer_minimal ||  $is_404 ? 'footer-minimal' : '';
 ?>
 
-<footer class="site-footer">
+<footer class="site-footer <?php echo $footer_class; ?>">
 	<div class="inner">
 
 		<?php if( !$footer_minimal && !$is_404 ): ?>

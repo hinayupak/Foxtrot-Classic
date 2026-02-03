@@ -590,6 +590,13 @@ button.swiper-pagination-bullet {
   flex-direction: column;
   gap: 20px;
 }
+.timeline-carousel-block .timeline-swiper {
+  padding-right: 13px;
+  margin-right: -13px;
+}
+.timeline-carousel-block .timeline-swiper .swiper-slide:not(.swiper-slide-visible) {
+  opacity: 0;
+}
 .timeline-carousel-block .individual-navigation {
   display: flex;
   flex-direction: row;
@@ -598,6 +605,10 @@ button.swiper-pagination-bullet {
 }
 .timeline-carousel-block .individual-navigation .card-button:hover {
   cursor: pointer;
+}
+.timeline-carousel-block .individual-navigation .card-button.swiper-button-disabled {
+  opacity: 0.4;
+  pointer-events: none;
 }
 .timeline-carousel-block .timeline-card {
   gap: 0;
@@ -629,7 +640,7 @@ button.swiper-pagination-bullet {
 .timeline-carousel-block .timeline-card .card-progress-bar .dot {
   position: absolute;
   top: 50%;
-  right: 1.5px;
+  right: 0;
   transform: translateY(-50%);
   width: 15px;
   height: 15px;
@@ -640,7 +651,7 @@ button.swiper-pagination-bullet {
 }
 @media (min-width: 768px) {
   .timeline-carousel-block .timeline-card .card-progress-bar .dot {
-    right: 0;
+    right: -1px;
   }
 }
 .timeline-carousel-block .timeline-card.is-filled .progress-fill {

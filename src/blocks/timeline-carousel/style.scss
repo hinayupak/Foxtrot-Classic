@@ -46,6 +46,18 @@
         }
     }
 
+    .timeline-swiper {
+        // fix for pulsing dot to be visible
+        padding-right: 13px;
+        margin-right: -13px;
+
+        .swiper-slide {
+            &:not(.swiper-slide-visible) {
+                opacity: 0;
+            }
+        }
+    }
+
     .individual-navigation {
         display: flex;
         flex-direction: row;
@@ -55,6 +67,11 @@
         .card-button {
             &:hover {
                 cursor: pointer;
+            }
+
+            &.swiper-button-disabled {
+                opacity: 0.4;
+                pointer-events: none;
             }
         }
     }
@@ -92,7 +109,7 @@
             .dot {
                 position: absolute;
                 top: 50%;
-                right: 1.5px;
+                right: 0;
                 transform: translateY(-50%);
                 width: 15px;
                 height: 15px;
@@ -102,7 +119,7 @@
                 z-index: 2;
 
                 @include respond-to(md) {
-                    right: 0;
+                    right: -1px;
                 }
             }
         }

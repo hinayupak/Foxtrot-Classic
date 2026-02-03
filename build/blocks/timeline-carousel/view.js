@@ -10646,46 +10646,26 @@ var __webpack_exports__ = {};
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var swiper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! swiper */ "./node_modules/swiper/swiper.mjs");
 /* harmony import */ var swiper_modules__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! swiper/modules */ "./node_modules/swiper/modules/index.mjs");
-/**
- * Timeline Carousel View Script
- * 
- * Handles progress bar injection, state synchronization, and custom 
- * "step-by-step" navigation logic for the Timeline Carousel block.
- */
 
 
-
-
-/**
- * Initializes all Timeline Carousel blocks on the page.
- */
 const initTimelineCarousels = () => {
   const blockContainers = document.querySelectorAll('.timeline-carousel-block');
-  if (!blockContainers.length) {
-    return;
-  }
+  if (!blockContainers.length) return;
   blockContainers.forEach(block => {
     const carouselContainer = block.querySelector('.timeline-swiper');
     const slideElements = block.querySelectorAll('.timeline-card');
-    if (!carouselContainer || !slideElements.length) {
-      return;
-    }
+    const nextBtns = block.querySelectorAll('.card-next');
+    const prevBtns = block.querySelectorAll('.card-prev');
+    if (!carouselContainer || !slideElements.length) return;
 
     /**
      * 1. DOM Preparation
-     * Inject progress bars and ensure every slide has a consistent index 
-     * attribute, regardless of Swiper's loop setting.
      */
     slideElements.forEach((slide, index) => {
-      // Standardize index for loop/non-loop consistency
       if (!slide.getAttribute('data-slide-index')) {
         slide.setAttribute('data-slide-index', index);
       }
-
-      // Prevent duplicate injection
-      if (slide.querySelector('.card-progress-bar')) {
-        return;
-      }
+      if (slide.querySelector('.card-progress-bar')) return;
       const cardYear = slide.querySelector('.card-year');
       const cardBody = slide.querySelector('.card-body');
       if (cardYear && cardBody) {
@@ -10704,17 +10684,27 @@ const initTimelineCarousels = () => {
     const swiper = new swiper__WEBPACK_IMPORTED_MODULE_0__["default"](carouselContainer, {
       modules: [swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Navigation, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Pagination, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Autoplay],
       ...swiperConfig,
-      watchSlidesProgress: true,
-      navigation: {
-        nextEl: block.querySelector('.group-skip-navigation .swiper-next'),
-        prevEl: block.querySelector('.group-skip-navigation .swiper-prev')
-      }
+      watchSlidesProgress: true
+      // We REMOVE the navigation: {} object from here to use our custom handlers
     });
 
     /**
-     * 3. State Synchronization
-     * Syncs classes between 'real' slides and Swiper's 'cloned' slides.
+     * 3. State Management (The Recommended Way)
+     * Updates the disabled classes based on swiper state and progress logic.
      */
+    const updateNavButtons = () => {
+      // Prev Button: Disabled if we are at the very first slide
+      prevBtns.forEach(btn => {
+        btn.classList.toggle('swiper-button-disabled', swiper.isBeginning);
+      });
+
+      // Next Button: Disabled if we are at the end AND the last visible progress bar is filled
+      const lastSlide = slideElements[slideElements.length - 1];
+      const isLastProgressFilled = lastSlide.classList.contains('is-filled');
+      nextBtns.forEach(btn => {
+        btn.classList.toggle('swiper-button-disabled', swiper.isEnd && isLastProgressFilled);
+      });
+    };
     const syncSlideProgress = () => {
       const allSlides = block.querySelectorAll('.swiper-slide');
       allSlides.forEach(el => {
@@ -10725,11 +10715,11 @@ const initTimelineCarousels = () => {
           el.classList.toggle('is-filled', isFilled);
         }
       });
+      updateNavButtons(); // Check button state whenever progress changes
     };
 
     /**
      * 4. Navigation Logic
-     * Logic to fill progress bars within the visible group before skipping to the next.
      */
     const handleStepNext = () => {
       const total = slideElements.length;
@@ -10737,7 +10727,7 @@ const initTimelineCarousels = () => {
       const startIdx = swiper.realIndex;
       let wasStepFilled = false;
       for (let i = 0; i < perView; i++) {
-        const targetIdx = swiper.params.loop ? (startIdx + i) % total : startIdx + i;
+        const targetIdx = startIdx + i;
         if (targetIdx >= total) continue;
         const slide = block.querySelector(`.swiper-slide:not(.swiper-slide-duplicate)[data-slide-index="${targetIdx}"]`);
         if (slide && !slide.classList.contains('is-filled')) {
@@ -10746,10 +10736,8 @@ const initTimelineCarousels = () => {
           break;
         }
       }
-      if (!wasStepFilled) {
-        if (swiper.params.loop || !swiper.isEnd) {
-          swiper.slideNext();
-        }
+      if (!wasStepFilled && !swiper.isEnd) {
+        swiper.slideNext();
       } else {
         syncSlideProgress();
       }
@@ -10760,9 +10748,8 @@ const initTimelineCarousels = () => {
       const startIdx = swiper.realIndex;
       let wasStepRemoved = false;
       for (let i = perView - 1; i >= 0; i--) {
-        const targetIdx = swiper.params.loop ? (startIdx + i) % total : startIdx + i;
-        if (targetIdx >= total || i === 0) continue; // Don't unfill the anchor slide
-
+        const targetIdx = startIdx + i;
+        if (targetIdx >= total || i === 0) continue;
         const slide = block.querySelector(`.swiper-slide:not(.swiper-slide-duplicate)[data-slide-index="${targetIdx}"]`);
         if (slide && slide.classList.contains('is-filled')) {
           slide.classList.remove('is-filled');
@@ -10770,7 +10757,7 @@ const initTimelineCarousels = () => {
           break;
         }
       }
-      if (!wasStepRemoved) {
+      if (!wasStepRemoved && !swiper.isBeginning) {
         swiper.slidePrev();
       } else {
         syncSlideProgress();
@@ -10780,10 +10767,8 @@ const initTimelineCarousels = () => {
     /**
      * 5. Event Binding
      */
-    block.querySelectorAll('.card-next').forEach(btn => btn.addEventListener('click', handleStepNext));
-    block.querySelectorAll('.card-prev').forEach(btn => btn.addEventListener('click', handleStepPrev));
-
-    // Update progress states when the carousel moves
+    nextBtns.forEach(btn => btn.addEventListener('click', handleStepNext));
+    prevBtns.forEach(btn => btn.addEventListener('click', handleStepPrev));
     swiper.on('slideChange', () => {
       const activeIdx = swiper.realIndex;
       const mainSlides = block.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)');
@@ -10802,10 +10787,11 @@ const initTimelineCarousels = () => {
       firstSlide.classList.add('is-filled');
       syncSlideProgress();
     }
+
+    // Final check on load
+    updateNavButtons();
   });
 };
-
-// Run initialization when DOM is ready
 document.addEventListener('DOMContentLoaded', initTimelineCarousels);
 })();
 

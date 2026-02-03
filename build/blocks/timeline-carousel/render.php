@@ -73,13 +73,6 @@ $icon_next = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns=
                     <div class="card-button card-prev"><?php echo $icon_prev; ?></div>
                     <div class="card-button card-next"><?php echo $icon_next; ?></div>
                 </div>
-                <!-- Group skip -->
-                <!-- <div class="group-skip-navigation">
-                    <div class="nav-controls">
-                        <div class="swiper-button swiper-prev"><?php echo $icon_prev; ?></div>
-                        <div class="swiper-button swiper-next"><?php echo $icon_next; ?></div>
-                    </div>
-                </div> -->
             </div>
         </div>
 
