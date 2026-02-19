@@ -5,10 +5,6 @@
     position: relative;
     background-color: $beige;
 
-    * {
-        @include transition(); 
-    }
-
     @include respond-to(xxl) {
         padding-right: 5vw;
     }

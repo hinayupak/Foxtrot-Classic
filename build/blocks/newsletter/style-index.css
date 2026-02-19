@@ -27,12 +27,6 @@
   position: relative;
   background-color: var(--wp--preset--color--beige);
 }
-.newsletter-block * {
-  transition-property: all;
-  transition-duration: 0.3s;
-  transition-timing-function: linear;
-  transition-delay: 0s;
-}
 @media (min-width: 1600px) {
   .newsletter-block {
     padding-right: 5vw;
