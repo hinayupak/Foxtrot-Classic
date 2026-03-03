@@ -154,18 +154,12 @@ $config = [
     'loop'          => $loop,
     'navigation'    => $show_nav, 
     'pagination'    => $show_dots,
-    'autoHeight'    => true,
+    'autoHeight'    => false,
     'breakpoints'   => [
-        768  => ['slidesPerView' => (float)$slides_view['tablet']],
-        1024 => [
-            'slidesPerView' => (float)$slides_view['desktop'],
-            'autoHeight'    => false],
-        1440 => [
-            'slidesPerView' => (float)$slides_view['xl'],
-            'autoHeight'    => false],
-        1600 => [
-            'slidesPerView' => (float)$slides_view['xxl'],
-            'autoHeight'    => false],
+        768  => [ 'slidesPerView' => (float)$slides_view['tablet'] ],
+        1024 => [ 'slidesPerView' => (float)$slides_view['desktop'] ],
+        1440 => [ 'slidesPerView' => (float)$slides_view['xl'] ],
+        1600 => [ 'slidesPerView' => (float)$slides_view['xxl'] ],
     ]
 ];
 

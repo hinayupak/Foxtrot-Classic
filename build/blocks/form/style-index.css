@@ -50,21 +50,17 @@
   flex-direction: column;
   gap: 30px;
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .form-block__inner > .wp-block-columns {
     flex-direction: row;
-    align-items: flex-start;
-  }
-}
-@media (min-width: 1440px) {
-  .form-block__inner > .wp-block-columns {
+    align-items: stretch;
     gap: 10%;
   }
 }
 .form-block__inner > .wp-block-columns > .wp-block-column {
   width: 100%;
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .form-block__inner > .wp-block-columns > .wp-block-column {
     width: 50%;
   }
@@ -85,6 +81,9 @@
   border-width: 1px;
   border-color: #E4E4E4;
   margin: 0;
+}
+.form-block__inner .foxtrot-form-container {
+  height: 100%;
 }
 .form-block__inner .top-texts {
   display: flex;

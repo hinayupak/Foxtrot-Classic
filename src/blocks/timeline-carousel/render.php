@@ -11,10 +11,8 @@ $heading  = $attributes['heading'] ?? '';
 $longText = $attributes['longText'] ?? '';
 
 // Settings
-$autoplay        = $attributes['autoplay'] ?? false;
-$autoplay_delay  = $attributes['autoplayDelay'] ?? 3000;
 $speed           = $attributes['speed'] ?? 800;
-$loop            = $attributes['loop'] ?? false;
+$loop            = false;
 
 // Fallback for slides per view if not defined
 $mobile_slides = $slides_view['mobile'] ?? 1;
@@ -40,10 +38,6 @@ $config = [
         1600 => [ 'slidesPerView'  => 5, 'slidesPerGroup' => 5, ],
     ]
 ];
-
-if ($autoplay) {
-    $config['autoplay'] = ['delay' => (int)$autoplay_delay, 'disableOnInteraction' => false];
-}
 
 // --- Icons ---
 $icon_prev = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.5 12H1.5M10 3.5L1.5 12L10 20.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>';

@@ -590,6 +590,9 @@ button.swiper-pagination-bullet {
   flex-direction: column;
   gap: 20px;
 }
+.timeline-carousel-block__inner .long-text {
+  line-height: 150%;
+}
 .timeline-carousel-block .timeline-swiper {
   padding-right: 13px;
   margin-right: -13px;

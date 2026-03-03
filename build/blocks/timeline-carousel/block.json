@@ -31,18 +31,6 @@
       "type": "string",
       "default": "Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. "
     },
-    "loop": {
-      "type": "boolean",
-      "default": false
-    },
-    "autoplay": {
-      "type": "boolean",
-      "default": false
-    },
-    "autoplayDelay": {
-      "type": "number",
-      "default": 3000
-    },
     "speed": {
       "type": "number",
       "default": 400

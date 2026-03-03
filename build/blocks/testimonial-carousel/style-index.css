@@ -646,11 +646,16 @@ button.swiper-pagination-bullet {
     margin-top: 20px;
   }
 }
-.testimonial-carousel-block .swiper-slide {
-  height: 100%;
+.testimonial-carousel-block .swiper-wrapper {
+  align-items: stretch;
+}
+.testimonial-carousel-block .swiper-wrapper .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  height: auto;
 }
 @media (min-width: 768px) {
-  .testimonial-carousel-block .swiper-slide {
+  .testimonial-carousel-block .swiper-wrapper .swiper-slide {
     display: flex;
   }
 }
@@ -660,6 +665,7 @@ button.swiper-pagination-bullet {
   gap: 30px;
   border: 1px solid #E2E0DB;
   padding: 30px;
+  height: 100%;
 }
 .testimonial-carousel-block .testimonial-card .row-1 {
   display: flex;
@@ -706,7 +712,7 @@ button.swiper-pagination-bullet {
 }
 @media (min-width: 768px) {
   .testimonial-carousel-block .testimonial-card .content {
-    max-height: 400px;
+    max-height: 260px;
     overflow: auto;
     font-size: 22px;
   }

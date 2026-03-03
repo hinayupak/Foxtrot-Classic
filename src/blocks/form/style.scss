@@ -25,19 +25,16 @@
             flex-direction: column;
             gap: 30px;
 
-            @include respond-to(md) {
+            @include respond-to(lg) {
                 flex-direction: row;
-                align-items: flex-start;
-            }
-
-            @include respond-to(xl) {
+                align-items: stretch;
                 gap: 10%;
             }
 
             > .wp-block-column {
                 width: 100%;
 
-                @include respond-to(md) {
+                @include respond-to(lg) {
                     width: 50%;
                 }
 
@@ -63,6 +60,10 @@
             border-width: 1px;
             border-color: #E4E4E4;
             margin: 0;
+        }
+
+        .foxtrot-form-container {
+            height: 100%;
         }
 
         .top-texts {

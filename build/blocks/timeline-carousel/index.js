@@ -18,7 +18,7 @@ module.exports = __webpack_require__.p + "images/preview.9d161025.jpg";
   \*************************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/timeline-carousel","version":"1.6.0","title":"Timeline Carousel","category":"foxtrot","icon":"align-wide","description":"Heading, long text, and timeline carousel.","textdomain":"foxtrot","supports":{"html":false,"spacing":{"margin":true,"padding":true},"background":{"backgroundImage":true},"color":{"text":true,"background":true}},"attributes":{"heading":{"type":"string","default":"Our History"},"longText":{"type":"string","default":"Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. "},"loop":{"type":"boolean","default":false},"autoplay":{"type":"boolean","default":false},"autoplayDelay":{"type":"number","default":3000},"speed":{"type":"number","default":400},"isPreview":{"type":"boolean","default":false},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}},"color":{"background":"#D7D2C4"}}}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/timeline-carousel","version":"1.6.0","title":"Timeline Carousel","category":"foxtrot","icon":"align-wide","description":"Heading, long text, and timeline carousel.","textdomain":"foxtrot","supports":{"html":false,"spacing":{"margin":true,"padding":true},"background":{"backgroundImage":true},"color":{"text":true,"background":true}},"attributes":{"heading":{"type":"string","default":"Our History"},"longText":{"type":"string","default":"Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. "},"speed":{"type":"number","default":400},"isPreview":{"type":"boolean","default":false},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}},"color":{"background":"#D7D2C4"}}}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
 
 /***/ }),
 
@@ -88,9 +88,6 @@ function Edit({
   const {
     heading,
     longText,
-    loop,
-    autoplay,
-    autoplayDelay,
     speed,
     isPreview
   } = attributes;
@@ -179,30 +176,7 @@ function Edit({
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Carousel Settings', 'foxtrot'),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
-    label: "Infinite Loop",
-    checked: loop,
-    onChange: v => setAttributes({
-      loop: v
-    }),
-    __nextHasNoMarginBottom: true
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
-    label: "Enable Autoplay",
-    checked: autoplay,
-    onChange: v => setAttributes({
-      autoplay: v
-    }),
-    __nextHasNoMarginBottom: true
-  }), autoplay && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.RangeControl, {
-    label: "Delay (ms)",
-    value: autoplayDelay,
-    onChange: v => setAttributes({
-      autoplayDelay: v
-    }),
-    min: 1000,
-    max: 10000,
-    step: 500
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Animation Speed', 'foxtrot'),
     value: speed,
     onChange: v => setAttributes({

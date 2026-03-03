@@ -15,7 +15,7 @@ const initTimelineCarousels = () => {
         if (!carouselContainer || !slideElements.length) return;
 
         /**
-         * 1. DOM Preparation
+         * DOM Preparation
          */
         slideElements.forEach((slide, index) => {
             if (!slide.getAttribute('data-slide-index')) {
@@ -35,7 +35,7 @@ const initTimelineCarousels = () => {
         });
 
         /**
-         * 2. Swiper Initialization
+         * Swiper Initialization
          */
         if (!block.dataset.config) return;
         const swiperConfig = JSON.parse(block.dataset.config);
@@ -48,13 +48,19 @@ const initTimelineCarousels = () => {
         });
 
         /**
-         * 3. State Management (The Recommended Way)
+         * State Management (The Recommended Way)
          * Updates the disabled classes based on swiper state and progress logic.
          */
         const updateNavButtons = () => {
-            // Prev Button: Disabled if we are at the very first slide
+            // Check if the second slide (index 1) or any further slide is filled
+            const isAnyProgressMade = Array.from(slideElements)
+                .slice(1) // Skip the first slide because it's filled by default
+                .some(slide => slide.classList.contains('is-filled'));
+
+            // Prev Button: Disabled ONLY if we are at the very first slide AND no progress bars beyond the first are filled
             prevBtns.forEach(btn => {
-                btn.classList.toggle('swiper-button-disabled', swiper.isBeginning);
+                const shouldDisablePrev = swiper.isBeginning && !isAnyProgressMade;
+                btn.classList.toggle('swiper-button-disabled', shouldDisablePrev);
             });
 
             // Next Button: Disabled if we are at the end AND the last visible progress bar is filled
@@ -82,7 +88,7 @@ const initTimelineCarousels = () => {
         };
 
         /**
-         * 4. Navigation Logic
+         * Navigation Logic
          */
         const handleStepNext = () => {
             const total = slideElements.length;
@@ -141,7 +147,7 @@ const initTimelineCarousels = () => {
         };
 
         /**
-         * 5. Event Binding
+         * Event Binding
          */
         nextBtns.forEach((btn) => btn.addEventListener('click', handleStepNext));
         prevBtns.forEach((btn) => btn.addEventListener('click', handleStepPrev));
@@ -158,7 +164,7 @@ const initTimelineCarousels = () => {
         });
 
         /**
-         * 6. Initialization State
+         * Initialization State
          */
         const firstSlide = block.querySelector(
             '.swiper-slide:not(.swiper-slide-duplicate)[data-slide-index="0"]'

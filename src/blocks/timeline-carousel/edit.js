@@ -24,7 +24,7 @@ const IconNext = <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xml
 export default function Edit({ attributes, setAttributes, clientId }) {
     const { 
         heading, longText,
-        loop, autoplay, autoplayDelay, speed,
+        speed,
         isPreview
     } = attributes;
 
@@ -86,9 +86,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         <>
             <InspectorControls>
                 <PanelBody title={ __( 'Carousel Settings', 'foxtrot' ) } initialOpen={ false }>
-                    <ToggleControl label="Infinite Loop" checked={loop} onChange={(v) => setAttributes({ loop: v })} __nextHasNoMarginBottom />
-                    <ToggleControl label="Enable Autoplay" checked={autoplay} onChange={(v) => setAttributes({ autoplay: v })} __nextHasNoMarginBottom />
-                    {autoplay && <RangeControl label="Delay (ms)" value={autoplayDelay} onChange={(v) => setAttributes({ autoplayDelay: v })} min={1000} max={10000} step={500} />}
                     <TextControl label={__('Animation Speed', 'foxtrot')} value={speed} onChange={(v) => setAttributes({ speed: v })} />
                 </PanelBody>
             </InspectorControls>
