@@ -1,0 +1,32 @@
+{
+  "apiVersion": 3,
+  "name": "foxtrot/tabs-v2",
+  "title": "Tabs Container v2",
+  "category": "foxtrot",
+  "icon": "index-card",
+  "description": "Tabs container using core Group blocks as panels.",
+  "textdomain": "foxtrot",
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "background": {
+      "backgroundImage": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    }
+  },
+  "viewScript": "file:./view.js",
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "style": "file:./style-index.css"
+}

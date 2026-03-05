@@ -1,0 +1,225 @@
+/*!******************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/tabs-v2/style.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************/
+@keyframes fade-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@view-transition {
+  navigation: auto;
+  ::view-transition-group(h1, h2, h3, h4, h5, h6) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+    animation-name: fade-slide;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+}
+.tabs-v2-block {
+  width: 100%;
+}
+.tabs-v2-block .tabs-nav {
+  padding: 0;
+  border-top: 1px solid #E4E2DD;
+  border-bottom: 0;
+}
+@media (min-width: 768px) {
+  .tabs-v2-block .tabs-nav {
+    padding: 10px 0;
+    border-bottom: 1px solid #E4E2DD;
+  }
+}
+.tabs-v2-block .tabs-nav__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (min-width: 1440px) {
+  .tabs-v2-block .tabs-nav__inner {
+    max-width: var(--wp--style--global--content-size);
+  }
+}
+.tabs-v2-block .tabs-nav .tab-btn {
+  position: relative;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 150%;
+  letter-spacing: 0.42px;
+  text-transform: uppercase;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  cursor: pointer;
+  width: 100%;
+  padding: 16px 28px;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #E4E2DD;
+}
+@media (min-width: 768px) {
+  .tabs-v2-block .tabs-nav .tab-btn {
+    width: auto;
+    border-bottom: 0;
+  }
+}
+.tabs-v2-block .tabs-nav .tab-btn:hover {
+  background-color: #000;
+  color: #fff;
+}
+.tabs-v2-block .tabs-nav .tab-btn.is-active {
+  background-color: var(--wp--preset--color--primary);
+  color: #fff;
+}
+@media (min-width: 768px) {
+  .tabs-v2-block .tabs-nav .tab-btn:not(:last-of-type) {
+    border-right: 0;
+  }
+  .tabs-v2-block .tabs-nav .tab-btn:not(:last-of-type):not(.is-active)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 75%;
+    background: #E4E2DD;
+  }
+}
+@media (min-width: 768px) and (max-width: 640px) {
+  .tabs-v2-block .tabs-nav .tab-btn:not(:last-of-type):not(.is-active)::after {
+    display: none;
+  }
+}
+.tabs-v2-block .wp-block-group {
+  margin-block-start: 0;
+}
+.tabs-v2-block .u-hide-frontend {
+  display: none !important;
+}
+
+.tabs-v2-block.is-editor .u-hide-frontend {
+  display: block !important;
+  opacity: 0.6;
+  font-style: italic;
+  margin-bottom: 10px;
+  border-left: 2px solid #ccc;
+  padding-left: 10px;
+}
+.tabs-v2-block.is-editor .tab-item-wrapper {
+  display: flex;
+  align-items: center;
+}
+.tabs-v2-block.is-editor .tab-item-wrapper.is-active {
+  background: var(--wp--preset--color--primary);
+  color: #fff;
+}
+.tabs-v2-block.is-editor .tab-item-wrapper.is-active button {
+  color: #fff;
+}
+.tabs-v2-block.is-editor .tab-instructional-add {
+  margin-left: 12px;
+  align-self: center;
+}
+.tabs-v2-block.is-editor .tab-instructional-remove {
+  height: 18px;
+  min-width: 18px;
+  color: #cc0000 !important;
+}
+.tabs-v2-block.is-editor .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"] {
+  display: none;
+}
+.tabs-v2-block.is-editor.active-tab-0 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(1) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-1 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(2) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-2 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(3) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-3 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(4) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-4 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(5) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-5 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(6) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-6 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(7) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-7 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(8) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-8 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(9) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-9 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(10) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-10 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(11) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-11 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(12) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-12 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(13) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-13 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(14) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-14 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(15) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-15 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(16) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-16 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(17) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-17 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(18) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-18 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(19) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-19 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(20) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-20 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(21) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-21 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(22) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-22 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(23) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-23 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(24) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-24 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(25) {
+  display: block;
+}
+.tabs-v2-block.is-editor.active-tab-25 .tab-editor-panels > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="core/group"]:nth-child(26) {
+  display: block;
+}
+
+/*# sourceMappingURL=style-index.css.map*/
