@@ -1532,11 +1532,16 @@ function Edit({
     }, [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_5__.createBlock)('core/group', {
       className: 'number-container'
     }, [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_5__.createBlock)('core/heading', {
-      level: 2,
+      level: 3,
       className: 'highlighted-heading',
+      style: {
+        color: {
+          text: '#F8CF48'
+        }
+      },
       content: '01'
     })]), (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_5__.createBlock)('core/heading', {
-      level: 3,
+      level: 4,
       content: 'Heading'
     }), (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_5__.createBlock)('core/paragraph', {
       content: 'Lorem ipsum...'
@@ -1581,11 +1586,16 @@ function Edit({
     }, [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_5__.createBlock)('core/group', {
       className: 'number-container'
     }, [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_5__.createBlock)('core/heading', {
-      level: 2,
+      level: 3,
       className: 'highlighted-heading',
+      style: {
+        color: {
+          text: '#F8CF48'
+        }
+      },
       content: nextNum
     })]), (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_5__.createBlock)('core/heading', {
-      level: 3,
+      level: 4,
       content: 'Heading'
     }), (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_5__.createBlock)('core/paragraph', {
       content: 'Add description here...'

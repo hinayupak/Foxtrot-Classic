@@ -10,6 +10,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
 
 <div <?php echo $wrapper_attributes; ?>>
     <div class="section-pattern-9-block__inner">
+        <!-- Animation is handled by global js in /modules/animation-counter.js -->
         <?php echo $content; ?>
     </div>
 </div>

@@ -61,6 +61,7 @@
 }
 .section-pattern-3-block .row-bottom .row-bottom-inner {
   gap: 15px;
+  margin-bottom: 0;
 }
 .section-pattern-3-block .row-bottom .row-bottom-inner .wp-block-column {
   display: flex;

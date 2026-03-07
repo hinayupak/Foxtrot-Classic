@@ -82,9 +82,9 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         const newTabBlock = createBlock('core/group', { className: 'foxtrot-tab-pane' }, [
             createBlock('core/group', { className: 'foxtrot-content-item' }, [
                 createBlock('core/group', { className: 'number-container' }, [
-                    createBlock('core/heading', { level: 2, className: 'highlighted-heading', content: '01' })
+                    createBlock('core/heading', { level: 3, className: 'highlighted-heading', style: { color: { text: '#F8CF48' } }, content: '01' })
                 ]),
-                createBlock('core/heading', { level: 3, content: 'Heading' }),
+                createBlock('core/heading', { level: 4, content: 'Heading' }),
                 createBlock('core/paragraph', { content: 'Lorem ipsum...' })
             ]),
         ]);
@@ -127,9 +127,9 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
         const newGroupBlock = createBlock('core/group', { className: 'foxtrot-content-item' }, [
             createBlock('core/group', { className: 'number-container' }, [
-                createBlock('core/heading', { level: 2, className: 'highlighted-heading', content: nextNum })
+                createBlock('core/heading', { level: 3, className: 'highlighted-heading', style: { color: { text: '#F8CF48' } }, content: nextNum })
             ]),
-            createBlock('core/heading', { level: 3, content: 'Heading' }),
+            createBlock('core/heading', { level: 4, content: 'Heading' }),
             createBlock('core/paragraph', { content: 'Add description here...' })
         ]);
 

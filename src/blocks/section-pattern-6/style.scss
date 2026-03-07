@@ -130,8 +130,7 @@
             transition: opacity 0.6s ease-out;
 
             // Active State (Added via JS)
-            &.is-in-view,
-            &.is-open {
+            &.is-in-view {
                 opacity: 1;
             }
 

@@ -25,7 +25,7 @@
             flex-direction: column;
             gap: 30px;
 
-            @include respond-to(lg) {
+            @include respond-to(1025px) {
                 flex-direction: row;
                 align-items: stretch;
                 gap: 10%;
@@ -34,7 +34,7 @@
             > .wp-block-column {
                 width: 100%;
 
-                @include respond-to(lg) {
+                @include respond-to(1025px) {
                     width: 50%;
                 }
 

@@ -10715,11 +10715,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 5. Prepare Swiper Config
     const instanceConfig = {
-      modules: [swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Navigation, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Pagination, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Autoplay],
+      modules: [swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Navigation, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Pagination, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Autoplay, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Keyboard],
       ...baseConfig,
       // Essential for dynamic layouts or hidden elements
       observer: true,
       observeParents: true,
+      // Enable arrow key navigation
+      keyboard: {
+        enabled: true,
+        onlyInViewport: true
+      },
       // Accessibility
       a11y: {
         prevSlideMessage: 'Previous slide',

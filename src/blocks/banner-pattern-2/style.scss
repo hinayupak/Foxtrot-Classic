@@ -109,6 +109,18 @@
         }
     }
 
+    &__desc {
+        line-height: 150%;
+    }
+
+    .heading {
+        br {
+            @include respond-to(max, sm) { 
+                display: none;
+            }
+        }
+    }
+
     .btn-container {
         display: flex;
         flex-direction: column;

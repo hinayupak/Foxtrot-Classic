@@ -105,6 +105,9 @@
     display: none;
   }
 }
+.tabs-v2-block .tab-content-panel .foxtrot-block {
+  margin-block-start: 0;
+}
 .tabs-v2-block .wp-block-group {
   margin-block-start: 0;
 }
@@ -114,11 +117,10 @@
 
 .tabs-v2-block.is-editor .u-hide-frontend {
   display: block !important;
-  opacity: 0.6;
-  font-style: italic;
-  margin-bottom: 10px;
-  border-left: 2px solid #ccc;
-  padding-left: 10px;
+  background-color: var(--wp--preset--color--primary);
+  color: #fff;
+  padding: 20px;
+  text-transform: none;
 }
 .tabs-v2-block.is-editor .tab-item-wrapper {
   display: flex;

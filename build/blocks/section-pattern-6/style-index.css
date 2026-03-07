@@ -138,7 +138,7 @@
   opacity: 0.12;
   transition: opacity 0.6s ease-out;
 }
-.section-pattern-6-block .scroll-opacity-animation .wp-block-accordion-item.is-in-view, .section-pattern-6-block .scroll-opacity-animation .wp-block-accordion-item.is-open {
+.section-pattern-6-block .scroll-opacity-animation .wp-block-accordion-item.is-in-view {
   opacity: 1;
 }
 .section-pattern-6-block .scroll-opacity-animation .wp-block-accordion-item:first-child {

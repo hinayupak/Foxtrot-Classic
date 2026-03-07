@@ -127,6 +127,14 @@
     width: 40%;
   }
 }
+.banner-pattern-1-block__desc {
+  line-height: 150%;
+}
+@media (max-width: 640px) {
+  .banner-pattern-1-block .heading br {
+    display: none;
+  }
+}
 .banner-pattern-1-block .btn-container {
   display: flex;
   flex-direction: column;

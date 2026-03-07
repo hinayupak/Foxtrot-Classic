@@ -88,6 +88,12 @@
         }
     }
 
+    .tab-content-panel {
+        .foxtrot-block {
+            margin-block-start: 0;
+        }
+    }
+
     .wp-block-group {
         margin-block-start: 0;
     }
@@ -105,11 +111,10 @@
     // Reset frontend visibility for editing in admin
     .u-hide-frontend {
         display: block !important;
-        opacity: 0.6; // Visual hint that it's hidden on frontend
-        font-style: italic;
-        margin-bottom: 10px;
-        border-left: 2px solid #ccc;
-        padding-left: 10px;
+        background-color: $primary;
+        color: #fff;
+        padding: 20px;
+        text-transform: none;
     }
 
     .tab-item-wrapper {

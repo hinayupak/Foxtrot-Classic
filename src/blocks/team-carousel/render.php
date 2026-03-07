@@ -203,6 +203,10 @@ $config = [
         1024 => ['slidesPerView' => (float)$slides_view['desktop']],
         1440 => ['slidesPerView' => (float)$slides_view['xl']],
         1600 => ['slidesPerView' => (float)$slides_view['xxl']],
+    ],
+    'keyboard' => [
+        'enabled' => true,
+        'onlyInViewport' => true
     ]
 ];
 

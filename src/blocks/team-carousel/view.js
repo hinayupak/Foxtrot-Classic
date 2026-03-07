@@ -1,5 +1,5 @@
 import Swiper from 'swiper';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import { Navigation, Pagination, Autoplay, Keyboard } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -30,11 +30,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 5. Prepare Swiper Config
         const instanceConfig = { 
-            modules: [Navigation, Pagination, Autoplay],
+            modules: [Navigation, Pagination, Autoplay, Keyboard],
             ...baseConfig,
+
             // Essential for dynamic layouts or hidden elements
             observer: true,
             observeParents: true,
+
+            // Enable arrow key navigation
+            keyboard: {
+                enabled: true,
+                onlyInViewport: true
+            },
+            
             // Accessibility
             a11y: {
                 prevSlideMessage: 'Previous slide',

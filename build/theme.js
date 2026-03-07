@@ -175,30 +175,33 @@ __webpack_require__.r(__webpack_exports__);
 
 /**
  * Counter Animation
+ * 
+ * Animates numbers when a group becomes sufficiently visible in the viewport.
+ * Includes safeguards to prevent animation errors when content does not contain
+ * a valid number or does not qualify for animation.
  */
 class CounterAnimation {
   constructor(options = {}) {
     this.groupSelector = options.groupSelector || '.animation-group-counter';
     this.itemSelector = options.itemSelector || '.animation-counter';
-    this.thresholdTrigger = 0.8; // Start at 80% visible
+    this.thresholdTrigger = 0.8; // Start animation when 80% visible
     this.thresholdReset = 0.1; // Reset when only 10% remains visible
-    this.bufferTime = 300; // 0.3s between items
-    this.duration = 1500; // 1.5s animation duration
+
+    this.bufferTime = 300; // Delay between sequential items
+    this.duration = 1500; // Animation duration (ms)
 
     this.groupTimers = new Map();
     this.init();
   }
   init() {
     const groups = document.querySelectorAll(this.groupSelector);
-
-    // Setup Intersection Observer with two thresholds
+    if (!groups.length) return;
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         const ratio = entry.intersectionRatio;
         if (entry.isIntersecting && ratio >= this.thresholdTrigger) {
           this.animateGroup(entry.target);
         } else if (ratio < this.thresholdReset) {
-          // Reset if the user scrolls far enough away
           this.resetGroup(entry.target);
         }
       });
@@ -206,49 +209,78 @@ class CounterAnimation {
       threshold: [this.thresholdReset, this.thresholdTrigger]
     });
     groups.forEach(group => {
-      // Pre-parse and store target values before any animation starts
+      // Prepare all counter elements before animation begins
       group.querySelectorAll(this.itemSelector).forEach(el => this.prepareElement(el));
       observer.observe(group);
     });
   }
 
   /**
-   * Captures the original number and structure and stores it in data attributes
+   * Extracts the numeric portion of the element text
+   * and stores metadata required for animation.
+   * 
+   * If no number exists, the element is marked as non-animatable.
    */
   prepareElement(el) {
     const text = el.innerText.trim();
+    if (!text) return;
     const match = text.match(/(\d+)/);
-    if (!match) return;
 
-    // Store data so we don't "lose" the target when text changes to 0
-    el.dataset.targetNum = match[0];
+    // Fail-safe: no numeric value found
+    if (!match) {
+      el.dataset.counterSkip = 'true';
+      return;
+    }
+    const number = parseInt(match[0], 10);
+
+    // Fail-safe: invalid or zero values should not animate
+    if (!Number.isFinite(number) || number <= 0) {
+      el.dataset.counterSkip = 'true';
+      return;
+    }
+
+    // Store metadata for animation
+    el.dataset.targetNum = number;
     el.dataset.prefix = text.substring(0, match.index);
     el.dataset.suffix = text.substring(match.index + match[0].length);
     el.dataset.fullOriginal = text;
 
-    // Set initial state to zero
+    // Initialize display state
     el.innerText = `${el.dataset.prefix}0${el.dataset.suffix}`;
   }
+
+  /**
+   * Resets a group so the animation can replay
+   * if the user scrolls away and back again.
+   */
   resetGroup(group) {
-    // Clear pending sequential start timers
     if (this.groupTimers.has(group)) {
       this.groupTimers.get(group).forEach(t => clearTimeout(t));
       this.groupTimers.delete(group);
     }
     group.querySelectorAll(this.itemSelector).forEach(el => {
-      // Stop any current animation frame
-      if (el.dataset.rafId) cancelAnimationFrame(parseInt(el.dataset.rafId));
-
-      // Reset to zero and allow re-animation
-      el.innerText = `${el.dataset.prefix || ''}0${el.dataset.suffix || ''}`;
+      // Skip non-animatable elements
+      if (el.dataset.counterSkip === 'true') return;
+      if (el.dataset.rafId) {
+        cancelAnimationFrame(parseInt(el.dataset.rafId));
+        delete el.dataset.rafId;
+      }
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      el.innerText = `${prefix}0${suffix}`;
       el.classList.remove('is-animated');
     });
   }
+
+  /**
+   * Animates all counters within a group sequentially.
+   */
   animateGroup(group) {
     const counters = group.querySelectorAll(this.itemSelector);
     const timers = [];
     counters.forEach((el, index) => {
-      // Prevent restarting if already animating or already finished in this view
+      // Skip elements that do not qualify for animation
+      if (el.dataset.counterSkip === 'true') return;
       if (el.classList.contains('is-animated')) return;
       el.classList.add('is-animated');
       const t = setTimeout(() => {
@@ -258,8 +290,20 @@ class CounterAnimation {
     });
     this.groupTimers.set(group, timers);
   }
+
+  /**
+   * Runs the animated count-up effect.
+   */
   runCounter(el) {
     const target = parseInt(el.dataset.targetNum, 10);
+
+    // Final safeguard against invalid values
+    if (!Number.isFinite(target) || target <= 0) {
+      if (el.dataset.fullOriginal) {
+        el.innerText = el.dataset.fullOriginal;
+      }
+      return;
+    }
     const prefix = el.dataset.prefix || '';
     const suffix = el.dataset.suffix || '';
     let startTime = null;
@@ -267,14 +311,15 @@ class CounterAnimation {
       if (!startTime) startTime = currentTime;
       const progress = Math.min((currentTime - startTime) / this.duration, 1);
 
-      // easeOutExpo easing for a premium feel
+      // EaseOutExpo easing for smoother finish
       const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
       const currentCount = Math.floor(ease * target);
       el.innerText = `${prefix}${currentCount}${suffix}`;
       if (progress < 1) {
         el.dataset.rafId = requestAnimationFrame(animation);
       } else {
-        el.innerText = el.dataset.fullOriginal;
+        // Restore original formatting when animation completes
+        el.innerText = el.dataset.fullOriginal || `${prefix}${target}${suffix}`;
         delete el.dataset.rafId;
       }
     };

@@ -62,18 +62,9 @@ __webpack_require__.r(__webpack_exports__);
 const TAB_GROUP_BLOCK = 'core/group';
 const TAB_HEADING_BLOCK = 'core/heading';
 const PATTERN_BLOCK = 'foxtrot/section-pattern-10';
-
-/**
- * Configuration for the locked heading.
- * Prevents removal and movement while allowing content editing.
- */
-const HEADING_LOCK_CONFIG = {
-  remove: true,
-  move: true
-};
 const HEADING_CONFIG = {
-  level: 3,
-  levelOptions: [3],
+  level: 5,
+  levelOptions: [5],
   // Restricts the toolbar to only show H3
   placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Tab Title...', 'foxtrot'),
   className: 'tab-panel-heading u-hide-frontend',

@@ -50,7 +50,7 @@
   flex-direction: column;
   gap: 30px;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1025px) {
   .form-block__inner > .wp-block-columns {
     flex-direction: row;
     align-items: stretch;
@@ -60,7 +60,7 @@
 .form-block__inner > .wp-block-columns > .wp-block-column {
   width: 100%;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1025px) {
   .form-block__inner > .wp-block-columns > .wp-block-column {
     width: 50%;
   }

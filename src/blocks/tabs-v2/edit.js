@@ -12,19 +12,9 @@ import blockPreviewImage from './assets/preview.jpg';
 const TAB_GROUP_BLOCK = 'core/group';
 const TAB_HEADING_BLOCK = 'core/heading';
 const PATTERN_BLOCK = 'foxtrot/section-pattern-10';
-
-/**
- * Configuration for the locked heading.
- * Prevents removal and movement while allowing content editing.
- */
-const HEADING_LOCK_CONFIG = {
-    remove: true,
-    move: true,
-};
-
 const HEADING_CONFIG = {
-    level: 3,
-    levelOptions: [3], // Restricts the toolbar to only show H3
+    level: 5,
+    levelOptions: [5], // Restricts the toolbar to only show H3
     placeholder: __('Tab Title...', 'foxtrot'),
     className: 'tab-panel-heading u-hide-frontend',
     lock: {
