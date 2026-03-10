@@ -220,10 +220,12 @@ $icon_next = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" vie
 $wrapper_attrs = get_block_wrapper_attributes([
     'class' => 'foxtrot-block team-carousel-block',
     'data-swiper-config' => esc_attr(json_encode($config))
-]);
+], $attributes);
+
+$anchor = ! empty( $attributes['anchor'] ) ? 'id="' . esc_attr( $attributes['anchor'] ) . '"' : '';
 ?>
 
-<div <?php echo $wrapper_attrs; ?>>
+<div <?php echo $anchor . ' ' . $wrapper_attrs; ?>>
     <div class="team-carousel-block__inner">
 
         <!-- Top -->

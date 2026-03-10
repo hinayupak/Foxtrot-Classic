@@ -11,7 +11,8 @@
   "supports": {
     "html": false,
     "spacing": { "margin": true, "padding": true },
-    "background": { "backgroundImage": true }
+    "background": { "backgroundImage": true },
+    "anchor": true
   },
   "attributes": {
     "heading": { "type": "string", "default": "Our Team" },
@@ -51,6 +52,10 @@
           "padding": { "top": "120px", "bottom": "120px", "left": "0px", "right": "0px" }
         }
       }
+    },
+
+    "anchor": {
+      "type": "string"
     }
   },
   "example": {

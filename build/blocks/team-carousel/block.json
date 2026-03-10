@@ -16,7 +16,8 @@
     },
     "background": {
       "backgroundImage": true
-    }
+    },
+    "anchor": true
   },
   "attributes": {
     "heading": {
@@ -121,6 +122,9 @@
           }
         }
       }
+    },
+    "anchor": {
+      "type": "string"
     }
   },
   "example": {
