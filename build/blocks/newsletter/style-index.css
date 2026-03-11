@@ -34,7 +34,7 @@
 }
 .newsletter-block .newsletter-block__inner {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
@@ -66,11 +66,11 @@
   flex-direction: column;
   justify-content: center;
   width: 100%;
-  padding: 50px 24px;
+  padding: 120px 20px;
 }
 @media (min-width: 640px) {
   .newsletter-block .col-content {
-    padding: 50px 44px;
+    padding: 120px 44px;
   }
 }
 @media (min-width: 1024px) {

@@ -63,10 +63,21 @@
   gap: 15px;
   margin-bottom: 0;
 }
+@media (max-width: 768px) {
+  .section-pattern-3-block .row-bottom .row-bottom-inner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 .section-pattern-3-block .row-bottom .row-bottom-inner .wp-block-column {
   display: flex;
   flex-direction: column;
   gap: 30px;
+}
+@media (max-width: 640px) {
+  .section-pattern-3-block .wp-block-list {
+    font-size: 16px;
+  }
 }
 .section-pattern-3-block:not(.list-icon-default):not(.list-icon-custom) ul, .section-pattern-3-block:not(.list-icon-default):not(.list-icon-custom) ol {
   list-style-type: var(--list-style-type, disc) !important;

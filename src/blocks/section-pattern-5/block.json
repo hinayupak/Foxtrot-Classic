@@ -17,6 +17,7 @@
     }
   },
   "attributes": {
+    "openOnHover": { "type": "boolean", "default": false },
     "heading": { "type": "string", "default": "FAQs" },
     "longText": { "type": "string", "default": "" },
     "btnText": { "type": "string", "default": "" },

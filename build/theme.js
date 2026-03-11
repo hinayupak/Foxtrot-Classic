@@ -184,7 +184,7 @@ class CounterAnimation {
   constructor(options = {}) {
     this.groupSelector = options.groupSelector || '.animation-group-counter';
     this.itemSelector = options.itemSelector || '.animation-counter';
-    this.thresholdTrigger = 0.8; // Start animation when 80% visible
+    this.thresholdTrigger = 0.2; // 0.8 Start animation when 80% visible
     this.thresholdReset = 0.1; // Reset when only 10% remains visible
 
     this.bufferTime = 300; // Delay between sequential items

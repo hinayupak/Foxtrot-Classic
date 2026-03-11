@@ -139,7 +139,7 @@ class FoxtrotCounter {
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
     new FoxtrotCounter({
-        thresholdTrigger: 0.8, // Start when 80% visible
+        thresholdTrigger: 0.2, // 0.8 Start when 80% visible
         thresholdReset: 0.1,   // Reset when only 10% visible
         bufferTime: 300,       // 0.3s between numbers
         duration: 1500         // 1.5s total duration per number

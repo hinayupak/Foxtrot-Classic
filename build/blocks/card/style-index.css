@@ -26,12 +26,17 @@
 .card-block {
   position: relative;
   overflow: hidden;
-  min-height: 434px;
+  min-height: 390px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   color: var(--wp--preset--color--dirty-white);
   text-decoration: none;
+}
+@media (min-width: 640px) {
+  .card-block {
+    min-height: 434px;
+  }
 }
 .card-block * {
   transition-property: all;

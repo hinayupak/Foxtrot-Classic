@@ -203,6 +203,9 @@
     padding: 24px;
   }
 }
+.section-pattern-4-block .foxtrot-accordion-group .wp-block-details[open] *, .section-pattern-4-block .foxtrot-accordion-group .wp-block-details:hover * {
+  height: auto;
+}
 .section-pattern-4-block .foxtrot-accordion-group .wp-block-details:first-child summary {
   padding-top: 0;
 }

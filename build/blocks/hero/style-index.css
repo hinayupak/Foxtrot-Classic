@@ -143,11 +143,12 @@
 .hero-block__buttons {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 @media (min-width: 640px) {
   .hero-block__buttons {
     flex-direction: row;
+    gap: 20px;
   }
 }
 .hero-block__description {

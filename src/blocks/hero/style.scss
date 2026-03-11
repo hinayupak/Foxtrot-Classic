@@ -138,10 +138,11 @@
     &__buttons {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 16px;
 
         @include respond-to(sm) {
             flex-direction: row;
+            gap: 20px;
         }
     }
 

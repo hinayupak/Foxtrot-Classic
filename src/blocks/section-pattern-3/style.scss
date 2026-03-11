@@ -41,11 +41,22 @@
             gap: 15px;
             margin-bottom: 0;
 
+            @include respond-to(max, md) { 
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
             .wp-block-column {
                 display: flex;
                 flex-direction: column;
                 gap: 30px;
             }
+        }
+    }
+
+    .wp-block-list {
+        @include respond-to(max, sm) { 
+            font-size: 16px;
         }
     }
 

@@ -63,15 +63,24 @@
                         font-family: $font-heading;
                         font-size: 30px;
                         font-weight: 400;
-                        line-height: 110%;
+                        line-height: 120%;
                         letter-spacing: -1.6px;
 
                         @include respond-to(md) {
+                            line-height: 150%;
                             font-size: 35px;
                         }
 
                         @include respond-to(xl) {
                             font-size: 40px;
+                        }
+
+                        p {
+                            line-height: 120%;
+
+                            @include respond-to(sm) {
+                                line-height: 150%;
+                            }
                         }
                     }
 

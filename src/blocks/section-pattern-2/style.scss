@@ -40,6 +40,13 @@
 
                 .wp-block-image {
                     margin-bottom: 18px;
+
+                    img {
+                        @include respond-to(max, sm) { 
+                            max-height: 40px;
+                        }
+                    }
+                    
                 }
 
                 .wp-block-heading {

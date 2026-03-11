@@ -709,11 +709,11 @@ button.swiper-pagination-bullet {
   font-family: var(--wp--preset--font-family--albert-sans);
   font-size: 16px;
   letter-spacing: -0.88px;
+  max-height: 260px;
+  overflow: auto;
 }
 @media (min-width: 768px) {
   .testimonial-carousel-block .testimonial-card .content {
-    max-height: 260px;
-    overflow: auto;
     font-size: 22px;
   }
 }

@@ -20,6 +20,10 @@
     }
   },
   "attributes": {
+    "openOnHover": {
+      "type": "boolean",
+      "default": false
+    },
     "heading": {
       "type": "string",
       "default": "FAQs"

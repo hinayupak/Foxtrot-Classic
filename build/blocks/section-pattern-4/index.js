@@ -18,7 +18,7 @@ module.exports = __webpack_require__.p + "images/preview.825617a5.jpg";
   \*************************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/section-pattern-4","version":"1.2.0","title":"Section Pattern 4","category":"foxtrot","icon":"grid-view","description":"2 column, heading, subheading, button, accordion.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true}},"attributes":{"heading":{"type":"string","default":"What’s Getting in Your Way?"},"longText":{"type":"string","default":"Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. Mi ut vel morbi nisl. Gravida vitae neque et in."},"btnText":{"type":"string","default":"Explore Our Solutions"},"btnUrl":{"type":"string","default":"#"},"btnNewTab":{"type":"boolean","default":false},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}}}},"isPreview":{"type":"boolean","default":false}},"example":{"attributes":{"isPreview":true},"viewportWidth":400},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/section-pattern-4","version":"1.2.0","title":"Section Pattern 4","category":"foxtrot","icon":"grid-view","description":"2 column, heading, subheading, button, accordion.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true}},"attributes":{"openOnHover":{"type":"boolean","default":false},"heading":{"type":"string","default":"What’s Getting in Your Way?"},"longText":{"type":"string","default":"Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. Mi ut vel morbi nisl. Gravida vitae neque et in."},"btnText":{"type":"string","default":"Explore Our Solutions"},"btnUrl":{"type":"string","default":"#"},"btnNewTab":{"type":"boolean","default":false},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}}}},"isPreview":{"type":"boolean","default":false}},"example":{"attributes":{"isPreview":true},"viewportWidth":400},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
 
 /***/ }),
 
@@ -51,6 +51,7 @@ function Edit({
   setAttributes
 }) {
   const {
+    openOnHover,
     heading,
     longText,
     btnText,
@@ -92,8 +93,15 @@ function Edit({
     className: 'foxtrot-block section-pattern-4-block'
   });
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Button Settings', 'foxtrot')
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Section 4 Settings', 'foxtrot')
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+    label: "Open accordion on hover",
+    help: "Only applies on screens 769px and above",
+    checked: attributes.openOnHover,
+    onChange: value => setAttributes({
+      openOnHover: value
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Button URL', 'foxtrot'),
     value: btnUrl,
     onChange: value => setAttributes({

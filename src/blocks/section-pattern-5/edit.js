@@ -9,7 +9,7 @@ import { PanelBody, ToggleControl, TextControl } from '@wordpress/components';
 import blockPreviewImage from './assets/preview.jpg'; 
 
 export default function Edit({ attributes, setAttributes }) {
-    const { heading, longText, btnText, btnUrl, btnNewTab, isPreview } = attributes;
+    const { openOnHover, heading, longText, btnText, btnUrl, btnNewTab, isPreview } = attributes;
 
     if ( isPreview ) {
         return (
@@ -40,7 +40,13 @@ export default function Edit({ attributes, setAttributes }) {
     return (
         <>
             <InspectorControls>
-                <PanelBody title={__('Button Settings', 'foxtrot')}>
+                <PanelBody title={__('Section 5 Settings', 'foxtrot')}>
+                    <ToggleControl
+                        label="Open accordion on hover"
+                        help="Only applies on screens 769px and above"
+                        checked={attributes.openOnHover}
+                        onChange={(value) => setAttributes({ openOnHover: value })}
+                    />
                     <TextControl
                         label={__('Button URL', 'foxtrot')}
                         value={btnUrl}
