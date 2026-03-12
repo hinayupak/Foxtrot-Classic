@@ -56,4 +56,32 @@ function disable_gutenberg_editor( $current_status, $post_type ) {
 
     return $current_status; // default for other post types
 }
-add_filter( 'use_block_editor_for_post_type', 'disable_gutenberg_editor', 10, 2 );
+// add_filter( 'use_block_editor_for_post_type', 'disable_gutenberg_editor', 10, 2 );
+
+
+/**
+ * Helper to get ACF field value or label if choices exist
+ */
+function get_acf_field_text( $field_name, $return_label = false, $post_id = null ) {
+    $field = get_field_object( $field_name, $post_id );
+
+    if ( ! $field ) {
+        return null; // Field not found
+    }
+
+    if ( $return_label ) {
+        return $field['label']; // Return field label
+    }
+
+    // For fields with choices (select, radio, checkbox), return readable text
+    if ( ! empty( $field['choices'] ) ) {
+        $value = $field['value'];
+        if ( is_array( $value ) ) {
+            return array_map( fn( $v ) => $field['choices'][ $v ] ?? $v, $value );
+        }
+        return $field['choices'][ $value ] ?? $value;
+    }
+
+    // For normal text/number fields, return the value
+    return $field['value'];
+}

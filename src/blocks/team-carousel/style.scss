@@ -16,7 +16,7 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 30px;
+        gap: 20px;
 
         @include respond-to(lg) {
             gap: 40px;
@@ -78,6 +78,11 @@
         display: flex;
         flex-direction: column;
         padding: 0 20px;
+        gap: 16px;
+
+        @include respond-to(sm) {
+            gap: 20px;
+        }
 
         @include respond-to(md) {
             display: none;
@@ -214,6 +219,23 @@
                 z-index: 3;
                 padding: 16px 20px;
 
+                .socials {
+                    display: flex;
+                    gap: 8px;
+                    margin-top: 10px;
+
+                    a {
+                        text-decoration: none;
+
+                        &:hover {
+                            svg {
+                                path {
+                                    fill: $yellow;
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -298,15 +320,17 @@
         }
 
         &:hover {
-            .static {
-                display: none;
-            }
+            &:not(.disable-card-hover) {
+                .static {
+                    display: none;
+                }
 
-            .hovered {
-                opacity: 1;
-                position: relative;
-                transform: translateX(0);
-                z-index: 5;
+                .hovered {
+                    opacity: 1;
+                    position: relative;
+                    transform: translateX(0);
+                    z-index: 5;
+                }
             }
         }
     }

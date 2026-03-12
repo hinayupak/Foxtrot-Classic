@@ -33,6 +33,9 @@ $loop            = $attributes['loop'] ?? false;
 $show_nav        = $attributes['showNavigation'] ?? true;
 $show_dots       = $attributes['showPagination'] ?? true;
 
+// Behavior
+$disable_card_hover  = !empty($attributes['disableCardHover']);
+
 // 2. Build Query Arguments
 $args = [
     'post_type'      => 'team-members',
@@ -84,13 +87,19 @@ if (!function_exists('render_svg_stars')) {
 
 // Team Card template
 if ( ! function_exists( 'render_team_card_template' ) ) {
-    function render_team_card_template() {
+    function render_team_card_template($disable_card_hover = false) {
         $position = get_field('position');
         $linkedin = get_field('socials')['linkedin'] ?? '';
         $facebook = get_field('socials')['facebook'] ?? '';
-        $img_url  = get_the_post_thumbnail_url(get_the_ID(), 'small');
+        $img_url  = get_the_post_thumbnail_url(get_the_ID(), 'large');
+
+        // Add class to conditionally disable hover
+        $card_classes = ['team-card'];
+        if ($disable_card_hover) {
+            $card_classes[] = 'disable-card-hover';
+        }
         ?>
-        <div class="team-card">
+        <div class="<?php echo esc_attr(implode(' ', $card_classes)); ?>">
 
             <div class="static">
                 <div class="featured-image">
@@ -111,6 +120,27 @@ if ( ! function_exists( 'render_team_card_template' ) ) {
                     <?php if ($position) : ?>
                         <div class="position">
                             <?php echo esc_html($position); ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <!-- socials -->
+                    <?php if ($linkedin || $facebook) : ?>
+                        <div class="socials">
+                            <?php if ($linkedin) : ?>
+                                <a href="<?php echo esc_html($linkedin); ?>" target="_blank" rel="nofollow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+                                        <path d="M4.22222 2.11111C4.22222 3.23211 3.47278 4.19689 2.11006 4.19689C0.827556 4.19689 0 3.287 0 2.166C0 1.01544 0.802222 0 2.11111 0C3.42 0 4.19689 0.960556 4.22222 2.11111ZM0 19V5.27778H4.22222V19H0ZM6.33333 9.96867C6.33333 8.33783 6.2795 6.97511 6.22567 5.79817H10.0193L10.2072 7.61689H10.2874C10.8216 6.76083 12.1304 5.50578 14.3218 5.50578C16.9944 5.50578 19 7.29494 19 11.1446V19H14.7778V11.7578C14.7778 10.0753 14.1371 8.79172 12.6667 8.79172C11.5457 8.79172 10.9841 9.6995 10.6896 10.4479C10.5819 10.716 10.5556 11.0897 10.5556 11.4644V19H6.33333V9.96867Z" fill="#fff"/>
+                                    </svg>
+                                </a>
+                            <?php endif; ?>
+
+                            <?php if ($facebook) : ?>
+                                <a href="<?php echo esc_html($facebook); ?>" target="_blank" rel="nofollow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18" fill="none">
+                                        <path d="M7.21675 0C6.00825 0 4.84925 0.4806 3.99471 1.33607C3.14017 2.19155 2.6601 3.35182 2.6601 4.56164V7.10137H0.221675C0.0995073 7.10137 0 7.2 0 7.32329V10.6767C0 10.799 0.0985221 10.8986 0.221675 10.8986H2.6601V17.7781C2.6601 17.9004 2.75862 18 2.88177 18H6.23153C6.35369 18 6.4532 17.9014 6.4532 17.7781V10.8986H8.9133C9.01478 10.8986 9.10345 10.8296 9.12808 10.731L9.96552 7.37753C9.97376 7.34481 9.97443 7.31064 9.9675 7.27761C9.96056 7.24459 9.94619 7.21358 9.92548 7.18696C9.90477 7.16033 9.87827 7.13878 9.84799 7.12395C9.81771 7.10912 9.78445 7.1014 9.75074 7.10137H6.4532V4.56164C6.4532 4.46126 6.47295 4.36187 6.51132 4.26913C6.5497 4.17639 6.60594 4.09212 6.67684 4.02114C6.74774 3.95016 6.83191 3.89386 6.92455 3.85545C7.01719 3.81703 7.11648 3.79726 7.21675 3.79726H9.77832C9.90049 3.79726 10 3.69863 10 3.57534V0.221918C10 0.0996163 9.90148 0 9.77832 0H7.21675Z" fill="#fff"/>
+                                    </svg>
+                                </a>
+                            <?php endif; ?>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -172,7 +202,7 @@ if ( $is_editor_mode ) {
         echo '<div class="editor-team-grid" style="display: grid; grid-template-columns: repeat(' . esc_attr($cols) . ', 1fr); gap: ' . esc_attr($space_between) . 'px;">';
         while ( $query->have_posts() ) {
             $query->the_post();
-            render_team_card_template(); 
+            render_team_card_template($disable_card_hover); 
         }
         echo '</div>';
         
@@ -275,7 +305,7 @@ $anchor = ! empty( $attributes['anchor'] ) ? 'id="' . esc_attr( $attributes['anc
                     <div class="swiper-wrapper">
                         <?php while ($query->have_posts()) : $query->the_post(); ?>
                             <div class="swiper-slide">
-                                <?php render_team_card_template(); ?>
+                                <?php render_team_card_template($disable_card_hover); ?>
                             </div>
                         <?php endwhile; wp_reset_postdata(); ?>
                     </div>

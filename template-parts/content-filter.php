@@ -1,6 +1,8 @@
 <?php
+    $uncategorized = get_category_by_slug('uncategorized');
     $categories = get_categories([
         'hide_empty' => true,
+        'exclude'    => $uncategorized ? $uncategorized->term_id : '',
     ]);
 
     if ( ! empty( $categories ) ) :

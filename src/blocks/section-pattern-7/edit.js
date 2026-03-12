@@ -1,12 +1,12 @@
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, InnerBlocks, store as blockEditorStore } from '@wordpress/block-editor';
+import { useBlockProps, InnerBlocks, InspectorControls, store as blockEditorStore } from '@wordpress/block-editor';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { createBlock, cloneBlock } from '@wordpress/blocks';
-import { Button } from '@wordpress/components';
+import { Button, PanelBody, ToggleControl } from '@wordpress/components';
 import blockPreviewImage from './assets/preview.jpg';
 
-export default function Edit( { attributes, clientId } ) {
-	const { isPreview } = attributes;
+export default function Edit( { attributes, clientId, setAttributes } ) {
+	const { isReversed, isPreview } = attributes;
 
 	// 1. DYNAMICALLY FIND THE ACCORDION
 	const { accordionClientId, lastAccordionItem, totalItems } = useSelect(
@@ -55,7 +55,7 @@ export default function Edit( { attributes, clientId } ) {
 	}
 
 	const blockProps = useBlockProps( {
-		className: 'foxtrot-block section-pattern-6-block',
+		className: `foxtrot-block section-pattern-6-block ${isReversed ? 'is-reversed' : ''}`,
 	} );
 
 	const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="13" viewBox="0 0 18 13" fill="none"><path d="M1 6.5H16" stroke="#222" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M12.3506 2L16.8506 6.5L12.3506 11" stroke="#222" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
@@ -67,9 +67,13 @@ export default function Edit( { attributes, clientId } ) {
 				templateLock: false, 
 			},
 			[
-				['core/column', { templateLock: false }, [
+				['core/column', {
+                    templateLock: false,
+                    className: 'media-column'
+                }, [
                     ['core/image', {}],
-                    [ 'core/buttons', { className: 'visible-desktop' }, [
+                    // [ 'core/buttons', { className: 'visible-desktop' }, [
+                    [ 'core/buttons', { }, [
                         [ 'core/button', { text: 'Book a consultation', className: 'is-style-fill' } ],
                         [ 'core/button',
                             {
@@ -119,38 +123,52 @@ export default function Edit( { attributes, clientId } ) {
                         ],
                     ],
 					// Mobile buttons
-                    [ 'core/buttons', { className: 'visible-mobile' }, [
-                        [ 'core/button', { text: 'Book a consultation', className: 'is-style-fill' } ],
-                        [ 'core/button',
-                            {
-                                text: 'Our work' + arrowIcon,
-                                className: 'is-style-outline',
-                                style: { color: { text: '#222' } },
-                            },
-                        ],
-                    ], ],
+                    // [ 'core/buttons', { className: 'visible-mobile' }, [
+                    //     [ 'core/button', { text: 'Book a consultation', className: 'is-style-fill' } ],
+                    //     [ 'core/button',
+                    //         {
+                    //             text: 'Our work' + arrowIcon,
+                    //             className: 'is-style-outline',
+                    //             style: { color: { text: '#222' } },
+                    //         },
+                    //     ],
+                    // ], ],
                 ], ],
 			],
 		],
 	];
 
 	return (
-		<div { ...blockProps }>
-			<div className="section-pattern-7-block__inner">
-				<InnerBlocks
-                    template={ TEMPLATE }
-                    renderAppender={() => (
-                        <div style={{ padding: '10px', border: '1px dashed #ccc', textAlign: 'center', borderRadius: '4px', color: '#666', background: '#f9f9f9', marginTop: '20px' }}>
-                            <Button 
-                                variant="link" 
-                                onClick={duplicateLastAccordionItem}
-                            >
-                                {__('Add Accordion Item', 'foxtrot')}
-                            </Button>
-                        </div>
-                    )}
-                />
-			</div>
-		</div>
+        <>
+            <InspectorControls>
+                <PanelBody title={__('Layout Settings', 'foxtrot')}>
+                    <ToggleControl
+                        label={__('Reverse Layout', 'foxtrot')}
+                        help={isReversed ? __('Image on right.', 'foxtrot') : __('Image on left.', 'foxtrot')}
+                        checked={!!isReversed}
+                        onChange={(value) => setAttributes({ isReversed: value })}
+                        __nextHasNoMarginBottom
+                    />
+                </PanelBody>
+            </InspectorControls>
+
+            <div { ...blockProps }>
+                <div className="section-pattern-7-block__inner">
+                    <InnerBlocks
+                        template={ TEMPLATE }
+                        renderAppender={() => (
+                            <div style={{ padding: '10px', border: '1px dashed #ccc', textAlign: 'center', borderRadius: '4px', color: '#666', background: '#f9f9f9', marginTop: '20px' }}>
+                                <Button 
+                                    variant="link" 
+                                    onClick={duplicateLastAccordionItem}
+                                >
+                                    {__('Add Accordion Item', 'foxtrot')}
+                                </Button>
+                            </div>
+                        )}
+                    />
+                </div>
+            </div>
+        </>
 	);
 }

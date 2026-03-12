@@ -18,6 +18,7 @@
   },
   "attributes": {
     "openOnHover": { "type": "boolean", "default": false },
+    "accordionRedirectUrl": { "type": "string", "default": "" },
     "heading": { "type": "string", "default": "What’s Getting in Your Way?" },
     "longText": { "type": "string", "default": "Lorem ipsum dolor sit amet consectetur. Tempor adipiscing id hac leo sed facilisis neque netus. Mi ut vel morbi nisl. Gravida vitae neque et in." },
     "btnText": { "type": "string", "default": "Explore Our Solutions" },

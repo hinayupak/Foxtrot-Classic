@@ -2,9 +2,18 @@
 /**
  * Section Pattern 7 Block
  */
+$is_reversed = $attributes['isReversed'] ?? false;
+
+// Classes array
+$classes = [ 'foxtrot-block section-pattern-7-block' ];
+
+// If reversed layout class
+if ( $is_reversed ) {
+    $classes[] = 'is-reversed';
+}
 
 $wrapper_attributes = get_block_wrapper_attributes( [
-    'class' => 'foxtrot-block section-pattern-7-block',
+    'class' => implode( ' ', $classes ),
 ] );
 ?>
 

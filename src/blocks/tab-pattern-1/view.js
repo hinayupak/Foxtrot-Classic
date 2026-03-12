@@ -1,42 +1,43 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Select the main block container
-    const blocks = document.querySelectorAll('.tab-pattern-1-block');
+/**
+ * Tab Pattern 1
+ */
 
-    blocks.forEach(block => {
-        // 2. Select internal elements based on the classes used in render.php
+document.addEventListener('DOMContentLoaded', () => {
+    const tabBlocks = document.querySelectorAll('.tab-pattern-1-block');
+
+    // Settings: Easily adjustable defaults
+    const tabSettings = {
+        animationReset: true,    // Reset CSS animation on tab switch
+        activeClass: 'active',   // Class added to active button/pane
+    };
+
+    tabBlocks.forEach(block => {
+        // Grab navigation buttons and content panes within this block
         const navButtons = block.querySelectorAll('.tabs-navigation .tab-btn');
-        // We target the panes inside the content wrapper to be safe
-        const tabPanes = block.querySelectorAll('.foxtrot-tab-content .foxtrot-tab-pane');
+        const tabPanes  = block.querySelectorAll('.foxtrot-tab-content .foxtrot-tab-pane');
+
+        if (!navButtons.length || !tabPanes.length) return; // Fail-safe
 
         // Function to switch tabs
         const switchTab = (index) => {
-            // A. Update Buttons: Toggle 'active' class
             navButtons.forEach((btn, i) => {
-                // Toggle class on the button
-                if (i === index) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
+                btn.classList.toggle(tabSettings.activeClass, i === index);
             });
 
-            // B. Update Panes: Toggle 'active' class for visibility/animation
             tabPanes.forEach((pane, i) => {
-                if (i === index) {
-                    pane.classList.add('active');
-                    // Reset animation to ensure it plays every time
+                const isActive = i === index;
+                pane.classList.toggle(tabSettings.activeClass, isActive);
+
+                // Optionally reset CSS animations
+                if (tabSettings.animationReset && isActive) {
                     pane.style.animation = 'none';
-                    // Trigger reflow
-                    pane.offsetHeight; 
-                    // Re-apply animation
-                    pane.style.animation = ''; 
-                } else {
-                    pane.classList.remove('active');
+                    void pane.offsetHeight; // Trigger reflow
+                    pane.style.animation = '';
                 }
             });
         };
 
-        // Add Click Listeners
+        // Add click listeners to buttons
         navButtons.forEach((btn, index) => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -44,41 +45,35 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // Initialize First Tab if content exists
-        if (tabPanes.length > 0) {
-            switchTab(0);
-        }
+        // Initialize first tab
+        switchTab(0);
     });
 
+
     /**
+     * ===============================================================
      * SCROLL OPACITY ANIMATION
+     * Applies 'is-in-view' class to items when visible
+     * ===============================================================
      */
+
     const opacityContainers = document.querySelectorAll('.scroll-opacity-animation');
 
     if (opacityContainers.length > 0) {
-        
         const observerOptions = {
-            root: null, // Use the viewport
-            // -15% from top: Item fades OUT when it gets near the top
-            // -55% from bottom: Item fades IN when it gets near the bottom
-            rootMargin: '-15% 0px -55% 0px', 
-            threshold: 0.1
+            root: null,                         // Use viewport as root
+            rootMargin: '-15% 0px -18% 0px',    // Adjust fade-in/out trigger
+            threshold: 0.1,                     // Trigger when 10% visible
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                // If element is in the "Focus Area"
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-in-view');
-                } else {
-                    // If element leaves the area (scrolling up OR down)
-                    entry.target.classList.remove('is-in-view');
-                }
+                entry.target.classList.toggle('is-in-view', entry.isIntersecting);
             });
         }, observerOptions);
 
+        // Observe only the intended content items inside each container
         opacityContainers.forEach(container => {
-            // Select only the items inside the container
             const items = container.querySelectorAll('.foxtrot-content-item');
             items.forEach(item => observer.observe(item));
         });

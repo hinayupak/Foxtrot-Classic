@@ -1,6 +1,13 @@
 .btn-container {
     @include respond-to(max, sm) {
+        gap: 16px !important;
         width: 100%;
+    }
+}
+
+.wp-block-buttons {
+    @include respond-to(max, sm) {
+        gap: 16px !important;
     }
 }
 

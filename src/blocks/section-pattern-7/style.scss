@@ -17,7 +17,7 @@
         }
 
         .wp-block-columns {
-            flex-direction: column;
+            flex-direction: column-reverse;
             justify-content: space-between;
             gap: 30px;
             width: 100%;
@@ -69,10 +69,33 @@
                     width: 55%;
                 }
             }
+
+            .wp-block-column {
+                &.media-column {
+                    justify-content: space-between;
+
+                    @include respond-to(lg) {
+                        gap: 80px;
+                    }
+                }
+            }
+        }
+    }
+
+    &.is-reversed {
+        .section-pattern-7-block__inner {
+            > .wp-block-columns {
+                flex-direction: column-reverse;
+
+                @include respond-to(lg) {
+                    flex-direction: row-reverse;
+                }
+            }
         }
     }
 
     .wp-block-buttons {
+        margin-block-start: 0 !important;
         width: 100%;
     }
 
@@ -176,6 +199,18 @@
         .visible-mobile {
             display: flex;
             opacity: 0.5;
+        }
+    }
+
+    .is-reversed {
+        .section-pattern-7-block__inner {
+            > .block-editor-inner-blocks {
+                > .block-editor-block-list__layout {
+                    > .block-editor-block-list__block {
+                        flex-direction: row-reverse;
+                    }
+                }
+            }
         }
     }
 }

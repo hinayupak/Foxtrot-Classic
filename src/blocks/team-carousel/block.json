@@ -41,6 +41,7 @@
     "speed": { "type": "number", "default": 400 },
     "showNavigation": { "type": "boolean", "default": true },
     "showPagination": { "type": "boolean", "default": true },
+    "disableCardHover": { "type": "boolean", "default": false },
     
     "isEditorPreview": { "type": "boolean", "default": false },
     "isPreview": { "type": "boolean", "default": false },

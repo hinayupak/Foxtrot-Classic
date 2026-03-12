@@ -16,7 +16,7 @@ export default function Edit({ attributes, setAttributes }) {
         btnSecondaryText, btnSecondaryUrl, btnSecondaryNewTab,
         postsToShow, orderBy, order, selectedCategories, excludePosts,
         slidesPerView, autoplay, autoplayDelay, speed, showNavigation, showPagination,
-        loop, isPreview
+        loop, disableCardHover, isPreview
     } = attributes;
 
     const blockProps = useBlockProps({ className: 'foxtrot-block team-carousel-block' });
@@ -182,6 +182,7 @@ export default function Edit({ attributes, setAttributes }) {
                     {autoplay && <RangeControl label="Delay (ms)" value={autoplayDelay} onChange={(v) => setAttributes({ autoplayDelay: v })} min={1000} max={10000} step={500} />}
                     <ToggleControl label="Show Arrows" checked={showNavigation} onChange={(v) => setAttributes({ showNavigation: v })} __nextHasNoMarginBottom />
                     <ToggleControl label="Show Dots" checked={showPagination} onChange={(v) => setAttributes({ showPagination: v })} __nextHasNoMarginBottom />
+                    <ToggleControl label="Disable Card Hover" checked={disableCardHover} onChange={(v) => setAttributes({ disableCardHover: v })} __nextHasNoMarginBottom />
                 </PanelBody>
             </InspectorControls>
 

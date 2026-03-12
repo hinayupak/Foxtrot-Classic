@@ -1,0 +1,156 @@
+/*!***************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/banner-pattern-3/style.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************************************/
+@keyframes fade-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@view-transition {
+  navigation: auto;
+  ::view-transition-group(h1, h2, h3, h4, h5, h6) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+    animation-name: fade-slide;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+}
+.banner-pattern-3-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 24px;
+  min-height: var(--banner-pattern-3-block-min-height);
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: center center;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+.banner-pattern-3-block::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(34, 34, 34, 0.6);
+  z-index: 1;
+}
+.banner-pattern-3-block * {
+  transition-property: all;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  transition-delay: 0s;
+  margin-block-start: 0 !important;
+  margin-block-end: 0;
+}
+.banner-pattern-3-block:not(.alignfull) {
+  max-width: 100%;
+}
+@media (min-width: 1600px) {
+  .banner-pattern-3-block:not(.alignfull) {
+    max-width: var(--wp--style--global--content-size);
+  }
+}
+.banner-pattern-3-block__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 20px;
+  z-index: 2;
+}
+@media (min-width: 1440px) {
+  .banner-pattern-3-block__inner {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+@media (min-width: 768px) {
+  .banner-pattern-3-block__inner {
+    gap: 24px;
+  }
+}
+.banner-pattern-3-block .row-top {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .banner-pattern-3-block .row-top {
+    gap: 24px;
+  }
+}
+.banner-pattern-3-block .row-bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+@media (min-width: 1024px) {
+  .banner-pattern-3-block .row-bottom {
+    flex-direction: row;
+    gap: 40px;
+  }
+}
+@media (min-width: 1440px) {
+  .banner-pattern-3-block .row-bottom {
+    gap: 95px;
+  }
+}
+.banner-pattern-3-block .row-bottom .wp-block-column {
+  display: flex;
+  flex-direction: column;
+}
+.banner-pattern-3-block .row-bottom .wp-block-column.col-right {
+  min-width: 100%;
+}
+@media (min-width: 768px) {
+  .banner-pattern-3-block .row-bottom .wp-block-column.col-right {
+    min-width: auto;
+  }
+}
+.banner-pattern-3-block .row-bottom .btn-container {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .banner-pattern-3-block .row-bottom .btn-container {
+    min-width: -moz-fit-content;
+    min-width: fit-content;
+  }
+}
+@media (min-width: 640px) {
+  .banner-pattern-3-block .row-bottom .btn-container {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+}
+.banner-pattern-3-block .row-bottom .btn-container .wp-block-button {
+  white-space: nowrap;
+}
+.banner-pattern-3-block .subheading {
+  letter-spacing: -0.96px;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .banner-pattern-3-block .subheading {
+    font-size: 32px;
+  }
+}
+
+.editor-styles-wrapper .banner-pattern-3-block .wp-block-button__link {
+  white-space: nowrap !important;
+}
+
+/*# sourceMappingURL=style-index.css.map*/

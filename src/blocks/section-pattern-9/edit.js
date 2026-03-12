@@ -30,23 +30,20 @@ export default function Edit( { attributes, clientId } ) {
         className: 'foxtrot-block section-pattern-9-block',
     } );
 
-    // This handles the "Add Row" logic
+    // This handles the "Add Text Group" logic
     const addRow = () => {
         if ( ! leftColumnId ) return;
 
         // Define the blocks to be inserted
         const blocksToInsert = [
-            createBlock( 'core/separator', { className: 'is-style-wide' } ),
-            createBlock( 'core/columns', {}, [
-                createBlock( 'core/column', {}, [
-                    createBlock( 'core/heading', { level: 3, content: '50+' } ),
-                    createBlock( 'core/paragraph', { content: 'Team members' } )
-                ] ),
-                createBlock( 'core/column', {}, [
-                    createBlock( 'core/heading', { level: 3, content: '5k+' } ),
-                    createBlock( 'core/paragraph', { content: 'Customers' } )
-                ] )
-            ] )
+            createBlock(
+                'core/group',
+                { className: 'stats-group' },
+                [
+                    createBlock('core/heading', { level: 3, content: '8888', className: 'animation-counter' }),
+                    createBlock('core/paragraph', { content: 'Lucky' })
+                ]
+            )
         ];
 
         // Insert blocks at the end of the left column
@@ -57,26 +54,17 @@ export default function Edit( { attributes, clientId } ) {
         ['core/columns', { templateLock: false, },
             [
                 ['core/column', { templateLock: false, className: 'col-left animation-group-counter' }, [
-                    ['core/columns', {}, [
-                        ['core/column', {}, [
-                            ['core/heading', { level: 3, content: '2013', className: 'animation-counter' }],
-                            ['core/paragraph', { content: 'Founded' }]
-                        ]],
-                        ['core/column', {}, [
-                            ['core/heading', { level: 3, content: '$20m', className: 'animation-counter' }],
-                            ['core/paragraph', { content: 'Product sales' }]
-                        ]]
+                    ['core/group', { className: 'stats-group' }, [
+                        ['core/heading', { level: 3, content: '2013', className: 'animation-counter' }],
+                        ['core/paragraph', { content: 'Founded' }]
                     ]],
-                    ['core/separator', { className: 'is-style-wide' }],
-                    ['core/columns', {}, [
-                        ['core/column', {}, [
-                            ['core/heading', { level: 3, content: '50+', className: 'animation-counter' }],
-                            ['core/paragraph', { content: 'Team members' }]
-                        ]],
-                        ['core/column', {}, [
-                            ['core/heading', { level: 3, content: '5k+', className: 'animation-counter' }],
-                            ['core/paragraph', { content: 'Customers' }]
-                        ]]
+                    ['core/group', { className: 'stats-group' }, [
+                        ['core/heading', { level: 3, content: '5k+', className: 'animation-counter' }],
+                        ['core/paragraph', { content: 'Customers' }]
+                    ]],
+                    ['core/group', { className: 'stats-group' }, [
+                        ['core/heading', { level: 3, content: '$20m', className: 'animation-counter' }],
+                        ['core/paragraph', { content: 'Product sales' }]
                     ]],
                 ]],
                 ['core/column', { templateLock: false, className: 'col-right' }, [
@@ -99,7 +87,7 @@ export default function Edit( { attributes, clientId } ) {
                                 variant="link" 
                                 onClick={addRow}
                             >
-                                {__('Add Row', 'foxtrot')}
+                                {__('Add Text Group', 'foxtrot')}
                             </Button>
                         </div>
                     )}

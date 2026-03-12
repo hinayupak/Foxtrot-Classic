@@ -3,13 +3,14 @@ import {
     useBlockProps, 
     RichText, 
     InnerBlocks, 
+    URLInput ,
     InspectorControls
 } from '@wordpress/block-editor';
-import { PanelBody, ToggleControl, TextControl } from '@wordpress/components';
+import { PanelBody, ToggleControl, BaseControl } from '@wordpress/components';
 import blockPreviewImage from './assets/preview.jpg'; 
 
 export default function Edit({ attributes, setAttributes }) {
-    const { openOnHover, heading, longText, btnText, btnUrl, btnNewTab, isPreview } = attributes;
+    const { openOnHover, accordionRedirectUrl, heading, longText, btnText, btnUrl, btnNewTab, isPreview } = attributes;
 
     if ( isPreview ) {
         return (
@@ -42,16 +43,28 @@ export default function Edit({ attributes, setAttributes }) {
             <InspectorControls>
                 <PanelBody title={__('Section 4 Settings', 'foxtrot')}>
                     <ToggleControl
-                        label="Open accordion on hover"
+                        label={__('Open accordion on hover', 'foxtrot')}
                         help="Only applies on screens 769px and above"
                         checked={attributes.openOnHover}
                         onChange={(value) => setAttributes({ openOnHover: value })}
                     />
-                    <TextControl
+                    <BaseControl
+                        label={__('Accordion redirect URL', 'foxtrot')}
+                        help={__('Redirection URL when accordion icon is clicked', 'foxtrot')}
+                    >
+                        <URLInput
+                            value={accordionRedirectUrl}
+                            onChange={(value) => setAttributes({ accordionRedirectUrl: value })}
+                        />
+                    </BaseControl>
+                    <BaseControl
                         label={__('Button URL', 'foxtrot')}
-                        value={btnUrl}
-                        onChange={(value) => setAttributes({ btnUrl: value })}
-                    />
+                    >
+                        <URLInput
+                            value={btnUrl}
+                            onChange={(value) => setAttributes({ btnUrl: value })}
+                        />
+                    </BaseControl>
                     <ToggleControl
                         label={__('Open in new tab', 'foxtrot')}
                         checked={btnNewTab}

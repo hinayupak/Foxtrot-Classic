@@ -18,7 +18,7 @@ module.exports = __webpack_require__.p + "images/preview.5d8dff2b.jpg";
   \*********************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/team-carousel","version":"1.6.0","title":"Team Carousel","category":"foxtrot","icon":"slides","description":"Carousel pulling from CPT Team members.","textdomain":"foxtrot","supports":{"html":false,"spacing":{"margin":true,"padding":true},"background":{"backgroundImage":true},"anchor":true},"attributes":{"heading":{"type":"string","default":"Our Team"},"btnPrimaryText":{"type":"string","default":"Join The Team"},"btnPrimaryUrl":{"type":"string","default":"#"},"btnPrimaryNewTab":{"type":"boolean","default":false},"btnSecondaryText":{"type":"string","default":"More About Us"},"btnSecondaryUrl":{"type":"string","default":"#"},"btnSecondaryNewTab":{"type":"boolean","default":false},"postsToShow":{"type":"number","default":-1},"orderBy":{"type":"string","default":"date"},"order":{"type":"string","default":"DESC"},"selectedCategories":{"type":"array","default":[]},"excludePosts":{"type":"string","default":""},"slidesPerView":{"type":"object","default":{"mobile":1,"tablet":2.2,"desktop":3.2,"xl":4.5,"xxl":5.5}},"loop":{"type":"boolean","default":true},"autoplay":{"type":"boolean","default":false},"autoplayDelay":{"type":"number","default":3000},"speed":{"type":"number","default":400},"showNavigation":{"type":"boolean","default":true},"showPagination":{"type":"boolean","default":true},"isEditorPreview":{"type":"boolean","default":false},"isPreview":{"type":"boolean","default":false},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"0px","right":"0px"}}}},"anchor":{"type":"string"}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/team-carousel","version":"1.6.0","title":"Team Carousel","category":"foxtrot","icon":"slides","description":"Carousel pulling from CPT Team members.","textdomain":"foxtrot","supports":{"html":false,"spacing":{"margin":true,"padding":true},"background":{"backgroundImage":true},"anchor":true},"attributes":{"heading":{"type":"string","default":"Our Team"},"btnPrimaryText":{"type":"string","default":"Join The Team"},"btnPrimaryUrl":{"type":"string","default":"#"},"btnPrimaryNewTab":{"type":"boolean","default":false},"btnSecondaryText":{"type":"string","default":"More About Us"},"btnSecondaryUrl":{"type":"string","default":"#"},"btnSecondaryNewTab":{"type":"boolean","default":false},"postsToShow":{"type":"number","default":-1},"orderBy":{"type":"string","default":"date"},"order":{"type":"string","default":"DESC"},"selectedCategories":{"type":"array","default":[]},"excludePosts":{"type":"string","default":""},"slidesPerView":{"type":"object","default":{"mobile":1,"tablet":2.2,"desktop":3.2,"xl":4.5,"xxl":5.5}},"loop":{"type":"boolean","default":true},"autoplay":{"type":"boolean","default":false},"autoplayDelay":{"type":"number","default":3000},"speed":{"type":"number","default":400},"showNavigation":{"type":"boolean","default":true},"showPagination":{"type":"boolean","default":true},"disableCardHover":{"type":"boolean","default":false},"isEditorPreview":{"type":"boolean","default":false},"isPreview":{"type":"boolean","default":false},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"0px","right":"0px"}}}},"anchor":{"type":"string"}},"example":{"attributes":{"isPreview":true},"viewportWidth":600},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
 
 /***/ }),
 
@@ -104,6 +104,7 @@ function Edit({
     showNavigation,
     showPagination,
     loop,
+    disableCardHover,
     isPreview
   } = attributes;
   const blockProps = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps)({
@@ -354,6 +355,13 @@ function Edit({
     checked: showPagination,
     onChange: v => setAttributes({
       showPagination: v
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+    label: "Disable Card Hover",
+    checked: disableCardHover,
+    onChange: v => setAttributes({
+      disableCardHover: v
     }),
     __nextHasNoMarginBottom: true
   }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {

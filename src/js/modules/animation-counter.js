@@ -10,7 +10,7 @@ class CounterAnimation {
         this.groupSelector = options.groupSelector || '.animation-group-counter';
         this.itemSelector = options.itemSelector || '.animation-counter';
 
-        this.thresholdTrigger = 0.2; // 0.8 Start animation when 80% visible
+        this.thresholdTrigger = 0.2; // Start animation when 20% visible
         this.thresholdReset = 0.1;   // Reset when only 10% remains visible
 
         this.bufferTime = 300;       // Delay between sequential items
@@ -40,7 +40,6 @@ class CounterAnimation {
         });
 
         groups.forEach(group => {
-
             // Prepare all counter elements before animation begins
             group.querySelectorAll(this.itemSelector).forEach(el => this.prepareElement(el));
 
@@ -56,7 +55,12 @@ class CounterAnimation {
      */
     prepareElement(el) {
         const text = el.innerText.trim();
-        if (!text) return;
+        
+        // Fail-safe: If element is blank, mark as skip and exit
+        if (!text) {
+            el.dataset.counterSkip = 'true';
+            return;
+        }
 
         const match = text.match(/(\d+)/);
 
@@ -89,16 +93,14 @@ class CounterAnimation {
      * if the user scrolls away and back again.
      */
     resetGroup(group) {
-
         if (this.groupTimers.has(group)) {
             this.groupTimers.get(group).forEach(t => clearTimeout(t));
             this.groupTimers.delete(group);
         }
 
         group.querySelectorAll(this.itemSelector).forEach(el => {
-
-            // Skip non-animatable elements
-            if (el.dataset.counterSkip === 'true') return;
+            // Skip non-animatable elements or elements never prepared
+            if (el.dataset.counterSkip === 'true' || !el.dataset.targetNum) return;
 
             if (el.dataset.rafId) {
                 cancelAnimationFrame(parseInt(el.dataset.rafId));
@@ -117,14 +119,12 @@ class CounterAnimation {
      * Animates all counters within a group sequentially.
      */
     animateGroup(group) {
-
         const counters = group.querySelectorAll(this.itemSelector);
         const timers = [];
 
         counters.forEach((el, index) => {
-
             // Skip elements that do not qualify for animation
-            if (el.dataset.counterSkip === 'true') return;
+            if (el.dataset.counterSkip === 'true' || !el.dataset.targetNum) return;
 
             if (el.classList.contains('is-animated')) return;
 
@@ -144,7 +144,6 @@ class CounterAnimation {
      * Runs the animated count-up effect.
      */
     runCounter(el) {
-
         const target = parseInt(el.dataset.targetNum, 10);
 
         // Final safeguard against invalid values
@@ -161,7 +160,6 @@ class CounterAnimation {
         let startTime = null;
 
         const animation = (currentTime) => {
-
             if (!startTime) startTime = currentTime;
 
             const progress = Math.min((currentTime - startTime) / this.duration, 1);

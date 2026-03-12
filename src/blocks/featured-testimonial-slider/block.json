@@ -16,7 +16,7 @@
   "attributes": {
     "bgFilter": { 
       "type": "string", 
-      "default": "linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 100%)" 
+      "default": "linear-gradient(0deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.70) 100%)" 
     },
     "bgImageId": { "type": "number" },
     "bgImageUrl": { "type": "string" },

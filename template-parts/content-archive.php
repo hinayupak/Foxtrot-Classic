@@ -9,7 +9,8 @@
 
         <div class="card-body">
 
-            <div class="card-media">
+            <!-- temporarily hide as per clients request -->
+            <!-- <div class="card-media">
                 <?php
                     $thumb_id = get_post_thumbnail_id();
 
@@ -23,8 +24,7 @@
                         aria-hidden="true"
                     >
                 <?php endif; ?>
-
-            </div>
+            </div> -->
 
             <h5 class="card-title">
                 <?php the_title(); ?>
@@ -36,16 +36,22 @@
 
         </div>
 
+        <!-- temporarily hide as per clients request -->
         <footer class="card-meta">
-
+            <!--             
             <?php
             $categories = get_the_category();
-            if ( ! empty( $categories ) ) :
-            ?>
+
+            if ( ! empty( $categories ) ) : ?>
                 <div class="meta-categories">
-                    <?php foreach ( $categories as $category ) : ?>
+                    <?php foreach ( $categories as $category ) : 
+                        // Change display name if category is "uncategorized"
+                        $category_name = ( $category->slug === 'uncategorized' ) 
+                            ? 'Resources' 
+                            : $category->name;
+                    ?>
                         <span class="meta-category">
-                            <?php echo esc_html( $category->name ); ?>
+                            <?php echo esc_html( $category_name ); ?>
                         </span>
                     <?php endforeach; ?>
                 </div>
@@ -55,7 +61,7 @@
                 class="meta-date"
                 datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
                 <?php echo esc_html( get_the_date( 'M j, Y' ) ); ?>
-            </time>
+            </time> -->
 
         </footer>
 

@@ -87,24 +87,20 @@ function Edit({
     className: 'foxtrot-block section-pattern-9-block'
   });
 
-  // This handles the "Add Row" logic
+  // This handles the "Add Text Group" logic
   const addRow = () => {
     if (!leftColumnId) return;
 
     // Define the blocks to be inserted
-    const blocksToInsert = [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/separator', {
-      className: 'is-style-wide'
-    }), (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/columns', {}, [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/column', {}, [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/heading', {
+    const blocksToInsert = [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/group', {
+      className: 'stats-group'
+    }, [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/heading', {
       level: 3,
-      content: '50+'
+      content: '8888',
+      className: 'animation-counter'
     }), (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/paragraph', {
-      content: 'Team members'
-    })]), (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/column', {}, [(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/heading', {
-      level: 3,
-      content: '5k+'
-    }), (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)('core/paragraph', {
-      content: 'Customers'
-    })])])];
+      content: 'Lucky'
+    })])];
 
     // Insert blocks at the end of the left column
     insertBlocks(blocksToInsert, undefined, leftColumnId);
@@ -114,33 +110,31 @@ function Edit({
   }, [['core/column', {
     templateLock: false,
     className: 'col-left animation-group-counter'
-  }, [['core/columns', {}, [['core/column', {}, [['core/heading', {
+  }, [['core/group', {
+    className: 'stats-group'
+  }, [['core/heading', {
     level: 3,
     content: '2013',
     className: 'animation-counter'
   }], ['core/paragraph', {
     content: 'Founded'
-  }]]], ['core/column', {}, [['core/heading', {
-    level: 3,
-    content: '$20m',
-    className: 'animation-counter'
-  }], ['core/paragraph', {
-    content: 'Product sales'
-  }]]]]], ['core/separator', {
-    className: 'is-style-wide'
-  }], ['core/columns', {}, [['core/column', {}, [['core/heading', {
-    level: 3,
-    content: '50+',
-    className: 'animation-counter'
-  }], ['core/paragraph', {
-    content: 'Team members'
-  }]]], ['core/column', {}, [['core/heading', {
+  }]]], ['core/group', {
+    className: 'stats-group'
+  }, [['core/heading', {
     level: 3,
     content: '5k+',
     className: 'animation-counter'
   }], ['core/paragraph', {
     content: 'Customers'
-  }]]]]]]], ['core/column', {
+  }]]], ['core/group', {
+    className: 'stats-group'
+  }, [['core/heading', {
+    level: 3,
+    content: '$20m',
+    className: 'animation-counter'
+  }], ['core/paragraph', {
+    content: 'Product sales'
+  }]]]]], ['core/column', {
     templateLock: false,
     className: 'col-right'
   }, [['core/heading', {
@@ -170,7 +164,7 @@ function Edit({
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
       variant: "link",
       onClick: addRow
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Row', 'foxtrot')))
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Text Group', 'foxtrot')))
   })));
 }
 

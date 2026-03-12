@@ -18,7 +18,7 @@ module.exports = __webpack_require__.p + "images/preview.ae34f582.jpg";
   \*************************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/section-pattern-7","version":"1.2.0","title":"Section Pattern 7","category":"foxtrot","icon":"grid-view","description":"2 column, heading, subheading, button, accordion.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true}},"attributes":{"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}}}},"isPreview":{"type":"boolean","default":false}},"example":{"attributes":{"isPreview":true},"viewportWidth":400},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"foxtrot/section-pattern-7","version":"1.2.0","title":"Section Pattern 7","category":"foxtrot","icon":"grid-view","description":"2 column, heading, subheading, button, accordion.","textdomain":"foxtrot","supports":{"align":["full","wide"],"html":false,"spacing":{"margin":true,"padding":true}},"attributes":{"isReversed":{"type":"boolean","default":false},"style":{"type":"object","default":{"spacing":{"padding":{"top":"120px","bottom":"120px","left":"20px","right":"20px"}}}},"isPreview":{"type":"boolean","default":false}},"example":{"attributes":{"isPreview":true},"viewportWidth":400},"editorScript":"file:./index.js","viewScript":"file:./view.js","render":"file:./render.php","style":"file:./style-index.css"}');
 
 /***/ }),
 
@@ -54,9 +54,11 @@ __webpack_require__.r(__webpack_exports__);
 
 function Edit({
   attributes,
-  clientId
+  clientId,
+  setAttributes
 }) {
   const {
+    isReversed,
     isPreview
   } = attributes;
 
@@ -112,17 +114,18 @@ function Edit({
     });
   }
   const blockProps = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps)({
-    className: 'foxtrot-block section-pattern-6-block'
+    className: `foxtrot-block section-pattern-6-block ${isReversed ? 'is-reversed' : ''}`
   });
   const arrowIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="13" viewBox="0 0 18 13" fill="none"><path d="M1 6.5H16" stroke="#222" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M12.3506 2L16.8506 6.5L12.3506 11" stroke="#222" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
   const TEMPLATE = [['core/columns', {
     verticalAlignment: 'center',
     templateLock: false
   }, [['core/column', {
-    templateLock: false
-  }, [['core/image', {}], ['core/buttons', {
-    className: 'visible-desktop'
-  }, [['core/button', {
+    templateLock: false,
+    className: 'media-column'
+  }, [['core/image', {}],
+  // [ 'core/buttons', { className: 'visible-desktop' }, [
+  ['core/buttons', {}, [['core/button', {
     text: 'Book a consultation',
     className: 'is-style-fill'
   }], ['core/button', {
@@ -174,23 +177,30 @@ function Edit({
     className: 'is-hidden-icon'
   }], ['core/accordion-panel', {}, [['core/paragraph', {
     content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla.'
-  }]]]]]]],
+  }]]]]]]]
   // Mobile buttons
-  ['core/buttons', {
-    className: 'visible-mobile'
-  }, [['core/button', {
-    text: 'Book a consultation',
-    className: 'is-style-fill'
-  }], ['core/button', {
-    text: 'Our work' + arrowIcon,
-    className: 'is-style-outline',
-    style: {
-      color: {
-        text: '#222'
-      }
-    }
-  }]]]]]]]];
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  // [ 'core/buttons', { className: 'visible-mobile' }, [
+  //     [ 'core/button', { text: 'Book a consultation', className: 'is-style-fill' } ],
+  //     [ 'core/button',
+  //         {
+  //             text: 'Our work' + arrowIcon,
+  //             className: 'is-style-outline',
+  //             style: { color: { text: '#222' } },
+  //         },
+  //     ],
+  // ], ],
+  ]]]]];
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelBody, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Layout Settings', 'foxtrot')
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Reverse Layout', 'foxtrot'),
+    help: isReversed ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Image on right.', 'foxtrot') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Image on left.', 'foxtrot'),
+    checked: !!isReversed,
+    onChange: value => setAttributes({
+      isReversed: value
+    }),
+    __nextHasNoMarginBottom: true
+  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     ...blockProps
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "section-pattern-7-block__inner"
@@ -210,7 +220,7 @@ function Edit({
       variant: "link",
       onClick: duplicateLastAccordionItem
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Accordion Item', 'foxtrot')))
-  })));
+  }))));
 }
 
 /***/ }),

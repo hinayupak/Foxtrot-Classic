@@ -81,10 +81,13 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 20px;
+        gap: 16px;
         width: 100%;
 
-        @include respond-to(sm) { flex-direction: row; }
+        @include respond-to(sm) {
+            gap: 20px;
+            flex-direction: row;
+        }
         @include respond-to(xl) { justify-content: flex-end; }
     }
 }

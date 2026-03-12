@@ -91,6 +91,11 @@
   height: 100%;
   pointer-events: none;
 }
+@media (max-width: 640px) {
+  .hero-2-block__overlay {
+    background: rgba(0, 0, 0, 0.6) !important;
+  }
+}
 .hero-2-block__inner {
   display: flex;
   flex-direction: column;

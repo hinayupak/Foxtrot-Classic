@@ -564,7 +564,7 @@ button.swiper-pagination-bullet {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 30px;
+  gap: 20px;
 }
 @media (min-width: 1024px) {
   .team-carousel-block__inner {
@@ -623,6 +623,12 @@ button.swiper-pagination-bullet {
   display: flex;
   flex-direction: column;
   padding: 0 20px;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .team-carousel-block .mobile-btn-container {
+    gap: 20px;
+  }
 }
 @media (min-width: 768px) {
   .team-carousel-block .mobile-btn-container {
@@ -751,6 +757,17 @@ button.swiper-pagination-bullet {
   z-index: 3;
   padding: 16px 20px;
 }
+.team-carousel-block .team-card .static .texts .socials {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.team-carousel-block .team-card .static .texts .socials a {
+  text-decoration: none;
+}
+.team-carousel-block .team-card .static .texts .socials a:hover svg path {
+  fill: var(--wp--preset--color--yellow);
+}
 .team-carousel-block .team-card .hovered {
   display: flex;
   flex-grow: 1;
@@ -820,10 +837,10 @@ button.swiper-pagination-bullet {
   font-weight: 400;
   line-height: 150%;
 }
-.team-carousel-block .team-card:hover .static {
+.team-carousel-block .team-card:hover:not(.disable-card-hover) .static {
   display: none;
 }
-.team-carousel-block .team-card:hover .hovered {
+.team-carousel-block .team-card:hover:not(.disable-card-hover) .hovered {
   opacity: 1;
   position: relative;
   transform: translateX(0);

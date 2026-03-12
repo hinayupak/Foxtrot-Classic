@@ -32,7 +32,7 @@
     },
     "bgFilter": {
       "type": "string",
-      "default": "linear-gradient(0deg, rgba(34, 34, 34, 0.40) 0%, rgba(34, 34, 34, 0.60) 100%)"
+      "default": "linear-gradient(60deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.55) 100%)"
     },
     "bgImageId": {
       "type": "number"

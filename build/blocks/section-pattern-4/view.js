@@ -4,6 +4,11 @@
   \**********************************************/
 /**
  * Section Pattern 4 Accordion
+ *
+ * Features:
+ * - Click summary to open/close accordion or redirect
+ * - Optional hover open (desktop only)
+ * - Smooth open/close animations
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,34 +16,70 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 class SectionPattern4Accordion {
   constructor(block) {
+    // Prevent double initialization
     if (block.dataset.accordionInitialized) return;
+
+    /** ---------------- CONFIGURABLE VARIABLES ---------------- **/
+    this.hoverDelay = 80; // Delay before hover opens accordion (ms)
+    this.animationDuration = 300; // Accordion open/close duration (ms)
+    this.animationEasing = 'ease-out'; // Accordion animation easing
+    /** -------------------------------------------------------- **/
+
     this.block = block;
-    this.groups = [...block.querySelectorAll('.foxtrot-accordion-group')];
+
+    // Read dataset values (fail-safe)
+    this.redirectUrl = block.dataset.accordionRedirect || '';
     this.openOnHover = block.dataset.openOnHover === 'true' && window.matchMedia('(min-width: 769px)').matches;
-    this.hoverDelay = 80;
+
+    // Cache all accordion groups
+    this.groups = [...block.querySelectorAll('.foxtrot-accordion-group')];
+
+    // Timer for hover delay
     this.hoverTimer = null;
     this.init();
+
+    // Mark block as initialized
     block.dataset.accordionInitialized = 'true';
   }
+
+  /**
+   * Initialize event listeners (delegated)
+   */
   init() {
+    if (!this.groups.length) return;
+
+    // One listener per group
     this.groups.forEach(group => {
+      group.addEventListener('click', this.handleClick.bind(this));
       if (this.openOnHover) {
         group.addEventListener('mouseenter', this.handleHover.bind(this), true);
-      } else {
-        group.addEventListener('click', this.handleClick.bind(this));
       }
     });
   }
 
   /**
-   * CLICK MODE
+   * Click handler for accordion summary
+   * @param {MouseEvent} e
    */
   handleClick(e) {
     const summary = e.target.closest('summary');
     if (!summary) return;
     const detail = summary.parentElement;
     const group = detail.parentElement;
-    if (!group.matches('.foxtrot-accordion-group')) return;
+    if (!group || !group.matches('.foxtrot-accordion-group')) return;
+
+    // Only redirect if clicked near the right edge (like pseudo icon)
+    if (this.redirectUrl) {
+      const rect = summary.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const iconWidth = 50; // adjust if your CSS icon is wider
+      if (clickX >= rect.width - iconWidth) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.assign(this.redirectUrl);
+        return;
+      }
+    }
     e.preventDefault();
     const detailsElements = group.querySelectorAll(':scope > details');
     const isClosing = detail.hasAttribute('open');
@@ -55,16 +96,20 @@ class SectionPattern4Accordion {
   }
 
   /**
-   * HOVER MODE
+   * Hover handler (desktop only)
+   * @param {MouseEvent} e
    */
   handleHover(e) {
+    if (!this.openOnHover) return;
     const detail = e.target.closest('details');
     if (!detail) return;
     const group = detail.parentElement;
-    if (!group.matches('.foxtrot-accordion-group')) return;
+    if (!group || !group.matches('.foxtrot-accordion-group')) return;
     clearTimeout(this.hoverTimer);
     this.hoverTimer = setTimeout(() => {
       const detailsElements = group.querySelectorAll(':scope > details');
+
+      // Close all other open details
       detailsElements.forEach(sibling => {
         if (sibling !== detail && sibling.hasAttribute('open')) {
           this.animateClose(sibling);
@@ -77,10 +122,11 @@ class SectionPattern4Accordion {
   }
 
   /**
-   * Animate opening
+   * Animate opening of a detail element
+   * @param {HTMLElement} details
    */
   animateOpen(details) {
-    if (details.dataset.animating) return;
+    if (!details || details.dataset.animating) return;
     details.dataset.animating = 'true';
     details.setAttribute('open', '');
     const summary = details.querySelector('summary');
@@ -92,8 +138,8 @@ class SectionPattern4Accordion {
     }, {
       height: `${endHeight}px`
     }], {
-      duration: 300,
-      easing: 'ease-out'
+      duration: this.animationDuration,
+      easing: this.animationEasing
     });
     animation.onfinish = () => {
       details.style.height = '';
@@ -103,10 +149,11 @@ class SectionPattern4Accordion {
   }
 
   /**
-   * Animate closing
+   * Animate closing of a detail element
+   * @param {HTMLElement} details
    */
   animateClose(details) {
-    if (details.dataset.animating) return;
+    if (!details || details.dataset.animating) return;
     details.dataset.animating = 'true';
     const summary = details.querySelector('summary');
     if (!summary) return;
@@ -117,8 +164,8 @@ class SectionPattern4Accordion {
     }, {
       height: `${endHeight}px`
     }], {
-      duration: 300,
-      easing: 'ease-out'
+      duration: this.animationDuration,
+      easing: this.animationEasing
     });
     animation.onfinish = () => {
       details.removeAttribute('open');

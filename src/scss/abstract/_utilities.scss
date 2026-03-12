@@ -1,3 +1,78 @@
 .display-flex {
     display: flex;
 }
+
+// small padding top narrow
+.sm-pt {
+    @include respond-to(max, sm) {
+        &-narrow {
+            padding-top: $mobile_spacing !important;
+
+            &-2 {
+                padding-top: $mobile_spacing_2 !important;
+            }
+        }
+
+        &-0 {
+            padding-top: 0 !important;
+        }
+    }
+}
+
+// small padding bottom narrow
+.sm-pb {
+    @include respond-to(max, sm) {
+        &-narrow {
+            padding-bottom: $mobile_spacing !important;
+
+            &-2 {
+                padding-bottom: $mobile_spacing_2 !important;
+            }
+        }
+        
+        &-0 {
+            padding-bottom: 0 !important;
+        }
+    }
+}
+
+// small text left align
+.sm-text-align {
+    @include respond-to(max, sm) {
+        &-left {
+            text-align: left !important;
+        }
+
+        &-right {
+            text-align: right !important;
+        }
+    }  
+}
+
+// desktop padding left
+.desktop-pl {
+    @include respond-to(sm) {
+        padding-left: 20px !important;
+    }
+
+    @include respond-to(xxl) {
+        padding-left: 5vw !important;
+    }
+}
+
+// desktop padding right
+.desktop-pr {
+    @include respond-to(sm) {
+        padding-right: 20px !important;
+    }
+
+    @include respond-to(xxl) {
+        padding-right: 5vw !important;
+    }
+}
+
+.hide-tab-title {
+    .tabs-navigation {
+        display: none;
+    }
+}

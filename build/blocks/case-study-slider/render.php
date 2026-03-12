@@ -44,30 +44,56 @@ $is_slider = $total_posts > 1;
 // Card Template Helper
 if ( ! function_exists( 'render_case_study_card_template' ) ) {
     function render_case_study_card_template($current_post, $total_count) {
-        $location = get_field('location'); 
-        $value = get_field('value'); 
-        $renovation_cost = get_field('renovation_cost'); 
-        $sold_for = get_field('sold_for');
         $img_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
         $style = $img_url ? sprintf("background-image: url('%s');", esc_url($img_url)) : '';
+        
+        // ACF fields
+        $location               = get_field('location');
+        $location_label         = get_acf_field_text('location', true);
+
+        $value                  = get_field('value');
+        $value_label            = get_acf_field_text('value', true);
+
+        $renovation_cost        = get_field('renovation_cost');
+        $renovation_cost_label  = get_acf_field_text('renovation_cost', true);
+
+        $sold_for               = get_field('sold_for');
+        $sold_for_label         = get_acf_field_text('sold_for', true);
         ?>
         <div class="case-study-card" style="<?php echo esc_attr($style); ?>">
             <div class="case-study-card__inner">
                 <div class="case-study-card__details">
-                    <?php if ($location) : ?><div class="location"><?php echo esc_html($location); ?></div><?php endif; ?>
+                    <?php if ($location) : ?>
+                        <div class="location" title="<?php echo esc_html($location_label); ?>">
+                            <?php echo esc_html($location); ?>
+                        </div>
+                    <?php endif; ?>
                     <h3 class="title"><?php the_title(); ?></h3>
                     <div class="content"><?php the_content(); ?></div>
                     <div class="attributes">
                         <?php if ($value) : ?>
-                            <div class="attribute-item"><div class="label">Value</div><h4><?php echo esc_html($value); ?></h4></div>
+                            <div class="attribute-item value">
+                                <div class="label">
+                                    <?php echo esc_html($value_label); ?>
+                                </div>
+                                <h4><?php echo esc_html($value); ?></h4>
+                            </div>
                         <?php endif; ?>
                         <?php if ($renovation_cost) : ?>
-                            <div class="divider"></div>
-                            <div class="attribute-item"><div class="label">Renovation cost</div><h4><?php echo esc_html($renovation_cost); ?></h4></div>
+                            <div class="attribute-item cost">
+                                <div class="label">
+                                    <?php echo esc_html($renovation_cost_label); ?>
+                                </div>
+                                <h4><?php echo esc_html($renovation_cost); ?></h4>
+                            </div>
                         <?php endif; ?>
                         <?php if ($sold_for) : ?>
-                            <div class="divider"></div>
-                            <div class="attribute-item"><div class="label">Sold for</div><h4><?php echo esc_html($sold_for); ?></h4></div>
+                            <div class="attribute-item sold-for">
+                                <div class="label">
+                                    <?php echo esc_html($sold_for_label); ?>
+                                </div>
+                                <h4><?php echo esc_html($sold_for); ?></h4>
+                            </div>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -76,6 +102,40 @@ if ( ! function_exists( 'render_case_study_card_template' ) ) {
                         <span class="current"><?php echo sprintf('%02d', $current_post); ?></span>
                         <span class="separator">/</span>
                         <span class="total"><?php echo sprintf('%02d', $total_count); ?></span>
+                    </div>
+                    <div class="mobile-navigation">
+                        <div class="swiper-button swiper-prev">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <g clip-path="url(#clip0_6614_1481)">
+                                    <path d="M15.0396 8.00009H0.96036" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6.67969 2.28027L0.959979 7.99998L6.67969 13.7197" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_6614_1481">
+                                    <rect width="16" height="16" fill="white" transform="matrix(-1 0 0 1 16 0)"/>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                            <span class="text">
+                                Prev
+                            </span>
+                        </div>
+                        <div class="swiper-button swiper-next">
+                            <span class="text">
+                                Next
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <g clip-path="url(#clip0_6614_1489)">
+                                    <path d="M0.96036 8.00009H15.0396" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9.32031 2.28027L15.04 7.99998L9.32031 13.7197" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_6614_1489">
+                                        <rect width="16" height="16" fill="white"/>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
                     </div>
                 </div>
             </div>

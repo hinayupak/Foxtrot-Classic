@@ -44,15 +44,21 @@
         flex-direction: column;
         justify-content: center;
         width: 100%;
-        padding: 120px 20px;
+        padding: 60px 20px;
 
         @include respond-to(sm) {
-            padding: 120px 44px;
+            padding: 60px 44px;
         }
 
         @include respond-to(lg) {
             width: 55%;
             padding: 60px 64px;
+        }
+
+        &:has(.gform_confirmation_message) {
+            .newsletter-bottom-text {
+                display: none !important;
+            }
         }
     }
 
@@ -61,7 +67,11 @@
     }
 
     .subheading {
-        margin-bottom: 35px;
+        margin-bottom: 20px;
+
+        @include respond-to(sm) {
+            margin-bottom: 35px;
+        }
     }
 
     .shortcode {

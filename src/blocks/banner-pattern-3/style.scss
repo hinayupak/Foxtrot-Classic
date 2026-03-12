@@ -1,0 +1,141 @@
+@import "../../scss/abstract/mixins";
+@import "../../scss/abstract/variables";
+
+.banner-pattern-3-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 24px;
+    min-height: var(--banner-pattern-3-block-min-height);
+    position: relative;
+    background-repeat: no-repeat;
+    background-position: center center;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(34, 34, 34, 0.6);
+        z-index: 1;
+    }
+
+    * {
+        @include transition();
+        margin-block-start: 0 !important;
+        margin-block-end: 0;
+    }
+
+    &:not(.alignfull) {
+        max-width: 100%;
+
+        @include respond-to(xxl) {
+            max-width: $content-size;
+        }
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 20px;
+        z-index: 2;
+
+        @include respond-to(xl) {
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+
+        @include respond-to(md) {
+            gap: 24px;
+        }
+    }
+
+    .row-top {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 20px;
+
+        @include respond-to(md) {
+            gap: 24px;
+        }
+    }
+
+    .row-bottom {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+
+        @include respond-to(lg) {
+            flex-direction: row;
+            gap: 40px;
+        }
+
+        @include respond-to(xl) {
+            gap: 95px;
+        }
+
+        .wp-block-column {
+            display: flex;
+            flex-direction: column;
+            // width: 100%;
+
+            &.col-left {
+                // width: unset;
+            }
+
+            &.col-right {
+                min-width: 100%;
+
+                @include respond-to(md) {
+                    min-width: auto;
+                }
+            }
+        }
+
+        .btn-container {
+            width: 100%;
+
+            @include respond-to(md) {
+                min-width: fit-content;
+            }
+
+            @include respond-to(sm) {
+                flex-direction: row;
+                flex-wrap: nowrap;
+            }
+
+            .wp-block-button {
+                white-space: nowrap;
+            }
+        }
+    }
+
+    .subheading {
+        letter-spacing: -0.96px;
+        text-transform: uppercase;
+
+        @include respond-to(lg) {
+            font-size: 32px;
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// EDITOR
+// ----------------------------------------------------------------
+.editor-styles-wrapper {
+    .banner-pattern-3-block {
+        .wp-block-button__link {
+            white-space: nowrap !important;
+        }
+    }
+}

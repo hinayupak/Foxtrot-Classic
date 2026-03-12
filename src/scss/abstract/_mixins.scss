@@ -8,6 +8,9 @@ $breakpoints: (
     'xxl': 1600px
 );
 
+$mobile_spacing : 60px;
+$mobile_spacing_2 : 30px;
+
 // Media Query Manager
 
 // Usage:
@@ -139,7 +142,7 @@ $breakpoints: (
 // ==================================================
 
 // ---------------------------
-// 1️⃣ Configurable Variables
+// Configurable Variables
 // ---------------------------
 $vt-durations: (
   short: 0.2s,
@@ -162,7 +165,7 @@ $vt-keyframes: fade-slide !default;
 }
 
 // ---------------------------
-// 2️⃣ Core Mixin
+// Core Mixin
 // ---------------------------
 @mixin view-transition(
   $elements: null,
@@ -195,7 +198,7 @@ $vt-keyframes: fade-slide !default;
 }
 
 // ---------------------------
-// 3️⃣ Apply to Headings Globally
+// Apply to Headings Globally
 // ---------------------------
 $all-headings: (h1, h2, h3, h4, h5, h6);
 
@@ -207,7 +210,7 @@ $all-headings: (h1, h2, h3, h4, h5, h6);
 // h3 { view-transition-name: subsubheading; }
 
 // ---------------------------
-// 4️⃣ Usage Examples (Named Arguments, List-Wrapped Elements)
+// Usage Examples (Named Arguments, List-Wrapped Elements)
 // ---------------------------
 
 // 4.1 Default fade-slide on all headings

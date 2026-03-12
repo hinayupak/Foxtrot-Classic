@@ -4,12 +4,13 @@
  */
 
 // Get attributes safely
-$heading     = $attributes['heading'] ?? '';
-$long_text   = $attributes['longText'] ?? '';
-$btn_text    = $attributes['btnText'] ?? '';
-$btn_url     = $attributes['btnUrl'] ?? '#';
-$btn_new_tab = $attributes['btnNewTab'] ?? false;
-$open_on_hover  = $attributes['openOnHover'] ?? false;
+$heading             = $attributes['heading'] ?? '';
+$long_text           = $attributes['longText'] ?? '';
+$btn_text            = $attributes['btnText'] ?? '';
+$btn_url             = $attributes['btnUrl'] ?? '#';
+$btn_new_tab         = $attributes['btnNewTab'] ?? false;
+$open_on_hover       = $attributes['openOnHover'] ?? false;
+$accordion_redirect  = $attributes['accordionRedirectUrl'] ?? '';
 
 // Setup Button Attributes
 $btn_attrs = [
@@ -31,7 +32,8 @@ foreach ($btn_attrs as $key => $value) {
 // Prepare Wrapper Attributes (Adds spacing + your custom classes)
 $wrapper_attributes = get_block_wrapper_attributes([
     'class' => 'foxtrot-block section-pattern-4-block',
-    'data-open-on-hover' => $open_on_hover ? 'true' : 'false'
+    'data-open-on-hover' => $open_on_hover ? 'true' : 'false',
+    'data-accordion-redirect' => esc_url($accordion_redirect),
 ]);
 
 ?>

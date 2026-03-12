@@ -184,7 +184,7 @@ class CounterAnimation {
   constructor(options = {}) {
     this.groupSelector = options.groupSelector || '.animation-group-counter';
     this.itemSelector = options.itemSelector || '.animation-counter';
-    this.thresholdTrigger = 0.2; // 0.8 Start animation when 80% visible
+    this.thresholdTrigger = 0.2; // Start animation when 20% visible
     this.thresholdReset = 0.1; // Reset when only 10% remains visible
 
     this.bufferTime = 300; // Delay between sequential items
@@ -223,7 +223,12 @@ class CounterAnimation {
    */
   prepareElement(el) {
     const text = el.innerText.trim();
-    if (!text) return;
+
+    // Fail-safe: If element is blank, mark as skip and exit
+    if (!text) {
+      el.dataset.counterSkip = 'true';
+      return;
+    }
     const match = text.match(/(\d+)/);
 
     // Fail-safe: no numeric value found
@@ -259,8 +264,8 @@ class CounterAnimation {
       this.groupTimers.delete(group);
     }
     group.querySelectorAll(this.itemSelector).forEach(el => {
-      // Skip non-animatable elements
-      if (el.dataset.counterSkip === 'true') return;
+      // Skip non-animatable elements or elements never prepared
+      if (el.dataset.counterSkip === 'true' || !el.dataset.targetNum) return;
       if (el.dataset.rafId) {
         cancelAnimationFrame(parseInt(el.dataset.rafId));
         delete el.dataset.rafId;
@@ -280,7 +285,7 @@ class CounterAnimation {
     const timers = [];
     counters.forEach((el, index) => {
       // Skip elements that do not qualify for animation
-      if (el.dataset.counterSkip === 'true') return;
+      if (el.dataset.counterSkip === 'true' || !el.dataset.targetNum) return;
       if (el.classList.contains('is-animated')) return;
       el.classList.add('is-animated');
       const t = setTimeout(() => {

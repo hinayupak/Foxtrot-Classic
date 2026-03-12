@@ -91,7 +91,7 @@
   transition-timing-function: linear;
   transition-delay: 0s;
 }
-@media (min-width: 1440px) {
+@media (min-width: 768px) {
   .card-block__overlay::before {
     opacity: 1;
   }
@@ -102,14 +102,15 @@
   width: 100%;
   height: 100%;
   opacity: 1;
-  background: linear-gradient(180deg, rgba(34, 34, 34, 0.5) 0%, #222 100%);
+  background: linear-gradient(180deg, rgba(34, 34, 34, 0.65) 0%, #000 100%);
   transition-property: all;
   transition-duration: 0.3s;
   transition-timing-function: linear;
   transition-delay: 0s;
 }
-@media (min-width: 1440px) {
+@media (min-width: 768px) {
   .card-block__overlay::after {
+    background: linear-gradient(180deg, rgba(34, 34, 34, 0.5) 0%, #222 100%);
     opacity: 0;
   }
 }
@@ -145,7 +146,7 @@ body:not(.block-editor-page) .card-block__inner .btn-container {
   opacity: 1;
   transform: translateY(0);
 }
-@media (min-width: 1440px) {
+@media (min-width: 768px) {
   body:not(.block-editor-page) .card-block__inner .text,
   body:not(.block-editor-page) .card-block__inner .btn-container {
     position: absolute;
@@ -165,7 +166,7 @@ body:not(.block-editor-page) .card-block__inner .btn-container {
   z-index: 2;
   opacity: 0;
 }
-@media (min-width: 1440px) {
+@media (min-width: 768px) {
   .card-block .floating-btn {
     opacity: 1;
   }

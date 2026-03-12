@@ -12,9 +12,9 @@
         <!---------------- Social Links ---------------->
         <?php 
             $socials = [
-                'facebook'  => get_theme_mod( 'foxtrot_social_facebook' ),
-                'linkedin'  => get_theme_mod( 'foxtrot_social_linkedin' ),
                 'instagram' => get_theme_mod( 'foxtrot_social_instagram' ),
+                'linkedin'  => get_theme_mod( 'foxtrot_social_linkedin' ),
+                'facebook'  => get_theme_mod( 'foxtrot_social_facebook' ),
             ];
 
             $social_svgs = [
@@ -94,11 +94,11 @@
         <div class="sidebar-banner">
             <div class="inner">
                 <h3 class="heading">
-                    Final CTA Banner goes here
+                    Let’s Plan Your Move Together
                 </h3>
 
                 <div class="subheading">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+                    Whether you’re months out or already on orders, a quick conversation can save you time, stress, and costly mistakes.
                 </div>
 
                 <a href="/book-a-consultation/" class="wp-block-button__link wp-element-button">
